@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مغامرة الحروف — النطق والكتابة على 4 أسطر | Hamad Smart Business</title>
+<meta name="description" content="درس تفاعلي للمرحلة الابتدائية: قواعد نطق A وC وG، الفرق بين p وb، والحروف الصامتة، مع كتابة متحركة على 4 أسطر.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+Bhaijaan+2:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;600&family=Bricolage+Grotesque:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+:root{--ink:#1e293b;--paper:#fffdf6;--rule:#c7def3;--margin:#f2a7a0;--sun:#ffd84d;--target:#e11d48;--soft:#0284c7;--trigger:#d97706;--silent:#94a3b8;--main:#ef4444;--dark:#b91c1c;--tint:#fff5f5}
+body{font-family:"Baloo Bhaijaan 2","IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--ink);background:var(--paper);
+ background-image:linear-gradient(to left,transparent 54px,var(--margin) 54px,var(--margin) 56px,transparent 56px),repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px);}
+.en{font-family:Andika,sans-serif;direction:ltr;unicode-bidi:isolate}
+main{max-width:1120px;margin:0 auto;padding:24px clamp(14px,4vw,40px) 40px}
+.hero{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end;margin:18px 0 22px}
+.hero h1{font-size:clamp(30px,5vw,50px);line-height:1.15;margin:0;font-weight:800}
+.hero p{margin:8px 0 0;font-size:18px;max-width:60ch;color:#475569}
+.stars{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:10px 18px;box-shadow:5px 5px 0 var(--ink);text-align:center;min-width:150px}
+.stars b{display:block;font-size:30px;line-height:1.1}
+.stars small{font-size:14px;color:#475569}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.filters button{border:2px solid var(--ink);background:#fff;border-radius:999px;padding:6px 16px;font-weight:700;font-size:16px}
+.filters button[aria-pressed="true"]{background:var(--ink);color:#fff}
+/* stage */
+.stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0;background:#fff;border:3px solid var(--ink);border-radius:28px;box-shadow:8px 8px 0 var(--ink);overflow:hidden;margin-bottom:34px}
+.scene{position:relative;min-height:320px;background:linear-gradient(180deg,var(--tint) 0 64%,color-mix(in srgb,var(--main) 22%,#fff) 64%);overflow:hidden;border-inline-end:3px solid var(--ink)}
+.scene .sunny{position:absolute;top:18px;inset-inline-start:22px;width:58px;height:58px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 10px rgba(255,216,77,.3);animation:pulse 4s ease-in-out infinite}
+.scene .cloud{position:absolute;top:34px;font-size:46px;opacity:.9;animation:drift 18s linear infinite}
+.scene .actor{position:absolute;left:50%;bottom:26%;transform:translateX(-50%);font-size:clamp(110px,15vw,150px);line-height:1;filter:drop-shadow(0 10px 0 rgba(30,41,59,.15))}
+.scene .prop{position:absolute;bottom:8%;font-size:34px;opacity:.85}
+.scene .ground-lines{position:absolute;bottom:16%;left:0;right:0;height:6px;background:repeating-linear-gradient(90deg,#fff 0 30px,transparent 30px 60px);opacity:.0}
+.scene.drive .ground-lines{opacity:.9;animation:road .6s linear infinite}
+.scene .caption{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-weight:800;font-size:20px}
+.a-bounce{animation:bounce 1s cubic-bezier(.3,.6,.4,1) infinite}
+.a-drive{animation:drive 2.6s ease-in-out infinite}
+.a-march{animation:march .5s steps(2) infinite}
+.a-sway{animation:sway 2.4s ease-in-out infinite;transform-origin:50% 100%}
+.a-float{animation:float 3s ease-in-out infinite}
+.a-spin{animation:spin 2.2s ease-in-out infinite}
+.a-nod{animation:nod 1.2s ease-in-out infinite;transform-origin:50% 90%}
+.enter{animation:enter .6s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes enter{from{transform:translateX(-50%) scale(.2) rotate(-20deg);opacity:0}}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-26px)}}
+@keyframes drive{0%,100%{transform:translateX(-90%)}50%{transform:translateX(-10%)}}
+@keyframes march{0%{transform:translateX(-52%) rotate(-4deg)}100%{transform:translateX(-48%) rotate(4deg)}}
+@keyframes sway{0%,100%{transform:translateX(-50%) rotate(-6deg)}50%{transform:translateX(-50%) rotate(6deg)}}
+@keyframes float{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-14px)}}
+@keyframes spin{0%,100%{transform:translateX(-50%) rotate(0)}50%{transform:translateX(-50%) rotate(18deg) scale(1.06)}}
+@keyframes nod{0%,100%{transform:translateX(-50%) rotate(0)}50%{transform:translateX(-50%) rotate(-10deg)}}
+@keyframes pulse{50%{transform:scale(1.08)}}
+@keyframes drift{from{transform:translateX(120%)}to{transform:translateX(-520%)}}
+@keyframes road{to{background-position:-60px 0}}
+.board{padding:22px clamp(16px,3vw,30px);display:flex;flex-direction:column;gap:12px}
+.board h2{margin:0;font-size:22px;color:var(--dark)}
+.lines svg{width:100%;height:auto;background:#fff}
+.lines .ln{stroke:#94a3b8;stroke-width:2}
+.lines .ln.base{stroke:#ef4444;stroke-width:2.5}
+.lines .ln.mid{stroke-dasharray:8 8}
+.lines .lbl{font:600 13px "IBM Plex Sans Arabic";fill:#64748b}
+.glyph{fill-opacity:0;stroke-width:2.2;stroke-linejoin:round;stroke-dasharray:var(--len,700);stroke-dashoffset:var(--len,700)}
+.glyph.go{animation:ink var(--d,.7s) ease forwards}
+@keyframes ink{70%{stroke-dashoffset:0;fill-opacity:0}100%{stroke-dashoffset:0;fill-opacity:1}}
+.zzz{font:700 22px Andika;fill:var(--silent);opacity:0}
+.zzz.go{animation:zz 1.6s ease-in-out infinite}
+@keyframes zz{0%{opacity:0;transform:translateY(6px)}40%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
+.meaning{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.meaning .w{font-family:Andika;font-size:34px;font-weight:700;direction:ltr}
+.meaning .ar{font-size:24px;font-weight:700;color:#475569}
+.note{background:var(--tint);border-radius:14px;padding:10px 14px;font-size:17px;border:2px dashed color-mix(in srgb,var(--main) 45%,#fff)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:#475569}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-inline-end:5px;vertical-align:-1px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:3px solid var(--ink);background:var(--sun);color:var(--ink);border-radius:16px;padding:8px 18px;font-weight:800;font-size:17px;box-shadow:3px 3px 0 var(--ink);transition:transform .1s,box-shadow .1s}
+.btn:active{transform:translate(3px,3px);box-shadow:none}
+.btn.ghost{background:#fff}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-bottom:40px}
+.card{background:#fff;border:3px solid var(--c);border-radius:22px;padding:16px;box-shadow:5px 5px 0 var(--c)}
+.card[hidden]{display:none}
+.card .badge{font-family:Andika;font-weight:700;font-size:26px;color:#fff;background:var(--c);display:inline-block;padding:0 14px;border-radius:12px;direction:ltr}
+.card h3{margin:10px 0 4px;font-size:18px;line-height:1.35}
+.card p{margin:0 0 10px;font-size:14px;color:#64748b}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--c);background:#fff;border-radius:12px;padding:3px 12px;font-family:Andika;font-size:19px;font-weight:700;direction:ltr;display:inline-flex;gap:6px;align-items:center}
+.chip[aria-current="true"]{background:var(--c);color:#fff}
+.chip .e{font-size:18px}
+/* lab */
+.lab{background:#fff;border:3px solid var(--ink);border-radius:28px;box-shadow:8px 8px 0 var(--ink);padding:22px clamp(16px,3vw,30px)}
+.lab h2{margin:0 0 12px;font-size:26px}
+.tabs{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.tabs button{border:2px solid var(--ink);background:#fff;border-radius:14px;padding:6px 16px;font-weight:800;font-size:16px}
+.tabs button[aria-selected="true"]{background:#1f3d36;color:#fff}
+.trace-wrap{position:relative;max-width:760px;margin:auto;touch-action:none}
+.trace-wrap canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.ghost{fill:#e2e8f0;font-family:Andika;font-weight:700}
+.feedback{min-height:30px;font-weight:700;font-size:18px;margin:10px 0 0}
+.feedback.ok{color:#047857}.feedback.no{color:#b91c1c}
+.quiz-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;max-width:760px;margin:14px auto}
+.opt{border:3px solid var(--ink);background:#fff;border-radius:20px;padding:14px 8px;font-size:58px;line-height:1.1;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:4px 4px 0 var(--ink)}
+.opt small{font-size:17px;font-weight:700}
+.opt.right{background:#d1fae5;border-color:#047857}
+.opt.wrong{background:#ffe4e6;border-color:#b91c1c;animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:99}
+@media (max-width:760px){.stage{grid-template-columns:1fr}.scene{border-inline-end:0;border-bottom:3px solid var(--ink);min-height:260px}.hero{grid-template-columns:1fr}.stars{justify-self:start}}
+</style>
+</head>
+<body>
+<header class="hsb-bar">
+  <a href="../"><span class="mark">HS</span>Hamad Smart Business</a>
+  <div class="tools">
+    <button class="pill" id="speedBtn" aria-pressed="false" title="سرعة النطق"><i>🐢</i><span>نطق عادي</span></button>
+    <button class="pill" data-sound-toggle aria-pressed="true"><i>🔊</i><span>الصوت يعمل</span></button>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div>
+      <h1>مغامرة الحروف: اسمع، شاهد، واكتب على 4 أسطر</h1>
+      <p>اضغط أي كلمة في البطاقات. تتحرك صورتها، وتسمع نطقها، وتُكتب حرفاً حرفاً على الأسطر الأربعة.</p>
+    </div>
+    <div class="stars" aria-live="polite"><b id="starCount">⭐ 0 / 12</b><small>نجوم الإتقان اليوم</small></div>
+  </section>
+
+  <section class="stage" id="stage" aria-label="مسرح الدرس">
+    <div class="scene" id="scene" aria-hidden="true">
+      <div class="sunny"></div><div class="cloud">☁️</div>
+      <div class="ground-lines"></div>
+      <div class="actor" id="actor">🍎</div>
+      <div class="prop" id="propA" style="inset-inline-start:12%"></div>
+      <div class="prop" id="propB" style="inset-inline-end:12%"></div>
+    </div>
+    <div class="board">
+      <h2 id="cardTitle">حرف A — صوت الفتحة القصيرة</h2>
+      <div class="meaning"><span class="w" id="wordEn">apple</span><span class="ar" id="wordAr">تفاحة</span></div>
+      <div class="lines" id="linesBox"></div>
+      <div class="legend" aria-label="دليل الألوان">
+        <span><i style="background:var(--target)"></i>الصوت المستهدف</span>
+        <span><i style="background:var(--soft)"></i>صوت ناعم</span>
+        <span><i style="background:var(--trigger)"></i>الحرف الذي يغيّر الصوت</span>
+        <span><i style="background:var(--silent)"></i>حرف نائم لا يُنطق</span>
+      </div>
+      <p class="note" id="wordNote"></p>
+      <div class="row">
+        <button class="btn" id="playBtn">▶ اسمع واكتب</button>
+        <button class="btn ghost" id="sayBtn">🔁 أعد النطق فقط</button>
+      </div>
+      <p class="sr" aria-live="polite" id="live"></p>
+    </div>
+  </section>
+
+  <div class="filters" role="group" aria-label="تصفية الدروس">
+    <button data-filter="all" aria-pressed="true">كل الدروس (6)</button>
+    <button data-filter="rules" aria-pressed="false">قواعد النطق A · C · G</button>
+    <button data-filter="traps" aria-pressed="false">p/b والحروف النائمة</button>
+  </div>
+  <section class="cards" id="cards" aria-label="بطاقات الحروف"></section>
+
+  <section class="lab" aria-labelledby="labTitle">
+    <h2 id="labTitle">مختبر التدريب</h2>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" aria-controls="tracePanel" id="tabTrace">✍️ اكتب بيدك على 4 أسطر</button>
+      <button role="tab" aria-selected="false" aria-controls="quizPanel" id="tabQuiz">🎧 اسمع واختر الصورة</button>
+    </div>
+    <div id="tracePanel" role="tabpanel" aria-labelledby="tabTrace">
+      <p>اكتب فوق الكلمة الرمادية بإصبعك أو بالفأرة، ثم اضغط «تحقّق من كتابتي».</p>
+      <div class="trace-wrap" id="traceWrap"></div>
+      <div class="row" style="justify-content:center;margin-top:14px">
+        <button class="btn" id="traceCheck">✅ تحقّق من كتابتي</button>
+        <button class="btn ghost" id="traceClear">🧽 امسح</button>
+        <button class="btn ghost" id="traceNext">الكلمة التالية</button>
+      </div>
+      <p class="feedback" id="traceFb" aria-live="polite"></p>
+    </div>
+    <div id="quizPanel" role="tabpanel" aria-labelledby="tabQuiz" hidden>
+      <p id="quizPrompt">اضغط «اسمع الكلمة» ثم اختر الصورة الصحيحة.</p>
+      <div class="row" style="justify-content:center"><button class="btn" id="quizHear">🎧 اسمع الكلمة</button><span id="quizStep" style="align-self:center;font-weight:700"></span></div>
+      <div class="quiz-grid" id="quizGrid"></div>
+      <p class="feedback" id="quizFb" aria-live="polite" style="text-align:center"></p>
+    </div>
+  </section>
+
+  <aside class="preview-note">
+    <p>ملاحظة تنفيذية: هذه عينة عرض مجانية مصغّرة لإثبات المنهجية والتفاعل فقط. عند التعاقد يتم إنتاج النسخة الكاملة (Masterpiece Edition) وفق نطاق وميزانية المشروع، مع إمكانية الترقية لمستوى إنتاج احترافي متقدم (صوتيات استوديو، مؤثرات بصرية مخصصة، وأدوات إنتاج عالية الدقة) مع الملفات المصدرية المفتوحة.</p>
+    <p class="en" style="direction:ltr;text-align:left">Preview Note: This is a complimentary preview sample to demonstrate structure and interactivity. Upon engagement, the full Masterpiece Edition scales to your project scope and budget—with optional Pro-Tier production upgrades (studio-grade audio, custom interactive visuals, and editable source files).</p>
+  </aside>
+</main>
+<canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+<script src="../assets/sfx.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const CARDS=[
+ {id:'a',cat:'rules',c:'#ef4444',d:'#b91c1c',t:'#fff5f5',badge:'A a',title:'حرف A — صوت الفتحة القصيرة /æ/',sub:'كل كلمة لها مشهدها المتحرك',words:[
+  {k:'apple',ar:'تفاحة',e:'🍎',a:'bounce',p:['🌳','🧺'],h:{0:'target'},note:'حرف a بين السطرين 2 و3، وحرف p ينزل للسطر 4، وحرف l يصعد للسطر 1.'},
+  {k:'ant',ar:'نملة',e:'🐜',a:'march',p:['🌿','🍃'],h:{0:'target'},note:'a وn بين السطرين 2 و3، وحرف t يصعد قليلاً نحو السطر 1.'},
+  {k:'hat',ar:'قبعة',e:'🎩',a:'spin',p:['✨','🎀'],h:{1:'target'},note:'حرف h يصعد للسطر 1، وحرف a يجلس بين السطرين 2 و3.'}]},
+ {id:'c',cat:'rules',c:'#0284c7',d:'#0369a1',t:'#f0f9ff',badge:'C c',title:'حرف C — صوتان: /k/ و /s/',sub:'قبل e وi وy يصبح c ناعماً /s/',words:[
+  {k:'cat',ar:'قطة',e:'🐱',a:'nod',p:['🧶','🐟'],h:{0:'target'},note:'c قوي /k/ لأن بعده a — كل الحروف تستقر على خط الأساس (السطر 3).'},
+  {k:'car',ar:'سيارة',e:'🚗',a:'drive',p:['🚦','🌲'],h:{0:'target'},note:'c قوي /k/ — الحروف الثلاثة كلها بين السطرين 2 و3.'},
+  {k:'city',ar:'مدينة',e:'🏙️',a:'float',p:['🚕','🌆'],h:{0:'soft',1:'trigger'},note:'c ناعم /s/ لأن بعده i ⭐ — لاحظ ذيل y ينزل للسطر 4.'},
+  {k:'ice',ar:'ثلج',e:'🧊',a:'spin',p:['❄️','⛄'],h:{1:'soft',2:'trigger'},note:'c ناعم /s/ لأن بعده e ⭐ — وحرف e في آخر الكلمة يجعل i تنطق باسمها.'}]},
+ {id:'g',cat:'rules',c:'#059669',d:'#047857',t:'#ecfdf5',badge:'G g',title:'حرف G — الزرافة والماعز',sub:'ذيل g ينزل دائماً للسطر الرابع',words:[
+  {k:'giraffe',ar:'زرافة',e:'🦒',a:'sway',p:['🌴','🌾'],h:{0:'soft',1:'trigger'},note:'g ناعم /dʒ/ قبل i ⭐ — ذيل g للسطر 4، وحرفا f يصعدان للسطر 1.'},
+  {k:'goat',ar:'ماعز',e:'🐐',a:'bounce',p:['⛰️','🌼'],h:{0:'target'},note:'g قوي /g/ لأن بعده o — لاحظ نزول ذيل g للسطر 4.'},
+  {k:'green',ar:'أخضر',e:'🥦',a:'nod',p:['🍀','🌱'],h:{0:'target'},note:'g قوي /g/ لأن بعده r.'},
+  {k:'gym',ar:'صالة رياضة',e:'🏋️',a:'bounce',p:['🏅','👟'],h:{0:'soft',1:'trigger'},note:'g ناعم /dʒ/ قبل y ⭐ — g وy كلاهما ينزل للسطر 4.'}]},
+ {id:'pb',cat:'traps',c:'#7c3aed',d:'#6d28d9',t:'#f5f3ff',badge:'p ↔ b',title:'الفرق بين p وb — الفخ الشائع للمتعلم العربي',sub:'p بنفخة هواء وتنزل للسطر 4 — b باهتزاز وتصعد للسطر 1',words:[
+  {k:'pen',ar:'قلم',e:'🖊️',a:'nod',p:['📒','💨'],h:{0:'target'},note:'💨 p بنفخة هواء — عمود p ينزل للسطر الرابع.'},
+  {k:'paper',ar:'ورقة',e:'📄',a:'float',p:['✏️','💨'],h:{0:'target',2:'target'},note:'💨 لاحظ حرفي p ينزلان للسطر الرابع بوضوح.'},
+  {k:'ball',ar:'كرة',e:'⚽',a:'bounce',p:['🥅','〰️'],h:{0:'target'},note:'〰️ b باهتزاز الأوتار الصوتية — عمود b يصعد للسطر الأول.'},
+  {k:'book',ar:'كتاب',e:'📖',a:'float',p:['🔖','〰️'],h:{0:'target'},note:'〰️ حرفا b وk يصعدان للسطر الأول.'}]},
+ {id:'sk',cat:'traps',c:'#64748b',d:'#475569',t:'#f1f5f9',badge:'kn',title:'الحرف النائم 😴: k قبل n',sub:'نكتب k ولا ننطقه',words:[
+  {k:'knee',ar:'ركبة',e:'🦵',a:'nod',p:['😴','⚽'],h:{0:'silent',1:'target'},note:'k نائم 😴 يُكتب ولا يُنطق — نبدأ النطق من n.'},
+  {k:'know',ar:'يعرف',e:'💡',a:'float',p:['😴','🤔'],h:{0:'silent',1:'target'},note:'k نائم 😴 يصعد للسطر 1، وننطق الكلمة /noʊ/.'},
+  {k:'knock',ar:'يطرق',e:'🚪',a:'nod',p:['😴','✊'],h:{0:'silent',1:'target'},note:'k نائم 😴 — نكتبه للسطر 1 وننطق n مباشرة.'}]},
+ {id:'sw',cat:'traps',c:'#db2777',d:'#be185d',t:'#fdf2f8',badge:'wr',title:'الحرف النائم 😴: w قبل r',sub:'نكتب w ونبدأ النطق من r',words:[
+  {k:'write',ar:'يكتب',e:'✍️',a:'nod',p:['😴','📝'],h:{0:'silent',1:'target'},note:'w نائم 😴 بين السطرين 2 و3 — نبدأ النطق من r.'},
+  {k:'wrong',ar:'خطأ',e:'❌',a:'spin',p:['😴','🙅'],h:{0:'silent',1:'target'},note:'w نائم 😴 — لاحظ ذيل g ينزل للسطر 4.'},
+  {k:'wrist',ar:'معصم',e:'⌚',a:'spin',p:['😴','🤚'],h:{0:'silent',1:'target'},note:'w نائم 😴 — نكتبه ونبدأ النطق من r.'}]}
+];
+const ALL={};CARDS.forEach(c=>c.words.forEach(w=>ALL[w.k]={...w,card:c}));
+const COLORS={target:'var(--target)',soft:'var(--soft)',trigger:'var(--trigger)',silent:'var(--silent)'};
+let rate=0.9,current='apple',stars=0;const earned=new Set();
+
+/* ---------- 4-line writing engine (lines measured from the real font) ---------- */
+const W=640,H=210,BASE=140;let M=null;
+function metrics(size){const c=document.createElement('canvas').getContext('2d');c.direction='ltr';c.font=`700 ${size}px Andika`;
+ const m=t=>c.measureText(t);return{asc:m('l').actualBoundingBoxAscent,x:m('x').actualBoundingBoxAscent,desc:m('p').actualBoundingBoxDescent,adv:t=>m(t).width};}
+function linesSVG(word,{ghost=false,size=110}={}){
+ M=metrics(size);const L1=BASE-M.asc,L2=BASE-M.x,L4=BASE+M.desc;
+ const total=M.adv(word);let x=(W-total)/2+20;
+ const glyphs=[...word].map((ch,i)=>{const gx=x;x+=M.adv(ch);return{ch,i,gx,w:M.adv(ch)}});
+ const lbl=(y,t)=>`<text class="lbl" x="${W-8}" y="${y-5}" text-anchor="end">${t}</text>`;
+ return `<svg viewBox="0 0 ${W} ${H}" direction="ltr" style="direction:ltr" role="img" aria-label="${word} مكتوبة على أربعة أسطر">
+ <line class="ln" x1="0" x2="${W}" y1="${L1}" y2="${L1}"/>${lbl(L1,'1')}
+ <line class="ln mid" x1="0" x2="${W}" y1="${L2}" y2="${L2}"/>${lbl(L2,'2')}
+ <line class="ln base" x1="0" x2="${W}" y1="${BASE}" y2="${BASE}"/>${lbl(BASE,'3')}
+ <line class="ln" x1="0" x2="${W}" y1="${L4}" y2="${L4}"/>${lbl(L4,'4')}
+ ${glyphs.map(g=>ghost?`<text class="ghost" x="${g.gx}" y="${BASE}" font-size="${size}">${g.ch}</text>`:'').join('')}
+ </svg>`;
+}
+function drawWord(w,animate=true){
+ const box=$('#linesBox');box.innerHTML=linesSVG(w.k);const svg=box.querySelector('svg');
+ const ns='http://www.w3.org/2000/svg';let x=(W-M.adv(w.k))/2+20;const els=[];
+ [...w.k].forEach((ch,i)=>{const t=document.createElementNS(ns,'text');t.textContent=ch;t.setAttribute('x',x);t.setAttribute('y',BASE);
+  t.setAttribute('font-size',110);t.setAttribute('font-family','Andika');t.setAttribute('font-weight','700');
+  const col=COLORS[w.h[i]]||'var(--ink)';t.style.fill=col;t.style.stroke=col;t.classList.add('glyph');
+  svg.appendChild(t);els.push(t);
+  if(w.h[i]==='silent'){const z=document.createElementNS(ns,'text');z.textContent='z z';z.setAttribute('x',x+M.adv(ch)/2-10);z.setAttribute('y',BASE-M.asc-8);z.classList.add('zzz');svg.appendChild(z);els.push(z)}
+  x+=M.adv(ch);});
+ if(!animate){els.forEach(e=>{e.style.fillOpacity=1;e.style.strokeDashoffset=0;e.classList.add('go')});return 0}
+ const per=Math.max(.35,.75*(.9/rate)),gl=els.filter(e=>e.classList.contains('glyph'));
+ gl.forEach((t,i)=>{t.style.setProperty('--d',per+'s');t.style.animationDelay=(i*per*.85)+'s';t.classList.add('go')});
+ els.filter(e=>e.classList.contains('zzz')).forEach(z=>{z.style.animationDelay=(per)+'s';z.classList.add('go')});
+ HSB.play('pencil',gl.length*per*.85);
+ return gl.length*per*.85+per;
+}
+
+/* ---------- scene ---------- */
+function setScene(w,animate){
+ const c=w.card,st=$('#stage').style;st.setProperty('--main',c.c);st.setProperty('--dark',c.d);st.setProperty('--tint',c.t);
+ const a=$('#actor');a.className='actor';a.textContent=w.e;void a.offsetWidth;
+ a.className='actor '+(animate?'enter ':'');setTimeout(()=>a.className='actor a-'+w.a,animate?600:0);
+ $('#scene').className='scene '+w.a;$('#propA').textContent=w.p[0];$('#propB').textContent=w.p[1];
+ $('#cardTitle').textContent=c.title;$('#wordEn').textContent=w.k;$('#wordAr').textContent=w.ar;$('#wordNote').textContent=w.note;
+ $$('.chip').forEach(ch=>ch.setAttribute('aria-current',String(ch.dataset.k===w.k)));
+}
+let lessonToken=0;
+function lesson(k){
+ const w=ALL[k];current=k;const my=++lessonToken;HSB.speech.stop();
+ HSB.play('whoosh');setScene(w,true);
+ setTimeout(()=>{if(my!==lessonToken)return;HSB.play('pop');
+  HSB.speech.speak(w.k,{rate,onend:()=>{if(my!==lessonToken)return;
+   const dur=drawWord(w,true);
+   setTimeout(()=>{if(my!==lessonToken)return;HSB.speech.speak(w.k,{rate:rate*.85,onend:()=>{if(my!==lessonToken)return;HSB.play('success');
+    $('#live').textContent=`${w.k}: ${w.ar}`;if(!earned.has('hear:'+k)&&[...earned].filter(e=>e.startsWith('hear:')).length<6)award('hear:'+k)}})},dur*1000);
+  }})},450);
+}
+function award(key){if(earned.has(key)||stars>=12)return;earned.add(key);stars++;$('#starCount').textContent=`⭐ ${stars} / 12`;HSB.play('star');if(stars===12){HSB.play('fanfare');confetti()}}
+
+/* ---------- cards ---------- */
+$('#cards').innerHTML=CARDS.map(c=>`<article class="card" data-cat="${c.cat}" style="--c:${c.c}">
+ <span class="badge">${c.badge}</span><h3>${c.title}</h3><p>${c.sub}</p>
+ <div class="chips">${c.words.map(w=>`<button class="chip" data-k="${w.k}" aria-label="${w.k} — ${w.ar}"><span class="e" aria-hidden="true">${w.e}</span>${w.k}</button>`).join('')}</div></article>`).join('');
+$$('.chip').forEach(b=>b.onclick=()=>{lesson(b.dataset.k);$('#stage').scrollIntoView({behavior:'smooth',block:'start'})});
+$$('.filters button').forEach(b=>b.onclick=()=>{HSB.play('tap');$$('.filters button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+ $$('.card').forEach(c=>c.hidden=!(b.dataset.filter==='all'||c.dataset.cat===b.dataset.filter))});
+$('#playBtn').onclick=()=>lesson(current);
+$('#sayBtn').onclick=()=>{HSB.play('pop');HSB.speech.speak(current,{rate})};
+$('#speedBtn').onclick=e=>{const slow=rate>.8;rate=slow?.65:.9;const b=e.currentTarget;b.setAttribute('aria-pressed',String(slow));b.querySelector('span').textContent=slow?'نطق بطيء':'نطق عادي';HSB.play('tap')};
+
+/* ---------- lab: trace ---------- */
+const TRACE=['apple','car','city','giraffe','pen','knee','write'];let ti=0,cv,cx,drawing=false,last=null;
+function setupTrace(){
+ const wrap=$('#traceWrap');wrap.innerHTML=linesSVG(TRACE[ti],{ghost:true})+'<canvas aria-label="لوحة الكتابة"></canvas>';
+ cv=wrap.querySelector('canvas');const r=wrap.getBoundingClientRect();cv.width=W*2;cv.height=H*2;cx=cv.getContext('2d');
+ cx.lineCap='round';cx.lineJoin='round';cx.strokeStyle='#1f3d36';cx.lineWidth=18;$('#traceFb').textContent='';$('#traceFb').className='feedback';
+}
+const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*cv.width,(e.clientY-r.top)/r.height*cv.height]};
+document.addEventListener('pointerdown',e=>{if(e.target!==cv)return;drawing=true;last=pos(e);cv.setPointerCapture(e.pointerId);HSB.play('tap')});
+document.addEventListener('pointermove',e=>{if(!drawing||e.target!==cv)return;const p=pos(e);cx.beginPath();cx.moveTo(...last);cx.lineTo(...p);cx.stroke();last=p});
+document.addEventListener('pointerup',()=>drawing=false);
+function checkTrace(){
+ const word=TRACE[ti],g=document.createElement('canvas');g.width=cv.width;g.height=cv.height;const gx=g.getContext('2d');
+ const s=2,m=metrics(110);gx.direction='ltr';gx.font=`700 ${110*s}px Andika`;gx.fillStyle='#000';gx.fillText(word,((W-m.adv(word))/2+20)*s,BASE*s);
+ const A=gx.getImageData(0,0,g.width,g.height).data,B=cx.getImageData(0,0,g.width,g.height).data;
+ let ghost=0,hit=0,ink=0,stray=0;
+ for(let i=3;i<A.length;i+=16){const isG=A[i]>60,isI=B[i]>60;if(isG){ghost++;if(isI)hit++}if(isI){ink++;if(!isG)stray++}}
+ const cover=ghost?hit/ghost:0,strayR=ink?stray/ink:1;const fb=$('#traceFb');
+ if(cover>.55&&strayR<.5){fb.textContent=`أحسنت! غطّيت ${Math.round(cover*100)}% من الكلمة ⭐`;fb.className='feedback ok';HSB.play('success');award('trace:'+word);HSB.speech.speak(word,{rate})}
+ else if(!ink){fb.textContent='ابدأ الكتابة فوق الكلمة الرمادية أولاً.';fb.className='feedback no';HSB.play('error')}
+ else{fb.textContent=`غطّيت ${Math.round(cover*100)}% فقط. تابع فوق الحروف الرمادية والتزم بالأسطر.`;fb.className='feedback no';HSB.play('error')}
+}
+$('#traceCheck').onclick=checkTrace;$('#traceClear').onclick=()=>{cx.clearRect(0,0,cv.width,cv.height);HSB.play('page')};
+$('#traceNext').onclick=()=>{ti=(ti+1)%TRACE.length;HSB.play('page');setupTrace()};
+
+/* ---------- lab: listen & choose ---------- */
+const QUIZ=[{t:'car',o:['car','city','ant','ball']},{t:'city',o:['cat','city','ice','hat']},{t:'ant',o:['apple','ant','goat','book']},{t:'write',o:['wrist','knee','write','pen']},{t:'ball',o:['ball','book','pen','paper']}];
+let qi=0,qDone=false;
+function renderQuiz(){qDone=false;const q=QUIZ[qi];$('#quizStep').textContent=`السؤال ${qi+1} من ${QUIZ.length}`;$('#quizFb').textContent='';
+ $('#quizGrid').innerHTML=q.o.map(k=>`<button class="opt" data-k="${k}"><span aria-hidden="true">${ALL[k].e}</span><small>${ALL[k].ar}</small></button>`).join('');
+ $$('.opt').forEach(b=>b.onclick=()=>{if(qDone)return;if(b.dataset.k===q.t){qDone=true;b.classList.add('right');HSB.play('success');
+  $('#quizFb').textContent=`صحيح! ${q.t} = ${ALL[q.t].ar}`;award('quiz:'+q.t);HSB.speech.speak(q.t,{rate});setTimeout(()=>{qi=(qi+1)%QUIZ.length;renderQuiz()},1800)}
+  else{b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');HSB.play('error');$('#quizFb').textContent='ليست هذه. اسمع مرة أخرى وجرّب.'}});}
+$('#quizHear').onclick=()=>{HSB.play('pop');HSB.speech.speak(QUIZ[qi].t,{rate})};
+$$('[role=tab]').forEach(t=>t.onclick=()=>{HSB.play('page');$$('[role=tab]').forEach(x=>{x.setAttribute('aria-selected',String(x===t));$('#'+x.getAttribute('aria-controls')).hidden=x!==t});
+ if(t.id==='tabQuiz'){renderQuiz();setTimeout(()=>$('#quizHear').click(),300)}});
+
+/* ---------- confetti ---------- */
+function confetti(){const c=$('#confetti'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+ const P=Array.from({length:160},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,vy:2+Math.random()*4,vx:-2+Math.random()*4,r:Math.random()*6.28,s:6+Math.random()*8,col:['#ffd84d','#ef4444','#0284c7','#059669','#7c3aed'][Math.floor(Math.random()*5)]}));
+ let f=0;(function loop(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.col;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});if(++f<240)requestAnimationFrame(loop);else x.clearRect(0,0,c.width,c.height)})();}
+
+Promise.all([document.fonts.load('700 110px Andika'),document.fonts.ready]).catch(()=>{}).then(()=>{setScene(ALL.apple,false);drawWord(ALL.apple,false);setupTrace()});
+</script>
+</body>
+</html>

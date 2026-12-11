@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة مراجعة جودة الدورات الإلكترونية | Hamad Smart Business</title>
+<meta name="description" content="عينة تفاعلية لمراجعة جودة دورة إلكترونية: 8 ملاحظات مصنفة، مؤشر جاهزية حي، فحص قبل/بعد للصوت والاختبارات وRTL والتباين، وتصدير CSV وPDF.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&family=Bricolage+Grotesque:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+:root{--petrol:#12343b;--petrol2:#1d4d57;--line:#d7e0e2;--bg:#f3f6f6;--ink:#0f1f24;--muted:#5b6f74;--crit:#dc2626;--major:#d97706;--minor:#2563eb;--ok:#059669}
+body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:1180px;margin:0 auto;padding:26px clamp(14px,4vw,40px) 40px}
+.code{font-family:"IBM Plex Mono",monospace;direction:ltr;unicode-bidi:isolate;font-size:.92em}
+.top{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:stretch}
+.intro{background:var(--petrol);color:#eaf2f2;border-radius:18px;padding:28px 30px;position:relative;overflow:hidden}
+.intro h1{font-size:clamp(26px,3.6vw,38px);line-height:1.25;margin:0 0 10px;color:#fff}
+.intro p{margin:0 0 18px;max-width:58ch;color:#bcd2d4}
+.intro .meta{display:flex;gap:22px;flex-wrap:wrap;font-size:14px;color:#9fc0c3}
+.intro .meta b{display:block;color:#fff;font-size:22px}
+.intro svg.scan{pointer-events:none;z-index:0;position:absolute;inset-inline-start:-40px;bottom:-40px;width:220px;opacity:.12}
+.actions{position:relative;z-index:1;display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.btn{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;border-radius:10px;padding:8px 14px;font-weight:600;font-size:14px}
+.btn:hover{background:rgba(255,255,255,.16)}
+.btn.primary{background:#ffd84d;color:var(--petrol);border-color:#ffd84d}
+.gauge{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+.gauge svg{width:190px;height:190px}
+.gauge .num{font:700 44px "Bricolage Grotesque",sans-serif;fill:var(--ink)}
+.gauge .sub{font:500 13px "IBM Plex Sans Arabic";fill:var(--muted)}
+.decision{font-weight:700;padding:6px 14px;border-radius:999px;font-size:15px}
+.decision.stop{background:#fee2e2;color:#991b1b}.decision.fix{background:#fef3c7;color:#92400e}.decision.go{background:#d1fae5;color:#065f46}
+.counts{display:flex;gap:14px;font-size:14px;color:var(--muted)}
+.counts b{font-size:18px}
+.transcript{margin-top:14px;background:rgba(0,0,0,.2);border-radius:10px;padding:10px 14px;font-size:15px;line-height:1.8;color:#e5efef;display:none}
+.transcript.on{display:block}
+.transcript mark{background:#ffd84d;color:var(--petrol);border-radius:3px}
+section.block{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px clamp(16px,3vw,28px);margin-top:22px}
+section.block>h2{margin:0 0 4px;font-size:22px}
+section.block>p.lead{margin:0 0 16px;color:var(--muted)}
+/* inspector */
+.itabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:16px}
+.itabs button{border:0;background:none;padding:10px 14px;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-1px}
+.itabs button[aria-selected="true"]{color:var(--petrol);border-color:var(--petrol)}
+.ba{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:14px}
+.ba button{border:0;background:#fff;padding:7px 16px;font-weight:600}
+.ba button[aria-pressed="true"].bad{background:var(--crit);color:#fff}
+.ba button[aria-pressed="true"].good{background:var(--ok);color:#fff}
+.ipanel{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;align-items:start}
+.screen{background:#0f1f24;border-radius:14px;padding:16px;color:#e2e8f0;min-height:230px;position:relative}
+.screen canvas{width:100%;height:auto;aspect-ratio:8/3;display:block;background:#0b171b;border-radius:8px}
+.screen .tl{direction:ltr;display:flex;justify-content:space-between;font-size:12px;color:#8aa5aa;margin-top:8px}
+.verdict{border-radius:12px;padding:14px;font-size:15px}
+.verdict.bad{background:#fef2f2;border:1px solid #fecaca}.verdict.good{background:#ecfdf5;border:1px solid #a7f3d0}
+.verdict h3{margin:0 0 6px;font-size:16px}
+.lms{background:#fff;color:var(--ink);border-radius:10px;padding:14px}
+.lms .q{font-weight:700;margin-bottom:10px}
+.lms .o{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:6px 0;display:flex;justify-content:space-between}
+.lms .o.pick-bad{border-color:var(--crit);background:#fef2f2}.lms .o.pick-good{border-color:var(--ok);background:#ecfdf5}
+.slide{background:#fff;color:var(--ink);border-radius:10px;padding:18px;font-size:19px;font-weight:600}
+.video{border-radius:10px;height:200px;position:relative;overflow:hidden;background:linear-gradient(135deg,#f8fafc,#e2e8f0 60%,#fff)}
+.video .sub{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);padding:6px 14px;border-radius:6px;font-size:17px;white-space:nowrap}
+.ratio{font:700 26px "Bricolage Grotesque";direction:ltr;display:inline-block}
+/* pillars */
+.pillars{display:grid;gap:12px}
+.pillar .row{display:flex;justify-content:space-between;font-size:15px;margin-bottom:5px}
+.bar{height:10px;background:#e8eeef;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+/* table */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 14px;font-weight:600;font-size:14px}
+.chips button[aria-pressed="true"]{background:var(--petrol);color:#fff;border-color:var(--petrol)}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:820px}
+th{text-align:start;font-weight:600;color:var(--muted);padding:10px;border-bottom:2px solid var(--line);font-size:13px}
+td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr.done td{opacity:.45}
+tr.done td:last-child{opacity:1}
+.sev{font-weight:700;font-size:13px;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.sev.critical{background:#fee2e2;color:#991b1b}.sev.major{background:#fef3c7;color:#92400e}.sev.minor{background:#dbeafe;color:#1e40af}
+.fix{color:#065f46}
+.resolve{border:1px solid var(--petrol);background:#fff;color:var(--petrol);border-radius:8px;padding:5px 10px;font-weight:600;font-size:13px;white-space:nowrap}
+tr.done .resolve{background:var(--ok);border-color:var(--ok);color:#fff}
+/* plan */
+.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative}
+.plan .step{padding:16px 18px;border-inline-start:3px solid var(--petrol2)}
+.plan .step h3{margin:0 0 4px;font-size:16px}
+.plan .step .d{font-size:13px;color:var(--muted);font-weight:600}
+.plan .step p{margin:6px 0 0;font-size:14.5px}
+.deliv{margin-top:16px;background:var(--bg);border-radius:12px;padding:14px 18px;font-size:15px}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
+@media (max-width:640px){table{min-width:0}thead{display:none}tr{display:block;border-bottom:1px solid var(--line);padding:10px 0}td{display:block;border:0;padding:4px 0}}
+@media (max-width:900px){.top{grid-template-columns:1fr}.ipanel{grid-template-columns:1fr}.plan{grid-template-columns:1fr}}
+@media print{body{background:#fff}.intro{background:#fff;color:#000;border:1px solid #ccc}.intro h1,.intro .meta b{color:#000}.intro p,.intro .meta{color:#333}#inspector,.actions,.resolve,.chips{display:none!important}section.block{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="hsb-bar">
+  <a href="../"><span class="mark">HS</span>Hamad Smart Business</a>
+  <div class="tools"><button class="pill" data-sound-toggle aria-pressed="true"><i>🔊</i><span>الصوت يعمل</span></button></div>
+</header>
+<main>
+  <div class="top">
+    <section class="intro">
+      <svg class="scan" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="#fff" stroke-width="3"/><circle cx="50" cy="50" r="30" fill="none" stroke="#fff" stroke-width="3"/><path d="M50 50 L96 50" stroke="#fff" stroke-width="3"/></svg>
+      <h1>تقرير مراجعة جودة دورة إلكترونية</h1>
+      <p>دورة «خدمة العملاء الاحترافية» — 6 وحدات. كل ملاحظة محددة بالدقيقة أو الشريحة، ومعها تصحيح جاهز للتنفيذ. أغلق الملاحظات لترى أثرها على قرار النشر.</p>
+      <div class="meta">
+        <span><b>8</b>ملاحظات موثقة</span>
+        <span><b>5</b>محاور تقييم موزونة</span>
+        <span><b>50 / 10</b>دورة / أيام في خطة المشروع</span>
+      </div>
+      <div class="actions no-print">
+        <button class="btn primary" id="briefBtn">🎙️ استمع لملخص المراجع</button>
+        <button class="btn" id="csvBtn">⬇ تصدير Excel (CSV)</button>
+        <button class="btn" id="pdfBtn">🖨 حفظ PDF</button>
+        <button class="btn" id="resetBtn">↺ إعادة الضبط</button>
+      </div>
+      <div class="transcript" id="transcript" aria-live="polite"></div>
+    </section>
+    <aside class="gauge" aria-live="polite">
+      <svg viewBox="0 0 200 200" role="img" aria-labelledby="gTitle"><title id="gTitle">مؤشر الجاهزية للنشر</title>
+        <circle cx="100" cy="100" r="84" fill="none" stroke="#e8eeef" stroke-width="16"/>
+        <circle id="gArc" cx="100" cy="100" r="84" fill="none" stroke="#d97706" stroke-width="16" stroke-linecap="round" transform="rotate(-90 100 100)" stroke-dasharray="527.8" stroke-dashoffset="527.8" style="transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1),stroke .4s"/>
+        <text class="num" x="100" y="110" text-anchor="middle" id="gNum">0%</text>
+        <text class="sub" x="100" y="136" text-anchor="middle">جاهزية النشر</text>
+      </svg>
+      <span class="decision" id="decision"></span>
+      <div class="counts"><span><b id="cC" style="color:var(--crit)">2</b> حرجة</span><span><b id="cM" style="color:var(--major)">3</b> رئيسية</span><span><b id="cN" style="color:var(--minor)">3</b> تحسينية</span></div>
+    </aside>
+  </div>
+
+  <section class="block" id="inspector">
+    <h2>معمل الفحص: قبل التصحيح وبعده</h2>
+    <p class="lead">أربع ملاحظات تُعرض كما يراها المتدرب، ثم بعد تطبيق التصحيح المقترح.</p>
+    <div class="itabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="audio">🎙️ الصوت <span class="code">QA-03</span></button>
+      <button role="tab" aria-selected="false" data-tab="quiz">🧪 مفتاح الإجابة <span class="code">QA-01</span></button>
+      <button role="tab" aria-selected="false" data-tab="rtl">↔ اتجاه النص <span class="code">QA-06</span></button>
+      <button role="tab" aria-selected="false" data-tab="contrast">👁 تباين الترجمة <span class="code">QA-07</span></button>
+    </div>
+    <div class="ba" role="group" aria-label="عرض الحالة"><button class="bad" aria-pressed="true" data-mode="bad">❌ قبل التصحيح</button><button class="good" aria-pressed="false" data-mode="good">✅ بعد التصحيح</button></div>
+    <div class="ipanel"><div class="screen" id="screen"></div><div class="verdict" id="verdict"></div></div>
+  </section>
+
+  <section class="block">
+    <h2>محاور الجودة الخمسة</h2>
+    <p class="lead">تتحدث الدرجات تلقائياً عند إغلاق أي ملاحظة في السجل.</p>
+    <div class="pillars" id="pillars"></div>
+  </section>
+
+  <section class="block">
+    <h2>سجل الملاحظات</h2>
+    <p class="lead" id="openCount"></p>
+    <div class="chips" role="group" aria-label="تصفية حسب الدرجة">
+      <button data-sev="all" aria-pressed="true">الكل (8)</button>
+      <button data-sev="critical" aria-pressed="false">🔴 حرجة — تمنع النشر</button>
+      <button data-sev="major" aria-pressed="false">🟠 رئيسية — تؤثر على الفهم</button>
+      <button data-sev="minor" aria-pressed="false">🔵 تحسينية</button>
+    </div>
+    <div class="tablewrap"><table><thead><tr><th>الكود</th><th>الدرجة</th><th>الموقع</th><th>الخلل وأثره</th><th>التصحيح الجاهز</th><th>الإجراء</th></tr></thead><tbody id="tbody"></tbody></table></div>
+  </section>
+
+  <section class="block">
+    <h2>خطة تسليم 50 دورة خلال 10 أيام</h2>
+    <p class="lead">بطاقة فحص موحدة لكل دورة، وتسليم يومي يمكن متابعته.</p>
+    <div class="plan">
+      <div class="step"><span class="d">اليوم 1</span><h3>المعايرة — 5 دورات</h3><p>تطبيق بطاقة الفحص على أول 5 دورات ومطابقة مستوى الصرامة مع فريق الإنتاج قبل التوسع.</p></div>
+      <div class="step"><span class="d">الأيام 2–9</span><h3>الإنتاج — 40 دورة</h3><p>5 دورات يومياً، مع سجل موحد (Excel + PDF) محدد بالثانية والشريحة لتسريع عمل المونتير والمصمم.</p></div>
+      <div class="step"><span class="d">اليوم 10</span><h3>الإغلاق — 5 دورات + فحص نهائي</h3><p>آخر دفعة مع التحقق من إغلاق كل الملاحظات الحرجة (Regression Check) وإصدار شهادة الجاهزية.</p></div>
+    </div>
+    <div class="deliv"><b>مخرجات كل دورة:</b> بطاقة جودة + جدول تصحيحات + قرار واضح: جاهز للنشر / تعديل بسيط / إيقاف مؤقت لخلل حرج.</div>
+  </section>
+
+  <aside class="preview-note">
+    <p>ملاحظة تنفيذية: هذه عينة عرض مجانية مصغّرة لإثبات المنهجية والتفاعل فقط. عند التعاقد يتم إنتاج النسخة الكاملة (Masterpiece Edition) وفق نطاق وميزانية المشروع، مع إمكانية الترقية لمستوى إنتاج احترافي متقدم (صوتيات استوديو، مؤثرات بصرية مخصصة، وأدوات إنتاج عالية الدقة) مع الملفات المصدرية المفتوحة.</p>
+  </aside>
+  <footer>حمد فلاح الفهد — مراجعة وضمان جودة التعليم الإلكتروني · hffahad@gmail.com · عينة توضيحية لا تتضمن مواد عميل حقيقية.</footer>
+</main>
+<script src="../assets/sfx.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const PILLARS=[{id:'lang',name:'الدقة اللغوية وسلامة المصطلحات',color:'#12343b'},{id:'av',name:'جودة الصوت والفيديو والتزامن',color:'#0284c7'},{id:'id',name:'التصميم التعليمي ومواءمة الأهداف',color:'#0f766e'},{id:'quiz',name:'سلامة الاختبارات وروابط LMS',color:'#d97706'},{id:'rtl',name:'التوافق البصري وRTL والتباين',color:'#7c3aed'}];
+const DEFECTS=[
+{id:'QA-01',sev:'critical',l:'حرجة',p:'quiz',w:8,loc:'الاختبار النهائي — سؤال 9',cat:'مفتاح الإجابة (LMS)',desc:'الإجابة الصحيحة مضبوطة على (ب) بينما الوحدة 3 تشرح أن الصواب (أ)، فيرسب المتدرب الذي أجاب صحيحاً.',fix:'تعديل مفتاح التصحيح إلى (أ) وإضافة تغذية راجعة تشير إلى الوحدة 3.'},
+{id:'QA-02',sev:'critical',l:'حرجة',p:'quiz',w:7,loc:'الوحدة 4 — مرفق النشاط العملي',cat:'رابط تالف (SCORM/PDF)',desc:'زر «تحميل نموذج تقييم المكالمة» يعيد خطأ 404، فيتعطل شرط إكمال الوحدة.',fix:'إعادة رفع الملف بمسار نسبي صحيح داخل حزمة SCORM ثم اختبار التحميل.'},
+{id:'QA-03',sev:'major',l:'رئيسية',p:'av',w:4,loc:'الوحدة 2 — فيديو 4 — الدقيقة 03:18',cat:'تزامن الصوت وجودته',desc:'صوت مكتوم مع تشويش خفيف، ويتأخر عن انتقال الشريحة عند الفقرة الثانية.',fix:'مواءمة مسار الصوت، وإزالة التشويش، وضبط المستوى عند ‎-14 LUFS.'},
+{id:'QA-04',sev:'major',l:'رئيسية',p:'lang',w:3,loc:'الوحدة 1 — الشريحتان 7 و12',cat:'تدقيق لغوي ومصطلحي',desc:'همزة قطع خاطئة («إستقبال» بدل «استقبال») وترجمتان مختلفتان لـ CRM.',fix:'تصويب الهمزة وتوحيد المصطلح: «نظام إدارة علاقات العملاء (CRM)».'},
+{id:'QA-05',sev:'major',l:'رئيسية',p:'id',w:3,loc:'الوحدة 5 — نهاية الدرس 2',cat:'مواءمة الأهداف',desc:'الهدف الثالث يطلب معالجة شكوى عميل غاضب عملياً، والدرس اكتفى بالتعريف النظري.',fix:'إضافة سيناريو حواري قصير (قبل/بعد) يطبق خطوات الاحتواء والحل في 45 ثانية.'},
+{id:'QA-06',sev:'minor',l:'تحسينية',p:'rtl',w:1.5,loc:'الوحدة 3 — شريحة 4',cat:'تنسيق RTL والأرقام',desc:'الأقواس حول النسبة (95%) تظهر معكوسة لأن مربع النص مضبوط على اتجاه LTR.',fix:'ضبط مربع النص على RTL وعزل الأرقام والاختصارات الإنجليزية.'},
+{id:'QA-07',sev:'minor',l:'تحسينية',p:'av',w:1.5,loc:'الوحدة 6 — فيديو الخاتمة — 01:05',cat:'تباين الترجمة النصية',desc:'ترجمة رمادية فاتحة فوق خلفية بيضاء، يصعب قراءتها على الهاتف.',fix:'نص أبيض فوق شريط داكن شبه شفاف لتحقيق تباين WCAG AA (4.5:1 على الأقل).'},
+{id:'QA-08',sev:'minor',l:'تحسينية',p:'id',w:1,loc:'جميع الوحدات — الشريحة الختامية',cat:'تجربة المتعلم',desc:'الانتقال مباشرة إلى الاختبار دون ملخص لأهم 3 نقاط في الوحدة.',fix:'إدراج شريحة «خلاصة في 30 ثانية» قبل كل اختبار وحدة.'}];
+const resolved=new Set();let sevFilter='all';
+const openW=p=>DEFECTS.filter(d=>!resolved.has(d.id)&&(!p||d.p===p)).reduce((a,d)=>a+d.w,0);
+function score(){return Math.round(100-openW()*0.75)}
+function pillarScore(id){return Math.max(0,Math.round(100-openW(id)*4))}
+function render(){
+ const s=score(),open=DEFECTS.filter(d=>!resolved.has(d.id));
+ const crit=open.filter(d=>d.sev==='critical').length,maj=open.filter(d=>d.sev==='major').length,min=open.filter(d=>d.sev==='minor').length;
+ $('#gNum').textContent=s+'%';$('#gArc').style.strokeDashoffset=527.8*(1-s/100);
+ $('#gArc').style.stroke=crit?'#dc2626':maj?'#d97706':'#059669';
+ const dec=$('#decision');dec.className='decision '+(crit?'stop':maj?'fix':'go');
+ dec.textContent=crit?`إيقاف مؤقت — ${crit===1?'ملاحظة حرجة واحدة تمنع':'ملاحظتان حرجتان تمنعان'} النشر`:maj?'تعديلات مطلوبة قبل النشر':'جاهز للنشر ✓';
+ $('#cC').textContent=crit;$('#cM').textContent=maj;$('#cN').textContent=min;
+ $('#openCount').textContent=open.length?(open.length===1?'ملاحظة واحدة مفتوحة من 8':open.length===2?'ملاحظتان مفتوحتان من 8':`${open.length} ملاحظات مفتوحة من 8`):'كل الملاحظات مغلقة — الدورة جاهزة للنشر.';
+ $('#pillars').innerHTML=PILLARS.map(p=>{const v=pillarScore(p.id);return`<div class="pillar"><div class="row"><span>${p.name}</span><b>${v}%</b></div><div class="bar"><i style="width:${v}%;background:${p.color}"></i></div></div>`}).join('');
+ $('#tbody').innerHTML=DEFECTS.filter(d=>sevFilter==='all'||d.sev===sevFilter).map(d=>`<tr class="${resolved.has(d.id)?'done':''}"><td><span class="code">${d.id}</span></td><td><span class="sev ${d.sev}">${d.l}</span></td><td>${d.loc}<br><small style="color:var(--muted)">${d.cat}</small></td><td>${d.desc}</td><td class="fix">${d.fix}</td><td><button class="resolve" data-id="${d.id}" aria-pressed="${resolved.has(d.id)}">${resolved.has(d.id)?'✓ مُغلقة':'إغلاق'}</button></td></tr>`).join('');
+ $$('.resolve').forEach(b=>b.onclick=()=>{const id=b.dataset.id,wasCrit=DEFECTS.some(d=>d.sev==='critical'&&!resolved.has(d.id));
+  if(resolved.has(id)){resolved.delete(id);HSB.play('tap')}else{resolved.add(id);HSB.play(score()===100?'fanfare':'success')}
+  render()});
+}
+$$('.chips button').forEach(b=>b.onclick=()=>{sevFilter=b.dataset.sev;$$('.chips button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));HSB.play('tap');render()});
+$('#resetBtn').onclick=()=>{resolved.clear();HSB.play('page');render()};
+$('#pdfBtn').onclick=()=>{HSB.play('tap');print()};
+$('#csvBtn').onclick=()=>{HSB.play('success');
+ const rows=[['الكود','الدرجة','المحور','الموقع','التصنيف','الخلل','التصحيح','الحالة'],...DEFECTS.map(d=>[d.id,d.l,PILLARS.find(p=>p.id===d.p).name,d.loc,d.cat,d.desc,d.fix,resolved.has(d.id)?'مُغلقة':'مفتوحة']),[],['جاهزية النشر',score()+'%']];
+ const csv='﻿'+rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='QA_Report_Course_Sample.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+
+/* voice briefing */
+$('#briefBtn').onclick=()=>{
+ const tr=$('#transcript'),b=$('#briefBtn');
+ if(b.dataset.on){HSB.speech.stop();delete b.dataset.on;b.textContent='🎙️ استمع لملخص المراجع';return}
+ const open=DEFECTS.filter(d=>!resolved.has(d.id)),crit=open.filter(d=>d.sev==='critical');
+ const text=crit.length?`ملخص المراجعة: جاهزية الدورة الآن ${score()} بالمئة. توجد ${crit.length===1?'ملاحظة حرجة واحدة تمنع':'ملاحظتان حرجتان تمنعان'} النشر: ${crit.map(d=>d.cat).join('، و')}. أوصي بإغلاقها أولاً، ثم معالجة الملاحظات الرئيسية المتعلقة بالصوت واللغة والأهداف.`:open.length?`ملخص المراجعة: أُغلقت الملاحظات الحرجة، والجاهزية ${score()} بالمئة. يتبقى ${open.length} من الملاحظات غير الحرجة، ويمكن النشر بعد تعديلات قصيرة.`:'ملخص المراجعة: أُغلقت جميع الملاحظات، والدورة جاهزة للنشر.';
+ tr.classList.add('on');tr.innerHTML=text;HSB.play('tap');
+ const ok=HSB.speech.speak(text,{lang:'ar-SA',rate:1,onstart:()=>{b.dataset.on=1;b.textContent='⏹ إيقاف الملخص'},
+  onword:i=>{const end=text.indexOf(' ',i);tr.innerHTML=text.slice(0,i)+'<mark>'+text.slice(i,end<0?undefined:end)+'</mark>'+(end<0?'':text.slice(end))},
+  onend:()=>{delete b.dataset.on;b.textContent='🎙️ استمع لملخص المراجع';tr.innerHTML=text}});
+ if(!ok)tr.innerHTML=text+'<br><small>لا يتوفر صوت عربي على هذا الجهاز، لذلك يظهر الملخص نصاً.</small>';
+};
+
+/* inspector */
+let tab='audio',mode='bad',raf=0;
+const lum=h=>{const c=h.match(/\w\w/g).map(x=>parseInt(x,16)/255).map(v=>v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4));return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const ratio=(a,b)=>{const[x,y]=[lum(a),lum(b)].sort((m,n)=>n-m);return((x+.05)/(y+.05)).toFixed(2)};
+const VIEWS={
+ audio:{bad:{screen:`<canvas id="wave" width="800" height="300"></canvas><div class="tl"><span>03:18 ▲ انتقال الشريحة</span><span>03:21</span></div><div style="margin-top:12px"><button class="btn primary" id="sigBtn">▶ شغّل المقطع</button></div>`,
+   v:`<h3>❌ قبل: صوت مكتوم + تشويش + تأخر</h3><p>المقطع يبدأ بعد انتقال الشريحة بنحو نصف ثانية، والترددات العالية مقطوعة، ويوجد هسيس ثابت في الخلفية.</p><p><small>محاكاة صوتية مولّدة برمجياً لتوضيح نوع الخلل.</small></p>`},
+  good:{v:`<h3>✅ بعد: صوت نقي ومتزامن</h3><p>المسار متزامن مع الشريحة، بلا تشويش، وبمستوى موحد ‎-14 LUFS لكل فيديوهات الدورة.</p>`}},
+ quiz:{bad:{screen:`<div class="lms"><div class="q">سؤال 9: ما الخطوة الأولى عند استقبال شكوى عميل؟</div><div class="o pick-bad"><span>أ) الاستماع الكامل دون مقاطعة — <b>اختيار المتدرب</b></span><span>✗ خطأ</span></div><div class="o"><span>ب) عرض تعويض فوري</span><span style="color:var(--crit)">🔑 المفتاح المسجّل</span></div><div class="o"><span>ج) تحويل المكالمة للمشرف</span></div></div>`,
+   v:`<h3>❌ قبل: المتدرب المحق يرسب</h3><p>الوحدة 3 تشرح أن الاستماع أولاً هو الصواب، لكن مفتاح LMS مضبوط على (ب).</p>`},
+  good:{screen:`<div class="lms"><div class="q">سؤال 9: ما الخطوة الأولى عند استقبال شكوى عميل؟</div><div class="o pick-good"><span>أ) الاستماع الكامل دون مقاطعة — <b>اختيار المتدرب</b></span><span>✓ صحيح</span></div><div class="o"><span>ب) عرض تعويض فوري</span></div><div class="o"><span>ج) تحويل المكالمة للمشرف</span></div><p style="margin:10px 0 0;font-size:14px;color:#065f46">تغذية راجعة: أحسنت. راجع «نموذج الاحتواء» في الوحدة 3.</p></div>`,
+   v:`<h3>✅ بعد: مفتاح مطابق للمحتوى</h3><p>المفتاح على (أ) مع تغذية راجعة تربط السؤال بمصدره في الدورة.</p>`}},
+ rtl:{bad:{screen:`<div class="slide" dir="ltr" style="text-align:left">بلغت نسبة رضا العملاء (95%)</div><p style="font-size:13px;color:#8aa5aa">مربع النص مضبوط على LTR في أداة التأليف.</p>`,
+   v:`<h3>❌ قبل: أقواس معكوسة وترتيب مضطرب</h3><p>القوسان والنسبة تظهر في الطرف الخطأ من الجملة العربية.</p>`},
+  good:{screen:`<div class="slide" dir="rtl">بلغت نسبة رضا العملاء (<bdi>95%</bdi>)</div><p style="font-size:13px;color:#8aa5aa">مربع النص RTL، والرقم معزول الاتجاه.</p>`,
+   v:`<h3>✅ بعد: قراءة سليمة من اليمين</h3><p>الأقواس في مكانها، والرقم يُقرأ كما هو.</p>`}},
+ contrast:{bad:{screen:()=>`<div class="video"><span class="sub" style="color:#cbd5e1;background:transparent">نختم بأهم خطوات الاحتواء</span></div><p style="margin:10px 0 0">نسبة التباين: <span class="ratio" style="color:#fca5a5">${ratio('cbd5e1','f8fafc')}:1</span></p>`,
+   v:`<h3>❌ قبل: تباين غير كافٍ</h3><p>الحد الأدنى المطلوب للنص العادي في WCAG AA هو 4.5:1.</p>`},
+  good:{screen:()=>`<div class="video"><span class="sub" style="color:#fff;background:rgba(15,23,42,.78)">نختم بأهم خطوات الاحتواء</span></div><p style="margin:10px 0 0">نسبة التباين: <span class="ratio" style="color:#86efac">${ratio('ffffff','2b3441')}:1</span></p>`,
+   v:`<h3>✅ بعد: يتجاوز WCAG AA</h3><p>شريط داكن شبه شفاف خلف نص أبيض، واضح على أي خلفية.</p>`}}
+};
+function drawInspector(){
+ cancelAnimationFrame(raf);
+ const V=VIEWS[tab],cur=V[mode];const sc=cur.screen||V.bad.screen;
+ $('#screen').innerHTML=typeof sc==='function'?sc():sc;
+ const vd=$('#verdict');vd.className='verdict '+mode;vd.innerHTML=cur.v;
+ if(tab==='audio'){const btn=$('#sigBtn');btn.textContent=mode==='bad'?'▶ شغّل المقطع قبل التصحيح':'▶ شغّل المقطع بعد التصحيح';btn.onclick=playSignal;idleWave()}
+}
+function idleWave(){const c=$('#wave');if(!c)return;const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.strokeStyle='#33525a';x.lineWidth=2;x.beginPath();x.moveTo(0,150);x.lineTo(800,150);x.stroke();marker(x)}
+function marker(x){const mx=800*0.05/3.2;x.strokeStyle='#ffd84d';x.setLineDash([6,6]);x.beginPath();x.moveTo(mx,0);x.lineTo(mx,300);x.stroke();x.setLineDash([]);x.fillStyle='#ffd84d';x.font='600 22px IBM Plex Sans Arabic';x.direction='ltr';x.textAlign='left';x.fillText('بداية الشريحة',mx+8,28)}
+function playSignal(){
+ const r=HSB.signal(mode==='good',()=>{});if(!r){return}
+ const c=$('#wave'),x=c.getContext('2d'),buf=new Float32Array(r.analyser.fftSize);const hist=[];const T=3.2,t0=r.ctx.currentTime;
+ (function loop(){const el=r.ctx.currentTime-t0;r.analyser.getFloatTimeDomainData(buf);let pk=0;for(const v of buf)pk=Math.max(pk,Math.abs(v));hist.push(pk);
+  x.clearRect(0,0,800,300);const n=hist.length,col=mode==='good'?'#34d399':'#f87171';x.fillStyle=col;
+  hist.forEach((v,i)=>{const px=(i/(T*60))*800,h=Math.min(140,v*260);x.fillRect(px,150-h,2.2,h*2||1)});
+  // slide-change marker sits at the point the clean audio starts
+  marker(x);
+  if(el<T&&tab==='audio')raf=requestAnimationFrame(loop)})();
+}
+$$('.itabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;$$('.itabs button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));HSB.play('page');drawInspector()});
+$$('.ba button').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;$$('.ba button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));HSB.play(mode==='good'?'success':'error');drawInspector()});
+render();drawInspector();
+</script>
+</body>
+</html>

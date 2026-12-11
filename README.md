@@ -1,0 +1,16 @@
+# Hamad Falah Al-Fahad — Interactive Learning Portfolio
+
+Live site: https://hamadffalah-dot.github.io/hamad-portfolio/
+
+| Sample | Target |
+|---|---|
+| [01 · Animated phonics & 4-line writing](01-phonics/) | Mostaql #1297607 |
+| [02 · E-learning QA dashboard](02-course-qa/) | Mostaql #1297468 |
+| [03 · Water cycle inquiry lesson](03-water-cycle/) | Bakura Edutainments (Indeed) |
+| [04 · Pip’s Big Adventure animatic](04-storyboard/) | OryxLedger (Indeed) |
+
+Ready-to-review application texts: [PROPOSALS.md](PROPOSALS.md)
+
+All sound effects are synthesized in the browser (Web Audio API, `assets/sfx.js`); narration uses the device’s best available voice (Web Speech API). No audio files, no build step.
+
+Contact: hffahad@gmail.com · +965 50666722

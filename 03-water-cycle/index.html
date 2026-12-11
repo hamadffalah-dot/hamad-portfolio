@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Water Cycle — Inquiry Science Lesson (Ages 8–10) | Hamad Smart Business</title>
+<meta name="description" content="Interactive inquiry-led science lesson on the water cycle for ages 8–10: animated cycle, narration, sequencing task, quiz, exit ticket and teacher guide, with an Arabic glossary.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;600&family=Bricolage+Grotesque:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+:root{--sky:#d9f0fb;--deep:#0b4f6c;--sea:#1d7fb0;--sun:#ffb703;--grass:#6a994e;--ink:#10303f;--muted:#4f6b78;--line:#cfe3ec;--s1:#f59e0b;--s2:#64748b;--s3:#0284c7;--s4:#059669}
+body{font-family:Lexend,system-ui,sans-serif;color:var(--ink);background:#f7fbfd}
+.ar{font-family:"IBM Plex Sans Arabic",sans-serif;direction:rtl;unicode-bidi:isolate}
+main{max-width:1160px;margin:0 auto;padding:20px clamp(14px,4vw,40px) 40px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin:16px 0 18px}
+.head h1{font-size:clamp(32px,5vw,54px);line-height:1.05;margin:0;letter-spacing:-.02em;font-weight:800}
+.head h1 .ar{display:block;text-align:left;font-size:.45em;color:var(--muted);font-weight:600;letter-spacing:0;margin-top:6px}
+.head .tag{font-size:15px;color:var(--muted);max-width:42ch}
+/* hero scene */
+.hero{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);border-radius:26px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 20px 50px -30px rgba(11,79,108,.45)}
+.scene{position:relative;background:linear-gradient(#bde4f7,#e9f7fd 60%)}
+.scene{display:flex;align-items:flex-end}.scene svg{width:100%;height:auto}
+.panel{padding:22px;display:flex;flex-direction:column;gap:12px;border-inline-start:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.steps button{border:2px solid var(--line);background:#fff;border-radius:14px;padding:8px 10px;text-align:start;font-weight:700;font-size:15px;display:flex;gap:8px;align-items:center}
+.steps button .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:13px;flex:none}
+.steps button[aria-pressed="true"]{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff)}
+.steps small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.explain h2{margin:4px 0 2px;font-size:26px}
+.explain .ar{color:var(--muted);font-weight:600}
+.cap{font-size:18px;line-height:1.6;min-height:5.2em}
+.cap mark{background:#fff1b8;border-radius:4px;color:inherit}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:0;background:var(--deep);color:#fff;border-radius:12px;padding:10px 16px;font-weight:700;font-size:15px}
+.btn.alt{background:#e6f3f9;color:var(--deep)}
+.btn:disabled{opacity:.5;cursor:default}
+/* svg animation hooks */
+#vapor circle{opacity:0}
+.on-1 #vapor circle{animation:rise 2.6s ease-in infinite}
+#vapor circle:nth-child(2n){animation-delay:.6s!important}#vapor circle:nth-child(3n){animation-delay:1.2s!important}#vapor circle:nth-child(5n){animation-delay:1.8s!important}
+@keyframes rise{0%{opacity:0;transform:translateY(0)}20%{opacity:.85}100%{opacity:0;transform:translateY(-190px)}}
+#sunRays{transform-origin:110px 90px;animation:spin 30s linear infinite}
+.on-1 #sunRays{animation-duration:6s}
+@keyframes spin{to{transform:rotate(360deg)}}
+#cloud{transform-origin:640px 110px;transition:transform 1.2s ease,filter 1.2s ease}
+.on-2 #cloud{transform:scale(1.12);filter:brightness(.86)}
+.on-3 #cloud{filter:brightness(.72)}
+#droplets circle{opacity:0;transition:opacity .6s}
+.on-2 #droplets circle{opacity:1;animation:twinkle 1.4s ease-in-out infinite}
+@keyframes twinkle{50%{transform:translateY(3px)}}
+#rain line{opacity:0}
+.on-3 #rain line{animation:fall .8s linear infinite}
+#rain line:nth-child(2n){animation-delay:.25s!important}#rain line:nth-child(3n){animation-delay:.5s!important}
+@keyframes fall{0%{opacity:0;transform:translateY(0)}15%{opacity:.9}100%{opacity:0;transform:translateY(150px)}}
+#river{stroke-dasharray:14 16}
+.on-4 #river,.on-3 #river{animation:flow 1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-30}}
+#waves path{animation:wave 4s ease-in-out infinite}
+@keyframes wave{50%{transform:translateX(-14px)}}
+.arrowSet path,.arrowSet text{transition:opacity .4s}
+.scene:not([data-stage="0"]) .arrowSet [data-s]{opacity:.25}
+.scene[data-stage="1"] .arrowSet [data-s="1"],.scene[data-stage="2"] .arrowSet [data-s="2"],.scene[data-stage="3"] .arrowSet [data-s="3"],.scene[data-stage="4"] .arrowSet [data-s="4"]{opacity:1}
+/* sections */
+section.blk{margin-top:30px}
+section.blk>h2{font-size:28px;margin:0 0 6px;letter-spacing:-.01em}
+section.blk>p.lead{color:var(--muted);margin:0 0 16px;max-width:70ch}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.box{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 22px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:500;font-size:13px}
+.flow{display:flex;border-radius:12px;overflow:hidden;margin:10px 0 14px;font-size:13px;font-weight:700;color:#fff}
+.flow span{padding:10px 8px;text-align:center}
+.flow small{display:block;font-weight:400;opacity:.9}
+.safe{background:#fff7e6;border-radius:12px;padding:10px 14px;font-size:14px}
+/* sort */
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.slot{min-height:74px;border:2px dashed var(--line);border-radius:14px;display:grid;place-items:center;text-align:center;font-weight:700;padding:8px;font-size:15px}
+.slot.filled{border-style:solid;background:#f0f9fd}
+.slot.right{border-color:var(--s4);background:#ecfdf5}.slot.wrong{border-color:#dc2626;background:#fef2f2}
+.pool{display:flex;gap:8px;flex-wrap:wrap}
+.pool button{border:2px solid var(--deep);background:#fff;color:var(--deep);border-radius:12px;padding:8px 14px;font-weight:700}
+.pool button:disabled{opacity:.3}
+.fb{min-height:26px;font-weight:700;margin:10px 0 0}
+.fb.ok{color:var(--s4)}.fb.no{color:#b91c1c}
+.q{margin-bottom:16px}
+.q h3{font-size:17px;margin:0 0 8px}
+.q .opts{display:flex;gap:8px;flex-wrap:wrap}
+.q button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 14px;font-weight:500}
+.q button.right{border-color:var(--s4);background:#ecfdf5}.q button.wrong{border-color:#dc2626;background:#fef2f2}
+.q .why{font-size:14px;color:var(--muted);min-height:20px;margin-top:6px}
+.score{font:700 28px "Bricolage Grotesque";color:var(--deep)}
+details{background:#f0f9fd;border-radius:14px;padding:12px 16px;margin-top:12px}
+summary{font-weight:700;cursor:pointer}
+.gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.gloss button{border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px 14px;text-align:start;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.gloss b{font-size:16px}
+.gloss .ar{font-size:15px;color:var(--muted)}
+footer{color:var(--muted);font-size:13px;text-align:center;margin-top:26px}
+@media (max-width:900px){.hero{grid-template-columns:1fr}.panel{border-inline-start:0;border-top:1px solid var(--line)}.grid2{grid-template-columns:1fr}.slots{grid-template-columns:1fr 1fr}}
+@media print{.hero .row,.pool,.no-print{display:none!important}}
+</style>
+</head>
+<body>
+<header class="hsb-bar" dir="ltr">
+  <a href="../"><span class="mark">HS</span>Hamad Smart Business</a>
+  <div class="tools">
+    <button class="pill" id="slowBtn" aria-pressed="false"><i>🐢</i><span>Slower voice</span></button>
+    <button class="pill" data-sound-toggle aria-pressed="true"><i>🔊</i><span>Sound on</span></button>
+  </div>
+</header>
+<main>
+  <div class="head">
+    <h1>Where did the puddle go?<span class="ar">دورة الماء في الطبيعة — درس علوم استقصائي</span></h1>
+    <p class="tag">Inquiry-led science for ages 8–10, written as a sample for Bakura Edutainments. Tap a stage to watch it happen and hear it explained.</p>
+  </div>
+
+  <section class="hero" aria-label="Interactive water cycle">
+    <div class="scene" id="scene" data-stage="0">
+      <svg viewBox="0 0 900 470" preserveAspectRatio="xMidYMax meet" role="img" aria-labelledby="sceneT"><title id="sceneT">Animated water cycle: sun, sea, rising vapor, cloud, rain on mountains, river back to the sea</title>
+        <defs>
+          <linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b93c8"/><stop offset="1" stop-color="#0b4f6c"/></linearGradient>
+          <linearGradient id="mtG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a8f9c"/><stop offset="1" stop-color="#4b5d68"/></linearGradient>
+          <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#10303f"/></marker>
+        </defs>
+        <g id="sunRays"></g>
+        <circle cx="110" cy="90" r="46" fill="#ffb703"/><circle cx="110" cy="90" r="46" fill="none" stroke="#ffd166" stroke-width="10" opacity=".5"/>
+        <path d="M520 330 L650 150 L720 240 L780 170 L900 330 Z" fill="url(#mtG)"/>
+        <path d="M630 178 L650 150 L672 178 L660 172 L650 182 L640 172Z M766 186 L780 170 L796 190 L782 186Z" fill="#fff"/>
+        <path d="M0 360 C140 340 300 345 430 360 L430 470 L0 470Z" fill="url(#seaG)"/>
+        <g id="waves" fill="none" stroke="#bfe6f7" stroke-width="3" opacity=".7"><path d="M30 382 q20 -10 40 0 t40 0 M180 400 q20 -10 40 0 t40 0 M300 380 q20 -10 40 0 t40 0"/></g>
+        <path d="M430 360 C520 330 600 335 900 330 L900 470 L430 470Z" fill="#6a994e"/>
+        <path id="river" d="M745 290 C700 320 640 330 600 350 S480 372 420 372" fill="none" stroke="#2b93c8" stroke-width="12" stroke-linecap="round"/>
+        <g id="vapor" fill="#ffffff" stroke="#9fd3ea" stroke-width="1.5">
+          <circle cx="90" cy="340" r="6"/><circle cx="140" cy="350" r="4"/><circle cx="190" cy="342" r="7"/><circle cx="240" cy="352" r="5"/><circle cx="290" cy="340" r="6"/><circle cx="340" cy="350" r="4"/><circle cx="120" cy="352" r="5"/><circle cx="220" cy="345" r="4"/><circle cx="320" cy="345" r="6"/><circle cx="380" cy="352" r="5"/>
+        </g>
+        <g id="cloud"><g fill="#fff" style="filter:drop-shadow(0 6px 6px rgba(11,79,108,.18))">
+          <ellipse cx="600" cy="120" rx="70" ry="40"/><ellipse cx="660" cy="98" rx="62" ry="48"/><ellipse cx="720" cy="122" rx="58" ry="38"/><rect x="560" y="118" width="200" height="40" rx="20"/></g>
+          <g id="droplets" fill="#2b93c8"><circle cx="590" cy="130" r="4"/><circle cx="620" cy="116" r="3"/><circle cx="650" cy="134" r="4"/><circle cx="680" cy="110" r="3"/><circle cx="705" cy="132" r="4"/><circle cx="735" cy="120" r="3"/><circle cx="660" cy="96" r="3"/></g>
+        </g>
+        <g id="rain" stroke="#2b93c8" stroke-width="3" stroke-linecap="round">
+          <line x1="590" y1="165" x2="584" y2="182"/><line x1="615" y1="165" x2="609" y2="182"/><line x1="640" y1="165" x2="634" y2="182"/><line x1="665" y1="165" x2="659" y2="182"/><line x1="690" y1="165" x2="684" y2="182"/><line x1="715" y1="165" x2="709" y2="182"/><line x1="740" y1="165" x2="734" y2="182"/><line x1="602" y1="175" x2="596" y2="192"/><line x1="652" y1="175" x2="646" y2="192"/><line x1="702" y1="175" x2="696" y2="192"/>
+        </g>
+        <g class="arrowSet" fill="none" stroke="#10303f" stroke-width="2.5" font-family="Lexend" font-size="22" font-weight="700">
+          <path data-s="1" d="M300 300 C330 230 380 190 450 170" marker-end="url(#ah)"/>
+          <text data-s="1" x="250" y="230" fill="#b45309" stroke="none">1 Evaporation</text>
+          <path data-s="2" d="M470 150 C500 130 520 125 535 124" marker-end="url(#ah)"/>
+          <text data-s="2" x="430" y="104" fill="#475569" stroke="none">2 Condensation</text>
+          <path data-s="3" d="M800 160 C820 200 815 230 800 250" marker-end="url(#ah)"/>
+          <text data-s="3" x="790" y="150" fill="#0369a1" stroke="none" text-anchor="middle">3 Precipitation</text>
+          <path data-s="4" d="M560 395 C520 410 480 410 440 400" marker-end="url(#ah)"/>
+          <text data-s="4" x="560" y="430" fill="#047857" stroke="none">4 Collection</text>
+        </g>
+      </svg>
+    </div>
+    <div class="panel">
+      <div class="steps" id="steps"></div>
+      <div class="explain" aria-live="polite">
+        <h2 id="stTitle">Start with a question</h2>
+        <div class="ar" id="stAr">ابدأ بالسؤال</div>
+        <p class="cap" id="cap">Yesterday there was a puddle on the playground. Today it is gone. Where did the water go? Tap “Play the whole cycle” to find out.</p>
+      </div>
+      <div class="row">
+        <button class="btn" id="playAll">▶ Play the whole cycle</button>
+        <button class="btn alt" id="hearBtn">🔊 Hear this stage</button>
+        <button class="btn alt" id="stopBtn">■ Stop</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk">
+    <h2>Curriculum map</h2>
+    <p class="lead">Three short lessons, each moving from a question children can see in daily life to an explanation they can say in their own words.</p>
+    <div class="grid2">
+      <div class="box"><table>
+        <thead><tr><th>Lesson</th><th>Learners will be able to…</th></tr></thead>
+        <tbody>
+          <tr><td><b>1. Where did the puddle go?</b></td><td>Explain evaporation and predict what happens to water in a warm place.</td></tr>
+          <tr><td><b>2. How do clouds form?</b></td><td>Tell condensation apart from evaporation and describe cloud droplets.</td></tr>
+          <tr><td><b>3. Water comes back</b></td><td>Put the four stages in order and explain how rain returns to rivers and seas.</td></tr>
+        </tbody></table></div>
+      <div class="box">
+        <h3 style="margin:0">Lesson 1 in 25 minutes</h3>
+        <div class="flow" aria-label="Lesson flow">
+          <span style="flex:5;background:#f59e0b">Wonder<small>5 min</small></span>
+          <span style="flex:7;background:#0284c7">Explore<small>7 min</small></span>
+          <span style="flex:8;background:#0b4f6c">Explain<small>8 min</small></span>
+          <span style="flex:5;background:#059669">Exit ticket<small>5 min</small></span>
+        </div>
+        <p style="margin:0 0 8px"><b>Guiding question:</b> Why does a puddle get smaller after a sunny day?</p>
+        <p style="margin:0 0 8px"><b>Support:</b> illustrated word cards. <b>Stretch:</b> explain why water still evaporates on cooler days.</p>
+        <p class="safe"><b>Safety:</b> use room-temperature water, or warm water handled by the teacher only. Children never handle boiling water.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk">
+    <h2>Put the cycle in order</h2>
+    <p class="lead">Tap the stages in the order they happen, starting from the sea.</p>
+    <div class="box">
+      <div class="slots" id="slots"></div>
+      <div class="pool" id="pool"></div>
+      <div class="row" style="margin-top:12px"><button class="btn alt" id="sortReset">↺ Try again</button></div>
+      <p class="fb" id="sortFb" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="blk">
+    <div class="grid2">
+      <div class="box">
+        <h2 style="margin:0 0 12px;font-size:24px">Check your understanding</h2>
+        <div id="quiz"></div>
+        <p>Score: <span class="score" id="score">0 / 3</span></p>
+      </div>
+      <div class="box">
+        <h2 style="margin:0 0 12px;font-size:24px">Transfer task and exit ticket</h2>
+        <p><b>Draw it:</b> a four-step cycle using the words evaporation, condensation, precipitation and collection. Explain one arrow in your own words.</p>
+        <p><b>Exit ticket:</b> A wet towel dries in the sun. Where does some of the water go?</p>
+        <details><summary>Teacher guide: model answer and assessment</summary>
+          <p>Some liquid water becomes water vapor and mixes with the air. Check that learners separate vapor (an invisible gas) from cloud droplets (tiny liquid drops they can see as a cloud).</p>
+          <p><b>Success criteria:</b> names 3 of the 4 stages correctly and explains one change of state.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk">
+    <h2>Glossary for Arabic-speaking learners <span class="ar" style="font-size:.7em;color:var(--muted)">قاموس المصطلحات</span></h2>
+    <p class="lead">Tap a word to hear the English pronunciation.</p>
+    <div class="gloss" id="gloss"></div>
+  </section>
+
+  <aside class="preview-note" dir="ltr">
+    <p>Preview Note: This is a complimentary preview sample to demonstrate structure and interactivity. Upon engagement, the full Masterpiece Edition scales to your project scope and budget—with optional Pro-Tier production upgrades (studio-grade audio, custom interactive visuals, and editable source files).</p>
+  </aside>
+  <footer>Hamad Falah Al-Fahad · hffahad@gmail.com · Original demonstration — no client material. Narration uses your device’s voice; sound effects are generated in the browser.</footer>
+</main>
+<script src="../assets/sfx.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+// sun rays (drawn once)
+$('#sunRays').innerHTML=Array.from({length:12},(_,i)=>{const a=i*30*Math.PI/180;return`<line x1="${110+Math.cos(a)*58}" y1="${90+Math.sin(a)*58}" x2="${110+Math.cos(a)*76}" y2="${90+Math.sin(a)*76}" stroke="#ffb703" stroke-width="6" stroke-linecap="round"/>`}).join('');
+const STAGES=[
+ {n:'Evaporation',ar:'التبخّر',c:'var(--s1)',hint:'Water rises as vapor',fx:'evaporate',t:'The sun warms the water in seas, lakes and puddles. Some liquid water turns into water vapor, an invisible gas, and rises into the air. This is evaporation.'},
+ {n:'Condensation',ar:'التكاثف',c:'var(--s2)',hint:'Vapor cools into droplets',fx:'condense',t:'High in the sky the air is cooler. The water vapor cools down and changes back into tiny liquid droplets. Millions of droplets together make a cloud. This is condensation.'},
+ {n:'Precipitation',ar:'الهطول',c:'var(--s3)',hint:'Rain falls',fx:'rain',t:'The tiny droplets join together and grow bigger and heavier. When they are too heavy to float, they fall as rain, or as snow when it is very cold. This is precipitation.'},
+ {n:'Collection',ar:'التجمّع',c:'var(--s4)',hint:'Water returns to the sea',fx:'flow',t:'Rainwater runs into streams and rivers and flows back to lakes and the sea. Some soaks into the ground. Then the sun warms it again, and the cycle starts over. This is collection.'}];
+let stage=-1,rate=1,chain=0;
+$('#steps').innerHTML=STAGES.map((s,i)=>`<button style="--c:${s.c}" data-i="${i}" aria-pressed="false"><span class="n" style="background:${s.c}">${i+1}</span><span>${s.n}<small>${s.hint}</small></span></button>`).join('');
+function show(i,{speak=true,next=null}={}){
+ stage=i;const s=STAGES[i],sc=$('#scene');sc.className='scene on-'+(i+1);sc.dataset.stage=i+1;
+ $$('#steps button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===i)));
+ $('#stTitle').textContent=`${i+1}. ${s.n}`;$('#stAr').textContent=s.ar;$('#cap').textContent=s.t;
+ HSB.play(s.fx);
+ if(!speak)return;
+ const my=++chain;
+ const spoke=HSB.speech.speak(s.t,{rate,onword:ci=>{const e=s.t.indexOf(' ',ci);$('#cap').innerHTML=s.t.slice(0,ci)+'<mark>'+s.t.slice(ci,e<0?undefined:e)+'</mark>'+(e<0?'':s.t.slice(e))},
+  onend:()=>{$('#cap').textContent=s.t;if(my===chain&&next)setTimeout(()=>my===chain&&next(),500)}});
+ if(!spoke&&next)setTimeout(()=>my===chain&&next(),5200);
+}
+$$('#steps button').forEach(b=>b.onclick=()=>{chain++;show(+b.dataset.i)});
+$('#playAll').onclick=()=>{chain++;const run=i=>show(i,{next:i<3?()=>run(i+1):()=>{HSB.play('success')}});run(0)};
+$('#hearBtn').onclick=()=>{chain++;show(stage<0?0:stage)};
+$('#stopBtn').onclick=()=>{chain++;HSB.speech.stop();$('#cap').textContent=stage<0?$('#cap').textContent:STAGES[stage].t};
+$('#slowBtn').onclick=e=>{rate=rate===1?.8:1;const b=e.currentTarget;b.setAttribute('aria-pressed',String(rate<1));b.querySelector('span').textContent=rate<1?'Slow voice on':'Slower voice';HSB.play('tap')};
+
+/* sort task */
+let order=[];
+function renderSort(){
+ $('#slots').innerHTML=[0,1,2,3].map(i=>`<div class="slot ${order[i]!=null?'filled':''}" data-i="${i}">${order[i]!=null?STAGES[order[i]].n:'Step '+(i+1)}</div>`).join('');
+ const shuffled=[2,0,3,1];$('#pool').innerHTML=shuffled.map(i=>`<button data-i="${i}" ${order.includes(i)?'disabled':''}>${STAGES[i].n}</button>`).join('');
+ $$('#pool button').forEach(b=>b.onclick=()=>{order.push(+b.dataset.i);HSB.play('drop');renderSort();if(order.length===4)checkSort()});
+}
+function checkSort(){let ok=0;$$('.slot').forEach((s,i)=>{const r=order[i]===i;ok+=r;s.classList.add(r?'right':'wrong')});
+ const fb=$('#sortFb');if(ok===4){fb.textContent='Perfect! Evaporation → condensation → precipitation → collection, and round again.';fb.className='fb ok';HSB.play('fanfare')}
+ else{fb.textContent=`${ok} of 4 in the right place. Remember: water must rise as vapor before a cloud can form.`;fb.className='fb no';HSB.play('error')}}
+$('#sortReset').onclick=()=>{order=[];$('#sortFb').textContent='';HSB.play('page');renderSort()};
+renderSort();
+
+/* quiz */
+const Q=[{q:'What do we call it when liquid water changes into vapor?',o:['Cooling','Evaporation','Rain'],a:1,why:'Heat from the sun makes water evaporate into vapor.'},
+ {q:'What happens when water vapor cools?',o:['Tiny liquid droplets form','It turns into sunlight','It disappears forever'],a:0,why:'Cooling vapor condenses into droplets — that is how clouds form.'},
+ {q:'Where can rainwater collect?',o:['Only in clouds','Only in deserts','Rivers, lakes and oceans'],a:2,why:'Rain runs into rivers and lakes and flows back to the sea.'}];
+const got=new Set();
+$('#quiz').innerHTML=Q.map((x,i)=>`<div class="q" data-i="${i}"><h3>${i+1}. ${x.q}</h3><div class="opts">${x.o.map((o,j)=>`<button data-j="${j}">${o}</button>`).join('')}</div><div class="why" aria-live="polite"></div></div>`).join('');
+$$('.q').forEach(qe=>{const i=+qe.dataset.i;qe.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(got.has(i))return;const j=+b.dataset.j;
+ if(j===Q[i].a){got.add(i);b.classList.add('right');qe.querySelector('.why').textContent='✓ '+Q[i].why;$('#score').textContent=`${got.size} / 3`;HSB.play(got.size===3?'fanfare':'success')}
+ else{b.classList.add('wrong');qe.querySelector('.why').textContent='Not quite — look at the animation again and try another answer.';HSB.play('error')}})});
+
+/* glossary */
+const G=[['Evaporation','التبخّر'],['Condensation','التكاثف'],['Precipitation','الهطول'],['Collection','التجمّع'],['Water vapor','بخار الماء'],['Droplets','قطرات صغيرة'],['Cloud','سحابة'],['Sunlight','أشعة الشمس']];
+$('#gloss').innerHTML=G.map(([e,a])=>`<button data-w="${e}"><b>${e}</b><span class="ar">${a}</span></button>`).join('');
+$$('#gloss button').forEach(b=>b.onclick=()=>{HSB.play('pop');HSB.speech.speak(b.dataset.w,{rate:.85})});
+document.addEventListener('hsb-sound',e=>{$$('[data-sound-toggle] span').forEach(s=>s.textContent=e.detail.muted?'Sound off':'Sound on')});
+</script>
+</body>
+</html>

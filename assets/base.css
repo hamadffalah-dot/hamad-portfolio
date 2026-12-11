@@ -1,0 +1,20 @@
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;line-height:1.6}
+img,svg{max-width:100%;display:block}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #2563eb;outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hsb-bar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px clamp(14px,4vw,40px);background:rgba(255,255,255,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(15,23,42,.08);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;font-size:14px}
+.hsb-bar a{color:#0f172a;text-decoration:none;font-weight:600;display:flex;align-items:center;gap:8px}
+.hsb-bar .mark{width:28px;height:28px;border-radius:8px;background:#1f3d36;color:#ffd84d;display:grid;place-items:center;font-weight:700;font-size:13px;font-family:"Bricolage Grotesque",sans-serif}
+.hsb-bar .tools{display:flex;gap:8px;align-items:center}
+.pill{border:1px solid rgba(15,23,42,.15);background:#fff;color:#0f172a;border-radius:999px;padding:7px 14px;font-weight:600;font-size:13px;display:inline-flex;gap:6px;align-items:center}
+.pill[aria-pressed="false"]{color:#64748b}
+.pill[aria-pressed="false"] i{opacity:.4}
+.preview-note{max-width:900px;margin:40px auto 24px;padding:16px 20px;border-inline-start:4px solid #ffd84d;background:rgba(255,216,77,.12);border-radius:10px;font-size:14px;color:#334155}
+.preview-note p{margin:.2em 0}
+@media print{.hsb-bar,.no-print{display:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.pill{white-space:nowrap}
+@media (max-width:480px){.hsb-bar{font-size:12px;padding:8px 12px}.pill{padding:6px 10px;font-size:12px}.hsb-bar .mark{width:24px;height:24px}}
