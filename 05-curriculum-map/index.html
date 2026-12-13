@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>خريطة المنهج وتوزيعه الزمني — المرحلة المتوسطة (6–8) | Hamad Smart Business</title>
+<meta name="description" content="خريطة منهج تفاعلية لأربع وحدات دراسية للمرحلة المتوسطة، معايير Common Core، تمايز ثنائي اللغة، ومحاذاة MAP وCognia.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Bricolage+Grotesque:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+:root{--navy:#122A4A;--navy2:#1C3D66;--gold:#B8862E;--gold-l:#E9D7B2;--ink:#1F2733;--muted:#5d726c;--line:#e3ebe8;--bg:#F7F8FA;
+  --l4:#2F6F4E;--l4bg:#E6F2EB;--l3:#1C6E8C;--l3bg:#E4F2F6;--l2:#8A5A12;--l2bg:#FBF0DD}
+body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--ink);background:#fff}
+.en{font-family:"Bricolage Grotesque",sans-serif}
+main{max-width:1120px;margin:0 auto;padding:24px clamp(14px,4vw,40px) 10px}
+.hero{margin:18px 0 26px;max-width:72ch}
+.hero h1{font-size:clamp(26px,4.2vw,38px);margin:0 0 8px;line-height:1.25}
+.hero p{margin:0;color:var(--muted);font-size:16px;line-height:1.7}
+.hero .tag{display:inline-block;margin-top:12px;background:var(--gold);color:#2A2010;font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px}
+
+.stage{direction:ltr;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:0;overflow:hidden;box-shadow:8px 8px 0 rgba(18,42,74,.06)}
+.ctrl{background:#fff;border-bottom:1px solid var(--line);padding:14px 18px;display:flex;gap:26px;flex-wrap:wrap;align-items:center;font-family:Arial,sans-serif}
+.ctrl-label{font-size:10.5px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);font-weight:700;display:block;margin-bottom:6px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:#fff;color:var(--navy2);padding:6px 14px;border-radius:20px;font-size:13px;font-weight:600;cursor:pointer;font-family:Arial,sans-serif}
+.tab.active{background:var(--navy2);border-color:var(--navy2);color:#fff}
+.tab.gold.active{background:var(--gold);border-color:var(--gold);color:#2A2010}
+.body-pad{padding:20px}
+.term-label{font-family:Arial,sans-serif;font-size:11.5px;text-transform:uppercase;letter-spacing:1.5px;color:var(--gold);font-weight:700;margin-bottom:6px}
+.grid{display:grid;grid-template-columns:1fr;gap:18px;margin-bottom:20px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.card-head{background:var(--navy);color:#fff;padding:14px 18px}
+.unit-no{font-family:Arial,sans-serif;font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold-l)}
+.unit-title{font-size:17px;font-weight:700;margin-top:3px;font-family:Arial,sans-serif}
+.weeks{font-family:Arial,sans-serif;font-size:11.5px;color:#CBD8E8;margin-top:3px}
+.card-body{padding:16px 18px 18px;font-family:Arial,sans-serif;font-size:13px;color:var(--ink)}
+.eq{background:var(--bg);border-left:3px solid var(--gold);padding:9px 12px;border-radius:4px;font-style:italic;font-size:13.5px;color:var(--navy2);margin-bottom:12px}
+.row-label{font-size:10px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);font-weight:700;margin:10px 0 5px}
+.row-label:first-child{margin-top:0}
+.codes,.badges{display:flex;flex-wrap:wrap;gap:6px}
+.code-chip{background:var(--navy2);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:5px}
+.map-chip{background:var(--l4bg);color:var(--l4);font-size:11px;font-weight:700;padding:3px 8px;border-radius:5px}
+.badge{display:inline-flex;align-items:center;gap:5px;background:var(--l2bg);color:var(--l2);font-size:10.5px;font-weight:700;padding:4px 8px;border-radius:12px;border:1px solid #EFD9AE}
+.badge::before{content:"✓";font-size:9px}
+p.body-text{line-height:1.5;margin:0 0 4px;color:#333B45}
+.assess-split{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.assess-box{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 9px}
+.assess-box b{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:var(--navy2);margin-bottom:2px}
+.assess-box span{font-size:12px;line-height:1.4;color:#333}
+@media(max-width:480px){.assess-split{grid-template-columns:1fr}}
+.legend{font-family:Arial,sans-serif;font-size:11px;color:var(--muted);border-top:1px solid var(--line);padding:14px 18px;display:flex;gap:16px;flex-wrap:wrap}
+.legend .dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-inline-end:5px}
+.en-note{margin-top:14px;color:var(--muted);font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
+</style>
+</head>
+<body>
+<header class="hsb-bar">
+  <a href="../"><span class="mark">HS</span>Hamad Smart Business</a>
+  <div class="tools"><a class="pill" href="mailto:hffahad@gmail.com" style="font-weight:600">تواصل معي</a></div>
+</header>
+<main>
+  <div class="hero">
+    <h1>خريطة المنهج وتوزيعه الزمني — المرحلة المتوسطة (6–8)</h1>
+    <p>خريطة سنة دراسية كاملة بأربع وحدات (فصلين)، مع فلاتر صف وفصل تفاعلية، ربط دقيق بمعايير Common Core لكل صف، استراتيجية تمايز ثنائية اللغة لكل وحدة، تقييم تكويني وختامي، ومحاذاة مع نطاقات نمو MAP ومؤشرات جودة Cognia ELEOT. أداة عمل حقيقية لمنسق مناهج اللغة الإنجليزية، وليست نموذجاً عاماً.</p>
+    <span class="tag">عرض عام — لتوظيف منسقي مناهج ورؤساء أقسام اللغة الإنجليزية</span>
+  </div>
+
+  <div class="stage">
+    <div class="ctrl">
+      <div>
+        <span class="ctrl-label">Grade Level</span>
+        <div class="tabs" id="gradeTabs">
+          <button class="tab active" data-grade="6">Grade 6</button>
+          <button class="tab active" data-grade="7">Grade 7</button>
+          <button class="tab active" data-grade="8">Grade 8</button>
+        </div>
+      </div>
+      <div>
+        <span class="ctrl-label">Term</span>
+        <div class="tabs" id="termTabs">
+          <button class="tab gold active" data-term="1">Term 1</button>
+          <button class="tab gold active" data-term="2">Term 2</button>
+        </div>
+      </div>
+    </div>
+    <div class="body-pad">
+      <div id="units"></div>
+      <div class="legend">
+        <span><span class="dot" style="background:var(--navy2)"></span>Common Core State Standard</span>
+        <span><span class="dot" style="background:var(--l4)"></span>NWEA MAP Growth RIT Band</span>
+        <span><span class="dot" style="background:var(--l2)"></span>Cognia ELEOT Indicator</span>
+      </div>
+    </div>
+  </div>
+  <p class="en-note">English content is intentional: this exhibit targets Gulf schools hiring for English-medium ELA coordination roles.</p>
+
+  <aside class="preview-note">
+    <p>عرض توضيحي مجاني من سلسلة أدوات المنسق التعليمي. يمكن تخصيص الخريطة الكاملة (بمعايير مدرسة أو منهج محدد) عند التعاقد.</p>
+  </aside>
+</main>
+<footer>حمد فلاح الفهد — منسق مناهج ومعلم لغة إنجليزية، 28+ عاماً · hffahad@gmail.com · عرض عام لا يتضمن مواد مدرسة بعينها.</footer>
+<script>
+const DATA = [
+  {term:1, weeks:"Weeks 1–8", title:"Identity & Narrative Voice",
+   eq:"How does an author's choice of narrative voice shape the way a reader experiences identity and change?",
+   codes:{6:["RL.6.1","RL.6.2","RL.6.3","W.6.3"],7:["RL.7.1","RL.7.2","RL.7.3","W.7.3"],8:["RL.8.1","RL.8.2","RL.8.3","W.8.3"]},
+   scaffold:"Sentence-frame story maps and bilingual (Arabic/English) vocabulary glossaries for key narrative terms; paired oral rehearsal before independent drafting for ELL students.",
+   formative:"Weekly dialectical journals + peer narrative-arc conferencing checklist.",
+   summative:"Personal Narrative Essay (650–900 words) scored on a 4-point analytic rubric.",
+   map:{6:"Reading 207–213 · Lang. Usage 206–212",7:"Reading 211–217 · Lang. Usage 210–216",8:"Reading 214–220 · Lang. Usage 213–219"},
+   cognia:["Equitable Learning Environment","Supportive Learning Environment"]},
+  {term:1, weeks:"Weeks 9–16", title:"Persuasion & Media Literacy",
+   eq:"How do authors and media producers use evidence and rhetoric to influence what an audience believes or does?",
+   codes:{6:["RI.6.6","RI.6.7","RI.6.8","W.6.1"],7:["RI.7.6","RI.7.7","RI.7.8","W.7.1"],8:["RI.8.6","RI.8.7","RI.8.8","W.8.1"]},
+   scaffold:"Visual claim/evidence/reasoning organizers in Arabic and English; sentence starters for counterclaims; short authentic news/ad clips with pre-taught vocabulary.",
+   formative:"Media-bias annotation task + Socratic warm-up on a mentor op-ed.",
+   summative:"Argumentative Essay (750–1000 words) with cited evidence from two sources.",
+   map:{6:"Reading 209–215 · Lang. Usage 208–214",7:"Reading 213–219 · Lang. Usage 212–218",8:"Reading 216–222 · Lang. Usage 215–221"},
+   cognia:["High Expectations","Active Learning"]},
+  {term:2, weeks:"Weeks 17–24", title:"Global & Environmental Issues",
+   eq:"What responsibility do individuals and communities hold in addressing global environmental challenges?",
+   codes:{6:["RI.6.1","RI.6.2","SL.6.4"],7:["RI.7.1","RI.7.2","SL.7.4"],8:["RI.8.1","RI.8.2","SL.8.4"]},
+   scaffold:"Jigsaw research stations with leveled source texts; bilingual research note-catchers; sentence frames for oral presentation delivery.",
+   formative:"Annotated source dossier + research-note-catcher check.",
+   summative:"Research Brief + Socratic Seminar performance assessed on a discourse rubric.",
+   map:{6:"Reading 211–217 · Lang. Usage 209–215",7:"Reading 215–221 · Lang. Usage 213–219",8:"Reading 218–224 · Lang. Usage 216–222"},
+   cognia:["Well-Managed Learning Environment","Active Learning"]},
+  {term:2, weeks:"Weeks 25–32", title:"Literary Analysis & Author's Craft",
+   eq:"How do an author's structural and stylistic choices create meaning and effect across a literary text?",
+   codes:{6:["RL.6.4","RL.6.5","RL.6.6","W.6.2"],7:["RL.7.4","RL.7.5","RL.7.6","W.7.2"],8:["RL.8.4","RL.8.5","RL.8.6","W.8.2"]},
+   scaffold:"Annotated mentor-text close-reading guides with bilingual literary-device glossary; color-coded structure maps; small-group craft-move discussion cards.",
+   formative:"Close-reading annotation checks + craft-move discussion log.",
+   summative:"Literary Analysis Essay (800–1000 words), compiled into student portfolio.",
+   map:{6:"Reading 213–219 · Lang. Usage 211–217",7:"Reading 217–223 · Lang. Usage 215–221",8:"Reading 220–226 · Lang. Usage 218–224"},
+   cognia:["High Expectations","Progress Monitoring & Feedback"]}
+];
+const state = { grades:new Set(["6","7","8"]), terms:new Set(["1","2"]) };
+function toggle(set, val, btn){ if(set.has(val) && set.size>1){ set.delete(val); btn.classList.remove("active"); } else { set.add(val); btn.classList.add("active"); } render(); }
+document.querySelectorAll("#gradeTabs .tab").forEach(b=>b.addEventListener("click",()=>toggle(state.grades,b.dataset.grade,b)));
+document.querySelectorAll("#termTabs .tab").forEach(b=>b.addEventListener("click",()=>toggle(state.terms,b.dataset.term,b)));
+function render(){
+  const container = document.getElementById("units"); container.innerHTML = "";
+  const grades = [...state.grades].sort();
+  [1,2].forEach(term=>{
+    if(!state.terms.has(String(term))) return;
+    const units = DATA.filter(u=>u.term===term); if(!units.length) return;
+    const wrap = document.createElement("div");
+    wrap.innerHTML = `<div class="term-label">Term ${term} — Academic Year 2026/2027</div>`;
+    const grid = document.createElement("div"); grid.className = "grid";
+    units.forEach(u=>{
+      const idx = DATA.indexOf(u)+1;
+      const codeChips = grades.map(g=>u.codes[g].map(c=>`<span class="code-chip">${c}</span>`).join("")).join("");
+      const mapChips = grades.map(g=>`<span class="map-chip">Gr.${g}: ${u.map[g]}</span>`).join("");
+      const badgeChips = u.cognia.map(c=>`<span class="badge">${c}</span>`).join("");
+      const card = document.createElement("div"); card.className = "card";
+      card.innerHTML = `<div class="card-head"><div class="unit-no">Unit ${idx}</div><div class="unit-title">${u.title}</div><div class="weeks">${u.weeks} · Grades ${grades.join(", ")}</div></div>
+        <div class="card-body"><div class="eq">${u.eq}</div>
+        <div class="row-label">Common Core Alignment</div><div class="codes">${codeChips}</div>
+        <div class="row-label">Bilingual / ELL Scaffolding</div><p class="body-text">${u.scaffold}</p>
+        <div class="row-label">Assessment</div><div class="assess-split">
+          <div class="assess-box"><b>Formative</b><span>${u.formative}</span></div>
+          <div class="assess-box"><b>Summative</b><span>${u.summative}</span></div></div>
+        <div class="row-label">MAP Growth Alignment</div><div class="codes">${mapChips}</div>
+        <div class="row-label">Cognia ELEOT Alignment</div><div class="badges">${badgeChips}</div></div>`;
+      grid.appendChild(card);
+    });
+    wrap.appendChild(grid); container.appendChild(wrap);
+  });
+}
+render();
+</script>
+</body>
+</html>

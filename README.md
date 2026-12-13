@@ -8,6 +8,9 @@ Live site: https://hamadffalah-dot.github.io/hamad-portfolio/
 | [02 · E-learning QA dashboard](02-course-qa/) | Mostaql #1297468 |
 | [03 · Water cycle inquiry lesson](03-water-cycle/) | Bakura Edutainments (Indeed) |
 | [04 · Pip’s Big Adventure animatic](04-storyboard/) | OryxLedger (Indeed) |
+| [05 · Middle School ELA curriculum map & pacing guide](05-curriculum-map/) | General — Curriculum Coordinator / ELA Lead roles |
+| [06 · Interactive argumentative-essay rubric builder](06-rubric-builder/) | General — Curriculum Coordinator / ELA Lead roles |
+| [07 · Classroom walkthrough & coaching card](07-observation-tool/) | General — Curriculum Coordinator / ELA Lead roles |
 
 Ready-to-review application texts: [PROPOSALS.md](PROPOSALS.md)
 
