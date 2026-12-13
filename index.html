@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>حمد فلاح الفهد — معرض الأعمال التعليمية التفاعلية</title>
-<meta name="description" content="معرض أعمال حمد فلاح الفهد: مناهج وكتابة سيناريو للأطفال، مراجعة جودة التعليم الإلكتروني، ومحتوى إنجليزي تفاعلي بالصوت والحركة. 28+ عاماً في وزارة التربية بالكويت.">
-<meta property="og:title" content="Hamad Falah Al-Fahad — Interactive Learning Portfolio">
-<meta property="og:description" content="Curriculum, kids' scriptwriting, e-learning QA and interactive English content — four live samples.">
+<title>حمد فلاح الفهد — Digital &amp; AI Solutions | معرض الأعمال</title>
+<meta name="description" content="معرض أعمال حمد فلاح الفهد — Digital & AI Solutions: منصات ومنتجات رقمية، مناهج وكتابة سيناريو للأطفال، مراجعة جودة التعليم الإلكتروني. 28+ عاماً خبرة ومنصة عربية مباشرة بـ191 صفحة.">
+<meta property="og:title" content="Hamad Al-Fahad — Digital & AI Solutions Portfolio">
+<meta property="og:description" content="Live Arabic tech platform, real classroom achievement record, and seven interactive curriculum samples.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Bricolage+Grotesque:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/base.css">
@@ -24,7 +24,8 @@ body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--ink);ba
 .lines .r.mid{stroke-dasharray:6 8}
 .lines text{font-family:Andika,sans-serif;font-weight:700;fill:var(--chalk);fill-opacity:0;stroke:var(--chalk);stroke-width:1.6;stroke-dasharray:900;stroke-dashoffset:900;animation:write 2.8s ease forwards .3s}
 @keyframes write{75%{stroke-dashoffset:0;fill-opacity:0}100%{stroke-dashoffset:0;fill-opacity:1}}
-.hero h1{font-size:clamp(28px,4.4vw,46px);margin:18px 0 8px;line-height:1.25;font-weight:700}
+.eyebrow{color:var(--yellow);font:800 13px "Bricolage Grotesque",sans-serif;letter-spacing:3px;margin:0 0 10px;text-transform:uppercase}
+.hero h1{font-size:clamp(28px,4.4vw,46px);margin:0 0 8px;line-height:1.25;font-weight:700}
 .hero p.role{margin:0;font-size:clamp(16px,2vw,20px);color:#cfe0d9;max-width:62ch}
 .facts{display:flex;flex-wrap:wrap;gap:28px;margin:30px 0 26px}
 .facts div{min-width:130px}
@@ -33,9 +34,13 @@ body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--ink);ba
 .contact{display:flex;gap:10px;flex-wrap:wrap}
 .contact a{color:var(--board);background:var(--chalk);text-decoration:none;border-radius:10px;padding:9px 16px;font-weight:600;font-size:15px}
 .contact a.y{background:var(--yellow)}
+.stat-link{text-decoration:none;color:inherit;display:block}
 main{max-width:1100px;margin:0 auto;padding:46px clamp(18px,5vw,64px) 30px}
 h2{font-size:28px;margin:0 0 6px}
-.lead{color:var(--muted);margin:0 0 26px;max-width:66ch}
+.lead{color:var(--muted);margin:0 0 20px;max-width:66ch}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 34px;position:sticky;top:54px;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);padding:10px 0}
+.filters button{border:1px solid rgba(23,48,42,.18);background:#fff;color:var(--ink);border-radius:999px;padding:8px 18px;font-weight:600;font-size:14px;font-family:inherit}
+.filters button[aria-pressed="true"]{background:var(--board);color:#fff;border-color:var(--board)}
 .work{display:grid;grid-template-columns:120px minmax(0,1fr) 260px;gap:24px;align-items:start;padding:26px 0;border-top:1px solid #e3ebe8}
 .work:last-of-type{border-bottom:1px solid #e3ebe8}
 .work .thumb{width:120px;height:120px;border-radius:24px;display:grid;place-items:center;font-size:54px}
@@ -47,21 +52,27 @@ h2{font-size:28px;margin:0 0 6px}
 .work ul{margin:0;padding-inline-start:18px;color:var(--muted);font-size:15px}
 .work .for{background:#f3f7f5;border-radius:14px;padding:14px 16px;font-size:14px}
 .work .for b{display:block;font-size:15px;color:var(--ink);margin-bottom:4px}
-.work .open{display:inline-block;margin-top:10px;background:var(--board);color:#fff;text-decoration:none;border-radius:10px;padding:8px 14px;font-weight:600;font-size:14px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.btns a{display:inline-block;text-decoration:none;border-radius:10px;padding:8px 14px;font-weight:600;font-size:14px}
+.btns a.open{background:var(--board);color:#fff}
+.btns a.dl{background:#fff;color:var(--board);border:2px solid var(--board)}
+.live{font-size:12px;font-weight:700;background:var(--yellow);color:var(--board);padding:3px 9px;border-radius:999px;margin-inline-start:8px;display:inline-block;vertical-align:middle}
 .how{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:46px}
 .how div{border-top:3px solid var(--board);padding-top:12px}
 .how h3{margin:0 0 6px;font-size:17px}
 .how p{margin:0;color:var(--muted);font-size:15px}
-.live{font-size:12px;font-weight:700;background:var(--yellow);color:var(--board);padding:3px 9px;border-radius:999px;margin-inline-start:8px;display:inline-block;vertical-align:middle}
-.stat-link{text-decoration:none;color:inherit;display:block}
 footer{max-width:1100px;margin:0 auto;padding:20px clamp(18px,5vw,64px) 40px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 footer a{color:var(--board)}
+.contact-float{position:fixed;bottom:0;inset-inline:0;display:none;z-index:60;box-shadow:0 -6px 18px rgba(0,0,0,.18)}
+.contact-float a{flex:1;text-align:center;padding:13px 8px;text-decoration:none;font-weight:700;font-size:14px;background:var(--board);color:#fff}
+.contact-float a.wa{background:var(--yellow);color:var(--board)}
 @media (max-width:860px){.work{grid-template-columns:80px minmax(0,1fr)}.work .thumb{width:80px;height:80px;font-size:38px;border-radius:18px}.work .for{grid-column:1/-1}.how{grid-template-columns:1fr}}
+@media (max-width:680px){.contact-float{display:flex}body{padding-bottom:50px}.filters{top:46px}}
 </style>
 </head>
 <body>
 <header class="hsb-bar">
-  <a href="./"><span class="mark">HS</span>Hamad Smart Business</a>
+  <a href="./"><span class="mark">HF</span>Digital &amp; AI Solutions — حمد الفهد</a>
   <div class="tools"><a class="pill" href="mailto:hffahad@gmail.com" style="font-weight:600">تواصل معي</a></div>
 </header>
 <section class="hero">
@@ -72,9 +83,10 @@ footer a{color:var(--board)}
         <text x="890" y="104" font-size="104" text-anchor="end" direction="ltr">Hamad Al-Fahad</text>
       </svg>
     </div>
+    <p class="eyebrow en">Digital &amp; AI Solutions</p>
     <h1>حمد فلاح الفهد</h1>
-    <p class="role">مطوّر مناهج وكاتب سيناريو تعليمي للأطفال، ومراجع جودة للتعليم الإلكتروني. أحوّل المنهج إلى دروس تُسمع وتُرى وتُلمس، وأراجعها حتى تصبح جاهزة للنشر.</p>
-    <p class="role en" style="margin-top:6px;font-size:16px;color:#a9c4ba">Curriculum developer · kids’ educational scriptwriter (ages 6–12) · e-learning QA reviewer</p>
+    <p class="role">مطوّر مناهج وكاتب سيناريو تعليمي للأطفال، ومراجع جودة للتعليم الإلكتروني — وصاحب منصة رقمية عربية مبنية ومُدارة بالكامل من الفكرة حتى النشر. أحوّل الفكرة إلى منتج جاهز، وأراجعه حتى يصبح نظيفاً بلا أخطاء.</p>
+    <p class="role en" style="margin-top:6px;font-size:16px;color:#a9c4ba">Curriculum developer · kids’ educational scriptwriter (ages 6–12) · e-learning QA reviewer · digital product builder</p>
     <div class="facts">
       <div><b>28+</b><span>عاماً معلماً للغة الإنجليزية في وزارة التربية بالكويت</span></div>
       <div><b>5</b><span>تقييمات «امتياز» متتالية 2022–2026</span></div>
@@ -88,29 +100,39 @@ footer a{color:var(--board)}
   </div>
 </section>
 <main>
+  <div class="filters" role="group" aria-label="تصفية الأعمال">
+    <button type="button" data-filter="all" aria-pressed="true">الكل</button>
+    <button type="button" data-filter="tech" aria-pressed="false">تقنية وذكاء اصطناعي</button>
+    <button type="button" data-filter="real" aria-pressed="false">إنجاز حقيقي</button>
+    <button type="button" data-filter="edu" aria-pressed="false">عيّنات تعليمية</button>
+  </div>
+
   <h2>عملان حقيقيان — ليسا عيّنة تجريبية</h2>
   <p class="lead">منشوران الآن ويعملان فعلياً، لا نماذج عرض: منصة تقنية كاملة بناها وأدارها من الفكرة حتى النشر، وسجل إنجاز صفي موثّق بالصوت والصورة الحقيقيين.</p>
 
-  <article class="work">
+  <article class="work" data-cat="tech">
     <div class="thumb" style="background:#eaf6ee">🌿</div>
     <div>
       <h3><a href="https://q-healthcare.pages.dev" target="_blank" rel="noopener">Q-HealthCare — منصة عربية مرجعية فعّالة</a><span class="live">● مباشر الآن</span></h3>
       <p class="en-t en">Live Arabic affiliate platform — 191 pages, auto-tested, self-managed end to end</p>
       <p>منصة عربية كاملة لاختيار المكمّلات الغذائية: 191 صفحة محتوى، محرك إنتاج ومراجعة آلية، ونشر مستمر على نطاقها الخاص — فكرة وتصميم ومحتوى وبرمجة ونشر وصيانة، كلها من عمله.</p>
       <ul><li>من الفكرة إلى منتج رقمي منشور ومُدار بالكامل</li><li>تحديث وتدقيق مستمر على q-healthcare.pages.dev</li></ul>
-      <a class="open" href="https://q-healthcare.pages.dev" target="_blank" rel="noopener">افتح المنصة المباشرة</a>
+      <div class="btns"><a class="open" href="https://q-healthcare.pages.dev" target="_blank" rel="noopener">معاينة المنصة المباشرة</a></div>
     </div>
     <div class="for"><b>لمن يبحث عن منفّذ تقني</b>دليل عملي على بناء وإدارة منتج رقمي كامل من الفكرة للتشغيل</div>
   </article>
 
-  <article class="work">
+  <article class="work" data-cat="real">
     <div class="thumb" style="background:#eef3ea">🏫</div>
     <div>
       <h3><a href="08-teacher-achievements-2026-2027/">ملف الإنجاز الصفي 2026–2027</a><span class="live">● شواهد حقيقية</span></h3>
       <p class="en-t en">Real classroom record — authentic photos, audio & video, no synthesized content</p>
       <p>سجل تفاعلي موثّق بصوت وصورة حقيقيين من صفوف وزارة التربية: أنشطة تدريس، تدريب مهني، وتحفيز طلابي، بخلاف العيّنات السبع أدناه التي تستخدم محتوى مولّداً للعرض فقط.</p>
       <ul><li>شواهد أصلية من ميدان العمل، لا محاكاة</li><li>مناسب لمدير المدرسة أو المشرف التربوي</li></ul>
-      <a class="open" href="08-teacher-achievements-2026-2027/">افتح الملف</a>
+      <div class="btns">
+        <a class="open" href="08-teacher-achievements-2026-2027/">معاينة الملف</a>
+        <a class="dl" href="downloads/08-teacher-achievements-2026-2027.zip" download>⬇ تحميل</a>
+      </div>
     </div>
     <div class="for"><b>لمدير المدرسة / المشرف</b>إثبات ميداني حقيقي للأداء الصفي والالتزام المهني</div>
   </article>
@@ -118,86 +140,107 @@ footer a{color:var(--board)}
   <h2>سبع عيّنات عرض</h2>
   <p class="lead">كل عينة صفحة تفاعلية كاملة: صوت ومؤثرات مولّدة داخل المتصفح، وحركة، وأنشطة يقيّمها النظام فوراً. تعمل على الهاتف والحاسوب دون تثبيت أي شيء.</p>
 
-  <article class="work">
+  <article class="work" data-cat="edu">
     <div class="thumb" style="background:#fff1f1">🔤</div>
     <div>
       <h3><a href="01-phonics/">مغامرة الحروف: النطق والكتابة على 4 أسطر</a></h3>
       <p class="en-t en">Animated phonics & 4-line handwriting — primary</p>
       <p>21 كلمة بمشاهد متحركة، تُكتب حرفاً حرفاً على الأسطر الأربعة مع النطق، وتلوين يكشف قواعد C وG الناعمة والحروف النائمة.</p>
       <ul><li>لوحة كتابة باليد تقيس نسبة تغطية الكلمة فعلياً</li><li>اختبار «اسمع واختر» ونظام 12 نجمة</li></ul>
-      <a class="open" href="01-phonics/">افتح العينة</a>
+      <div class="btns">
+        <a class="open" href="01-phonics/">معاينة العينة</a>
+        <a class="dl" href="downloads/01-phonics.zip" download>⬇ تحميل</a>
+      </div>
     </div>
     <div class="for"><b>مستقل #1297607</b>محتوى إنجليزي تأسيسي للأطفال (فيديو وتدريس)</div>
   </article>
 
-  <article class="work">
+  <article class="work" data-cat="edu">
     <div class="thumb" style="background:#e8f1f2">🔍</div>
     <div>
       <h3><a href="02-course-qa/">لوحة مراجعة جودة دورة إلكترونية</a></h3>
       <p class="en-t en">Interactive e-learning QA report</p>
       <p>8 ملاحظات موثقة بالدقيقة والشريحة مع تصحيح جاهز، ومؤشر جاهزية يتغير عند إغلاق كل ملاحظة، ومعمل «قبل/بعد» للصوت والاختبار وRTL والتباين.</p>
       <ul><li>تصدير السجل إلى Excel وحفظ التقرير PDF</li><li>خطة تسليم 50 دورة في 10 أيام</li></ul>
-      <a class="open" href="02-course-qa/">افتح العينة</a>
+      <div class="btns">
+        <a class="open" href="02-course-qa/">معاينة العينة</a>
+        <a class="dl" href="downloads/02-course-qa.zip" download>⬇ تحميل</a>
+      </div>
     </div>
     <div class="for"><b>مستقل #1297468</b>مراجعة جودة 50 دورة تدريبية إلكترونية</div>
   </article>
 
-  <article class="work">
+  <article class="work" data-cat="edu">
     <div class="thumb" style="background:#e6f5fc">💧</div>
     <div>
       <h3><a href="03-water-cycle/">Where did the puddle go? — درس دورة الماء</a></h3>
       <p class="en-t en">Inquiry-led science lesson, ages 8–10</p>
       <p>مشهد متحرك لدورة الماء بمراحلها الأربع، لكل مرحلة مؤثرها الصوتي وشرحها المسموع مع ترجمة نصية متزامنة، وخريطة منهج لثلاثة دروس.</p>
       <ul><li>نشاط ترتيب المراحل، واختبار، وبطاقة خروج، ودليل للمعلم</li><li>قاموس مصطلحات للمتعلم العربي</li></ul>
-      <a class="open" href="03-water-cycle/">افتح العينة</a>
+      <div class="btns">
+        <a class="open" href="03-water-cycle/">معاينة العينة</a>
+        <a class="dl" href="downloads/03-water-cycle.zip" download>⬇ تحميل</a>
+      </div>
     </div>
     <div class="for"><b>Bakura Edutainments — Indeed</b>Curriculum Developer, kids 6–12 (remote)</div>
   </article>
 
-  <article class="work">
+  <article class="work" data-cat="edu">
     <div class="thumb" style="background:#eef0f7">🎬</div>
     <div>
       <h3><a href="04-storyboard/">Pip’s Big Adventure — ستوري بورد متحرك</a></h3>
       <p class="en-t en">Narrated animatic for a 75-second kids’ video</p>
       <p>خمس لقطات متحركة تُعرض كفيلم قصير بالتعليق الصوتي والموسيقى والمؤثرات، مع جدول لقطات جاهز للإنتاج وتصدير النص.</p>
       <ul><li>شخصية أصلية وقاعدة دقة علمية مكتوبة</li><li>سؤال تفاعلي في نهاية الفيلم</li></ul>
-      <a class="open" href="04-storyboard/">افتح العينة</a>
+      <div class="btns">
+        <a class="open" href="04-storyboard/">معاينة العينة</a>
+        <a class="dl" href="downloads/04-storyboard.zip" download>⬇ تحميل</a>
+      </div>
     </div>
     <div class="for"><b>OryxLedger — Indeed</b>Kids’ educational scriptwriter (Bakura content)</div>
   </article>
 
-  <article class="work">
+  <article class="work" data-cat="edu">
     <div class="thumb" style="background:#eef3ea">🗺️</div>
     <div>
       <h3><a href="05-curriculum-map/">خريطة المنهج وتوزيعه الزمني — المرحلة المتوسطة</a></h3>
       <p class="en-t en">Interactive ELA curriculum map & pacing guide, Grades 6–8</p>
       <p>أربع وحدات دراسية بفصلين، فلاتر صف وفصل تفاعلية، ربط دقيق بمعايير Common Core لكل صف، وتمايز ثنائي اللغة.</p>
       <ul><li>تقييم تكويني وختامي لكل وحدة</li><li>محاذاة مع نطاقات نمو MAP ومؤشرات Cognia ELEOT</li></ul>
-      <a class="open" href="05-curriculum-map/">افتح العينة</a>
+      <div class="btns">
+        <a class="open" href="05-curriculum-map/">معاينة العينة</a>
+        <a class="dl" href="downloads/05-curriculum-map.zip" download>⬇ تحميل</a>
+      </div>
     </div>
     <div class="for"><b>عرض عام</b>لتوظيف منسقي مناهج ورؤساء أقسام اللغة الإنجليزية</div>
   </article>
 
-  <article class="work">
+  <article class="work" data-cat="edu">
     <div class="thumb" style="background:#f3eee8">📝</div>
     <div>
       <h3><a href="06-rubric-builder/">روبرِك تفاعلي لمقال الإقناع</a></h3>
       <p class="en-t en">One-click analytic rubric for argumentative writing, Grades 7–8</p>
       <p>أربعة معايير وأربعة مستويات بأوصاف دقيقة وفق معيار Common Core W.1، تصحيح بنقرة واحدة وتغذية راجعة تُنشأ تلقائياً.</p>
       <ul><li>حساب الدرجة والنسبة والمستوى فوراً</li><li>زر لتحميل درجة طالب تجريبية للمعاينة</li></ul>
-      <a class="open" href="06-rubric-builder/">افتح العينة</a>
+      <div class="btns">
+        <a class="open" href="06-rubric-builder/">معاينة العينة</a>
+        <a class="dl" href="downloads/06-rubric-builder.zip" download>⬇ تحميل</a>
+      </div>
     </div>
     <div class="for"><b>عرض عام</b>لتوظيف منسقي مناهج ورؤساء أقسام اللغة الإنجليزية</div>
   </article>
 
-  <article class="work">
+  <article class="work" data-cat="edu">
     <div class="thumb" style="background:#eceaf5">🧭</div>
     <div>
       <h3><a href="07-observation-tool/">بطاقة الزيارة الصفية والتوجيه المهني</a></h3>
       <p class="en-t en">Classroom walkthrough & coaching card, Cognia ELEOT × Bloom's</p>
       <p>خمسة محاور قابلة للملاحظة، تقييم سريع 1–4 ووسوم أدلة، وتقرير توجيه مهني يُنشأ تلقائياً: نقاط قوة وخطوة واحدة عالية الأثر.</p>
       <ul><li>نموذج زيارة جاهز للنسخ والطباعة</li><li>زر لتحميل زيارة صفية واقعية للمعاينة</li></ul>
-      <a class="open" href="07-observation-tool/">افتح العينة</a>
+      <div class="btns">
+        <a class="open" href="07-observation-tool/">معاينة العينة</a>
+        <a class="dl" href="downloads/07-observation-tool.zip" download>⬇ تحميل</a>
+      </div>
     </div>
     <div class="for"><b>عرض عام</b>لتوظيف منسقي مناهج ورؤساء أقسام اللغة الإنجليزية</div>
   </article>
@@ -213,8 +256,24 @@ footer a{color:var(--board)}
   </aside>
 </main>
 <footer>
-  <span>© 2026 حمد فلاح الفهد — منطقة الدوحة، دولة الكويت</span>
+  <span>© 2026 حمد فلاح الفهد — Digital &amp; AI Solutions — منطقة الدوحة، دولة الكويت</span>
   <span>جميع العينات أصلية ولا تتضمن مواد أي عميل.</span>
 </footer>
+<div class="contact-float no-print">
+  <a class="wa" href="https://wa.me/96550666722">💬 واتساب</a>
+  <a href="mailto:hffahad@gmail.com">✉ راسلني</a>
+</div>
+<script>
+document.querySelectorAll('.filters button').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.filters button').forEach(function(b){b.setAttribute('aria-pressed','false')});
+    btn.setAttribute('aria-pressed','true');
+    var f=btn.dataset.filter;
+    document.querySelectorAll('.work').forEach(function(w){
+      w.style.display=(f==='all'||w.dataset.cat===f)?'':'none';
+    });
+  });
+});
+</script>
 </body>
 </html>

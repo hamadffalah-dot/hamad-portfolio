@@ -1,6 +1,8 @@
-# Hamad Falah Al-Fahad — Interactive Learning Portfolio
+# Hamad Al-Fahad — Digital & AI Solutions Portfolio
 
 Live site: https://hamadffalah-dot.github.io/hamad-portfolio/
+
+Visitors see a designed site with filter chips and preview/download cards — no raw folder browsing. Each sample card links to a live preview and a self-contained `.zip` under `downloads/`.
 
 | Real work (not a mockup) | Target |
 |---|---|
