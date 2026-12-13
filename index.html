@@ -52,6 +52,8 @@ h2{font-size:28px;margin:0 0 6px}
 .how div{border-top:3px solid var(--board);padding-top:12px}
 .how h3{margin:0 0 6px;font-size:17px}
 .how p{margin:0;color:var(--muted);font-size:15px}
+.live{font-size:12px;font-weight:700;background:var(--yellow);color:var(--board);padding:3px 9px;border-radius:999px;margin-inline-start:8px;display:inline-block;vertical-align:middle}
+.stat-link{text-decoration:none;color:inherit;display:block}
 footer{max-width:1100px;margin:0 auto;padding:20px clamp(18px,5vw,64px) 40px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 footer a{color:var(--board)}
 @media (max-width:860px){.work{grid-template-columns:80px minmax(0,1fr)}.work .thumb{width:80px;height:80px;font-size:38px;border-radius:18px}.work .for{grid-column:1/-1}.how{grid-template-columns:1fr}}
@@ -76,7 +78,7 @@ footer a{color:var(--board)}
     <div class="facts">
       <div><b>28+</b><span>عاماً معلماً للغة الإنجليزية في وزارة التربية بالكويت</span></div>
       <div><b>5</b><span>تقييمات «امتياز» متتالية 2022–2026</span></div>
-      <div><b>191</b><span>صفحة عربية منشورة ومختبرة آلياً (Q-HealthCare)</span></div>
+      <div><a class="stat-link" href="https://q-healthcare.pages.dev" target="_blank" rel="noopener"><b>191</b><span>صفحة عربية منشورة ومختبرة آلياً — منصة Q-HealthCare المباشرة ↗</span></a></div>
     </div>
     <div class="contact">
       <a class="y" href="mailto:hffahad@gmail.com">✉ hffahad@gmail.com</a>
@@ -86,7 +88,34 @@ footer a{color:var(--board)}
   </div>
 </section>
 <main>
-  <h2>سبع عينات حية</h2>
+  <h2>عملان حقيقيان — ليسا عيّنة تجريبية</h2>
+  <p class="lead">منشوران الآن ويعملان فعلياً، لا نماذج عرض: منصة تقنية كاملة بناها وأدارها من الفكرة حتى النشر، وسجل إنجاز صفي موثّق بالصوت والصورة الحقيقيين.</p>
+
+  <article class="work">
+    <div class="thumb" style="background:#eaf6ee">🌿</div>
+    <div>
+      <h3><a href="https://q-healthcare.pages.dev" target="_blank" rel="noopener">Q-HealthCare — منصة عربية مرجعية فعّالة</a><span class="live">● مباشر الآن</span></h3>
+      <p class="en-t en">Live Arabic affiliate platform — 191 pages, auto-tested, self-managed end to end</p>
+      <p>منصة عربية كاملة لاختيار المكمّلات الغذائية: 191 صفحة محتوى، محرك إنتاج ومراجعة آلية، ونشر مستمر على نطاقها الخاص — فكرة وتصميم ومحتوى وبرمجة ونشر وصيانة، كلها من عمله.</p>
+      <ul><li>من الفكرة إلى منتج رقمي منشور ومُدار بالكامل</li><li>تحديث وتدقيق مستمر على q-healthcare.pages.dev</li></ul>
+      <a class="open" href="https://q-healthcare.pages.dev" target="_blank" rel="noopener">افتح المنصة المباشرة</a>
+    </div>
+    <div class="for"><b>لمن يبحث عن منفّذ تقني</b>دليل عملي على بناء وإدارة منتج رقمي كامل من الفكرة للتشغيل</div>
+  </article>
+
+  <article class="work">
+    <div class="thumb" style="background:#eef3ea">🏫</div>
+    <div>
+      <h3><a href="08-teacher-achievements-2026-2027/">ملف الإنجاز الصفي 2026–2027</a><span class="live">● شواهد حقيقية</span></h3>
+      <p class="en-t en">Real classroom record — authentic photos, audio & video, no synthesized content</p>
+      <p>سجل تفاعلي موثّق بصوت وصورة حقيقيين من صفوف وزارة التربية: أنشطة تدريس، تدريب مهني، وتحفيز طلابي، بخلاف العيّنات السبع أدناه التي تستخدم محتوى مولّداً للعرض فقط.</p>
+      <ul><li>شواهد أصلية من ميدان العمل، لا محاكاة</li><li>مناسب لمدير المدرسة أو المشرف التربوي</li></ul>
+      <a class="open" href="08-teacher-achievements-2026-2027/">افتح الملف</a>
+    </div>
+    <div class="for"><b>لمدير المدرسة / المشرف</b>إثبات ميداني حقيقي للأداء الصفي والالتزام المهني</div>
+  </article>
+
+  <h2>سبع عيّنات عرض</h2>
   <p class="lead">كل عينة صفحة تفاعلية كاملة: صوت ومؤثرات مولّدة داخل المتصفح، وحركة، وأنشطة يقيّمها النظام فوراً. تعمل على الهاتف والحاسوب دون تثبيت أي شيء.</p>
 
   <article class="work">

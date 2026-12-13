@@ -2,6 +2,11 @@
 
 Live site: https://hamadffalah-dot.github.io/hamad-portfolio/
 
+| Real work (not a mockup) | Target |
+|---|---|
+| [Q-HealthCare — live Arabic platform](https://q-healthcare.pages.dev) | Proof of end-to-end product delivery |
+| [08 · Real classroom achievement record](08-teacher-achievements-2026-2027/) | School principals / supervisors |
+
 | Sample | Target |
 |---|---|
 | [01 · Animated phonics & 4-line writing](01-phonics/) | Mostaql #1297607 |
