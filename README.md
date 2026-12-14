@@ -18,6 +18,9 @@ Visitors see a designed site with filter chips and preview/download cards — no
 | [05 · Middle School ELA curriculum map & pacing guide](05-curriculum-map/) | General — Curriculum Coordinator / ELA Lead roles |
 | [06 · Interactive argumentative-essay rubric builder](06-rubric-builder/) | General — Curriculum Coordinator / ELA Lead roles |
 | [07 · Classroom walkthrough & coaching card](07-observation-tool/) | General — Curriculum Coordinator / ELA Lead roles |
+| [09 · IGCSE ESL interactive practice (instant correction)](09-igcse-practice/) | IGCSE / Cambridge ESL teaching roles |
+| [10 · TOEFL iBT interactive practice (instant correction)](10-toefl-practice/) | TOEFL / test-prep teaching roles |
+| [11 · Duolingo English Test (DET) interactive practice (instant correction)](11-det-practice/) | DET / test-prep teaching roles |
 
 Ready-to-review application texts: [PROPOSALS.md](PROPOSALS.md)
 

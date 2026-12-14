@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تدريب تفاعلي — Duolingo English Test (DET) | Hamad Smart Business</title>
+<meta name="description" content="نموذج تدريب تفاعلي على أنماط أسئلة Duolingo English Test: كلمة حقيقية أم لا، إكمال النص، واختيار الإجابة المناسبة من القراءة — بتصحيح فوري ونتيجة مباشرة.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+:root{--navy:#122A4A;--navy2:#1C3D66;--gold:#B8862E;--ink:#1F2733;--muted:#5d726c;--line:#e3ebe8;--bg:#F7F8FA;--ok:#2F6F4E;--okbg:#E6F2EB;--bad:#A13E3E;--badbg:#F8E7E7}
+body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--ink);background:#fff}
+main{max-width:860px;margin:0 auto;padding:24px clamp(14px,4vw,40px) 60px}
+.hero{margin:18px 0 26px;max-width:72ch}
+.hero h1{font-size:clamp(24px,4vw,34px);margin:0 0 8px;line-height:1.3}
+.hero p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.75}
+.hero .tag{display:inline-block;margin-top:12px;background:var(--gold);color:#2A2010;font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px}
+.scopebox{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:13.5px;color:var(--muted);margin:16px 0 26px}
+.stage{direction:ltr;text-align:left;font-family:Georgia,"Times New Roman",serif}
+.typepill{direction:rtl;display:inline-block;background:var(--bg);color:var(--navy2);font-size:12px;font-weight:700;padding:4px 11px;border-radius:999px;margin-bottom:12px;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;direction:rtl}
+.progress{flex:1;height:8px;background:var(--line);border-radius:99px;margin:0 14px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--navy);width:0%;transition:width .25s}
+.counter{font-size:13px;color:var(--muted);white-space:nowrap}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 24px;box-shadow:6px 6px 0 rgba(18,42,74,.06)}
+.passage{background:var(--bg);border-radius:8px;padding:14px 16px;font-size:14.5px;line-height:1.7;margin-bottom:16px;color:#2A323D}
+.q{font-size:16.5px;font-weight:700;margin:0 0 14px;line-height:1.5}
+.opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:11px 14px;margin-bottom:9px;font-size:14.5px;cursor:pointer}
+.opt:hover{border-color:var(--navy2)}
+.opt.correct{background:var(--okbg);border-color:var(--ok);font-weight:700}
+.opt.wrong{background:var(--badbg);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.explain{direction:rtl;text-align:right;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;margin-top:14px;padding:12px 14px;border-radius:8px;background:var(--bg);font-size:14px;line-height:1.7;color:#2A323D;display:none}
+.explain.show{display:block}
+.nav{direction:rtl;display:flex;justify-content:flex-end;margin-top:16px}
+.btn{font-size:14px;font-weight:700;padding:10px 20px;border-radius:7px;border:1px solid var(--navy2);background:var(--navy2);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.ghost{background:#fff;color:var(--navy2)}
+.results{direction:rtl;text-align:center;padding:30px 10px}
+.results .num{font-size:52px;font-weight:800;color:var(--navy)}
+.results .lbl{color:var(--muted);font-size:15px;margin-top:4px}
+.band{display:inline-block;margin:16px 0;padding:8px 18px;border-radius:999px;font-weight:700;font-size:14.5px}
+.band.a{background:var(--okbg);color:var(--ok)}
+.band.b{background:#FBF0DD;color:#8A5A12}
+.band.c{background:var(--badbg);color:var(--bad)}
+.restart{margin-top:10px}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
+</style>
+</head>
+<body>
+<header class="hsb-bar">
+  <a href="../"><span class="mark">HS</span>Hamad Smart Business</a>
+  <div class="tools"><a class="pill" href="mailto:hffahad@gmail.com" style="font-weight:600">تواصل معي</a></div>
+</header>
+<main>
+  <div class="hero">
+    <h1>تدريب تفاعلي — Duolingo English Test (DET)</h1>
+    <p>16 سؤالاً على ثلاثة من أنماط أسئلة DET الفعلية — Real Word or Not، Fill in the Blanks، وRead and Select — مع تصحيح فوري وشرح مختصر، ونتيجة نهائية.</p>
+    <span class="tag">تصحيح فوري بالعربية</span>
+  </div>
+  <div class="scopebox">هذا نموذج تدريبي بأنماط القراءة والمفردات النصية فقط، وليس محاكاة كاملة لجلسة DET الرسمية (لا يتضمن الاستماع أو التسجيل الصوتي أو التوقيت المعتمد).</div>
+
+  <div id="quiz"></div>
+  <div id="resultbox" class="card results" style="display:none"></div>
+</main>
+<footer>© 2026 حمد فلاح الفهد — نموذج تدريبي أصلي، بلا مواد محمية الحقوق.</footer>
+
+<script>
+const QUESTIONS = [
+{t:"Real Word or Not",p:"",q:"Which of these is a real English word?",o:["flirtation","flirtanious","flirtable","flirtment"],c:0,
+ e:"'Flirtation' كلمة إنجليزية حقيقية بمعنى المغازلة؛ البقية كلمات غير موجودة في اللغة."},
+{t:"Real Word or Not",p:"",q:"Which of these is NOT a real English word?",o:["consequence","consequential","consequal","consequently"],c:2,
+ e:"'Consequal' ليست كلمة حقيقية؛ أما الثلاث الباقية فمستخدمة فعلاً في الإنجليزية."},
+{t:"Fill in the Blanks",p:"",q:"Complete: 'The committee will ____ the proposal before making a final decision.'",o:["review","reviewal","reviewing","reviewed"],c:0,
+ e:"بعد 'will' يأتي الفعل بصيغته الأساسية (المصدر): review."},
+{t:"Fill in the Blanks",p:"",q:"Complete: 'She has been working here ____ five years.'",o:["since","for","from","during"],c:1,
+ e:"'For' تُستخدم مع مدة زمنية (five years)، بينما 'since' تُستخدم مع نقطة زمنية محددة."},
+{t:"Read and Select",p:"Economic growth depends not only on natural resources but also on the quality of institutions — the rules and organizations that shape how people and businesses interact.",
+ q:"According to the passage, economic growth depends on:",o:["only natural resources","only government spending","both resources and institutions","neither resources nor institutions"],c:2,
+ e:"النص يذكر أن النمو الاقتصادي يعتمد على الموارد الطبيعية وجودة المؤسسات معاً."},
+{t:"Real Word or Not",p:"",q:"Which of these is a real English word?",o:["gratitude","gratitable","gratiful","gratement"],c:0,
+ e:"'Gratitude' كلمة حقيقية بمعنى الامتنان؛ بقية الخيارات غير موجودة."},
+{t:"Fill in the Blanks",p:"",q:"Complete: 'If I had known about the meeting, I ____ attended.'",o:["would","would have","will","will have"],c:1,
+ e:"في الجملة الشرطية الثالثة (ماضٍ غير واقعي) نستخدم 'would have' مع الفعل في صيغة التمام."},
+{t:"Read and Select",p:"Although remote work offers flexibility, many employees report feeling isolated, since the informal conversations that build team spirit rarely happen online.",
+ q:"According to the passage, why do remote employees feel isolated?",o:["They prefer working alone","Informal team conversations rarely happen online","Remote work is too flexible","They dislike their colleagues"],c:1,
+ e:"النص يوضح أن العزلة سببها غياب المحادثات غير الرسمية التي تبني روح الفريق أونلاين."},
+{t:"Real Word or Not",p:"",q:"Which of these is NOT a real English word?",o:["admirable","admiration","admirency","admiring"],c:2,
+ e:"'Admirency' ليست كلمة حقيقية؛ الباقي كلمات مستخدمة فعلاً."},
+{t:"Fill in the Blanks",p:"",q:"Complete: 'Neither the manager nor the employees ____ satisfied with the new schedule.'",o:["is","was","were","being"],c:2,
+ e:"مع 'Neither...nor' يتفق الفعل مع الاسم الأقرب له (employees، جمع)، لذا 'were' هي الصحيحة."},
+{t:"Read and Select",p:"The museum's new exhibit uses interactive screens rather than printed labels, allowing visitors to explore each artifact's history at their own pace.",
+ q:"What is the main advantage of the new exhibit described in the passage?",o:["It removes all artifacts","It lets visitors explore at their own pace","It requires printed labels","It shortens visiting hours"],c:1,
+ e:"النص يذكر أن الشاشات التفاعلية تتيح للزوار استكشاف تاريخ كل قطعة بالسرعة التي تناسبهم."},
+{t:"Fill in the Blanks",p:"",q:"Complete: 'By next year, she ____ her degree.'",o:["will complete","will have completed","completes","is completing"],c:1,
+ e:"'Future Perfect' (will have completed) يُستخدم لحدث سيكتمل قبل نقطة زمنية مستقبلية محددة (next year)."},
+{t:"Real Word or Not",p:"",q:"Which of these is a real English word?",o:["persistence","persistency","persistable","persistation"],c:0,
+ e:"'Persistence' هي الكلمة الحقيقية الشائعة بمعنى المثابرة."},
+{t:"Read and Select",p:"Researchers found that short, frequent breaks improved concentration more than one long break, likely because the brain stays more alert when tasks are varied.",
+ q:"According to the passage, what improves concentration more than one long break?",o:["No breaks at all","Short, frequent breaks","Longer working hours","Listening to music"],c:1,
+ e:"النص يذكر أن فترات الراحة القصيرة والمتكررة تحسن التركيز أكثر من فترة راحة طويلة واحدة."},
+{t:"Fill in the Blanks",p:"",q:"Complete: 'The report, along with the supporting documents, ____ due tomorrow.'",o:["are","is","were","being"],c:1,
+ e:"الفاعل الحقيقي هنا 'the report' (مفرد)، أما 'along with...' فهي عبارة اعتراضية لا تغيّر عدد الفعل."},
+{t:"Real Word or Not",p:"",q:"Which of these is NOT a real English word?",o:["inevitable","inevitability","inevitous","inevitably"],c:2,
+ e:"'Inevitous' ليست كلمة حقيقية؛ الباقي كلمات صحيحة مشتقة من 'inevitable'."}
+];
+let idx=0,score=0,answered=false;
+const quiz=document.getElementById('quiz'), resultbox=document.getElementById('resultbox');
+function render(){
+  const q=QUESTIONS[idx]; answered=false;
+  quiz.innerHTML=`
+  <div class="bar"><span class="counter">${idx+1} / ${QUESTIONS.length}</span><div class="progress"><i style="width:${(idx/QUESTIONS.length)*100}%"></i></div><span class="counter">النتيجة: ${score}</span></div>
+  <div class="card stage">
+    <span class="typepill">${q.t}</span>
+    ${q.p?`<div class="passage">${q.p}</div>`:''}
+    <p class="q">${q.q}</p>
+    <div id="opts"></div>
+    <div id="explain" class="explain"></div>
+  </div>
+  <div class="nav"><button class="btn" id="nextBtn" disabled>${idx===QUESTIONS.length-1?'عرض النتيجة':'التالي'}</button></div>`;
+  const opts=document.getElementById('opts');
+  q.o.forEach((text,i)=>{
+    const b=document.createElement('button');
+    b.className='opt'; b.textContent=text;
+    b.onclick=()=>select(i);
+    opts.appendChild(b);
+  });
+  document.getElementById('nextBtn').onclick=next;
+}
+function select(i){
+  if(answered) return; answered=true;
+  const q=QUESTIONS[idx];
+  const opts=document.querySelectorAll('#opts .opt');
+  opts.forEach((b,j)=>{
+    b.disabled=true;
+    if(j===q.c) b.classList.add('correct');
+    else if(j===i) b.classList.add('wrong');
+  });
+  if(i===q.c) score++;
+  const ex=document.getElementById('explain');
+  ex.textContent=(i===q.c?'✅ إجابة صحيحة. ':'❌ إجابة غير صحيحة. ')+q.e;
+  ex.classList.add('show');
+  document.getElementById('nextBtn').disabled=false;
+}
+function next(){
+  if(idx<QUESTIONS.length-1){idx++;render();} else {finish();}
+}
+function finish(){
+  quiz.style.display='none';
+  const pct=Math.round(score/QUESTIONS.length*100);
+  let band='c',label='يحتاج مزيداً من التدريب على مفردات ونصوص DET';
+  if(pct>=80){band='a';label='أداء قوي في أنماط المفردات والقراءة بـ DET';}
+  else if(pct>=55){band='b';label='أداء متوسط — نقاط جيدة مع حاجة لتدريب إضافي';}
+  resultbox.style.display='block';
+  resultbox.innerHTML=`<div class="num">${score}/${QUESTIONS.length}</div><div class="lbl">عدد الإجابات الصحيحة (${pct}%)</div>
+  <div class="band ${band}">${label}</div>
+  <p style="color:var(--muted);font-size:13.5px;max-width:48ch;margin:10px auto 0">هذه نتيجة تدريبية داخلية وليست درجة رسمية على مقياس 160 من Duolingo.</p>
+  <div class="restart"><button class="btn ghost" onclick="location.reload()">إعادة المحاولة</button></div>`;
+}
+render();
+</script>
+</body>
+</html>
