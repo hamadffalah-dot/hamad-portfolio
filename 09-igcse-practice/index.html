@@ -67,48 +67,13 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
 <footer>© 2026 حمد فلاح الفهد — نموذج تدريبي أصلي، بلا مواد محمية الحقوق.</footer>
 
 <script>
-const QUESTIONS = [
-{p:"Many students assume that reading quickly means reading well. In fact, skilled readers often slow down when a text becomes unfamiliar or dense with information, then speed up again once the meaning is clear.",
- q:"According to the passage, skilled readers slow down when:",
- o:["they enjoy the topic","the text becomes unfamiliar or dense","they are near the end","the instructions tell them to"],c:1,
- e:"النص يذكر صراحة أن القراء الماهرين يبطئون عندما يصبح النص غير مألوف أو كثيف المعلومات."},
-{p:"",q:"Choose the word closest in meaning to 'dense' as used above.",o:["empty","packed with information","boring","short"],c:1,
- e:"'Dense' هنا تعني مكثفاً أو حافلاً بالمعلومات، وليس فارغاً أو مملاً."},
-{p:"",q:"Complete: 'By the time the teacher arrived, the students ____ the exercise.'",o:["finish","had finished","are finishing","will finish"],c:1,
- e:"نستخدم Past Perfect (had finished) لحدث اكتمل قبل حدث ماضٍ آخر (وصول المعلم)."},
-{p:"",q:"Select the correctly punctuated sentence.",o:["Although it was raining, we went outside.","Although it was raining we, went outside.","Although, it was raining we went outside.","Although it was raining. We went outside."],c:0,
- e:"الجملة الأولى صحيحة: فاصلة واحدة بعد جملة الحال الاستهلالية (Although it was raining)."},
-{p:"",q:"'The committee ____ its decision yesterday.' Choose the correct verb.",o:["announce","announces","announced","announcing"],c:2,
- e:"الفعل الماضي البسيط (announced) مناسب مع ظرف الزمن الماضي 'yesterday'."},
-{p:"The city council has proposed a new cycling network linking the suburbs to the centre. Supporters argue it will reduce traffic; critics say the budget should instead go to public transport.",
- q:"What is the main purpose of this passage?",o:["To entertain","To present two sides of a debate","To give step-by-step instructions","To advertise a product"],c:1,
- e:"النص يعرض رأيين متعارضين (المؤيدون والمنتقدون)، أي وظيفته عرض وجهتي نظر."},
-{p:"",q:"Which word is closest in meaning to 'critics' in the passage?",o:["supporters","people who oppose or question something","engineers","drivers"],c:1,
- e:"'Critics' تعني من ينتقدون أو يشككون في فكرة ما، أي عكس المؤيدين."},
-{p:"",q:"Choose the best linking word: 'She studied hard, ____ she still failed the test.'",o:["so","yet","because","and"],c:1,
- e:"'Yet' تربط بين فكرتين متناقضتين (الدراسة بجد مقابل الرسوب)، وهي الأنسب هنا."},
-{p:"",q:"Identify the error: 'Each of the students have submitted their essay.'",o:["Each","of the students","have","their"],c:2,
- e:"الفاعل 'Each' مفرد، لذا الفعل الصحيح 'has' وليس 'have'."},
-{p:"",q:"Choose the word that best completes: 'The new policy will ____ significant changes to the curriculum.'",o:["bring about","bring up","bring down","bring in"],c:0,
- e:"'Bring about' تعني تُحدث أو تُسبب تغييراً، وهو المعنى المطلوب هنا."},
-{p:"Despite its small size, the device can store an enormous amount of data, which has made it popular among students who need to carry files between home and school.",
- q:"The word 'enormous' is closest in meaning to:",o:["tiny","huge","average","fragile"],c:1,
- e:"'Enormous' تعني ضخماً جداً، وهو عكس 'tiny'."},
-{p:"",q:"Rewrite in passive voice: 'The engineer designed the bridge.'",o:["The bridge designed the engineer.","The bridge was designed by the engineer.","The bridge is designing by the engineer.","The bridge has design by the engineer."],c:1,
- e:"صيغة المبني للمجهول الصحيحة: The bridge was designed by the engineer."},
-{p:"",q:"Choose the correct form: 'If I ____ more time, I would learn another language.'",o:["have","had","will have","having"],c:1,
- e:"الجملة الشرطية من النوع الثاني (افتراض غير حقيقي في الحاضر) تتطلب Past Simple بعد 'if': had."},
-{p:"",q:"Which sentence uses the semicolon correctly?",o:["She loves reading; he prefers films.","She loves reading, he; prefers films.","She loves; reading he prefers films.","She; loves reading he prefers films."],c:0,
- e:"الفاصلة المنقوطة تربط جملتين تامتين مترابطتين في المعنى، كما في الخيار الأول."},
-{p:"",q:"Choose the best synonym for 'reluctant' in: 'He was reluctant to answer the question.'",o:["eager","unwilling","confident","quick"],c:1,
- e:"'Reluctant' تعني متردداً أو غير راغب، أي مرادفة لـ 'unwilling'."}
-];
+const QUESTIONS = [{"p":"Many students assume that reading quickly means reading well. In fact, skilled readers often slow down when a text becomes unfamiliar or dense with information, then speed up again once the meaning is clear.","q":"According to the passage, skilled readers slow down when:","o":["the text becomes unfamiliar or dense","the instructions tell them to","they enjoy the topic","they are near the end"],"c":0,"e":"النص يذكر صراحة أن القراء الماهرين يبطئون عندما يصبح النص غير مألوف أو كثيف المعلومات."},{"p":"","q":"Choose the word closest in meaning to 'dense' as used above.","o":["short","packed with information","empty","boring"],"c":1,"e":"'Dense' هنا تعني مكثفاً أو حافلاً بالمعلومات، وليس فارغاً أو مملاً."},{"p":"","q":"Complete: 'By the time the teacher arrived, the students ____ the exercise.'","o":["finish","are finishing","had finished","will finish"],"c":2,"e":"نستخدم Past Perfect (had finished) لحدث اكتمل قبل حدث ماضٍ آخر (وصول المعلم)."},{"p":"","q":"Select the correctly punctuated sentence.","o":["Although it was raining we, went outside.","Although it was raining. We went outside.","Although, it was raining we went outside.","Although it was raining, we went outside."],"c":3,"e":"الجملة الأولى صحيحة: فاصلة واحدة بعد جملة الحال الاستهلالية (Although it was raining)."},{"p":"","q":"'The committee ____ its decision yesterday.' Choose the correct verb.","o":["announce","announces","announced","announcing"],"c":2,"e":"الفعل الماضي البسيط (announced) مناسب مع ظرف الزمن الماضي 'yesterday'."},{"p":"The city council has proposed a new cycling network linking the suburbs to the centre. Supporters argue it will reduce traffic; critics say the budget should instead go to public transport.","q":"What is the main purpose of this passage?","o":["To advertise a product","To present two sides of a debate","To entertain","To give step-by-step instructions"],"c":1,"e":"النص يعرض رأيين متعارضين (المؤيدون والمنتقدون)، أي وظيفته عرض وجهتي نظر."},{"p":"","q":"Which word is closest in meaning to 'critics' in the passage?","o":["engineers","drivers","supporters","people who oppose or question something"],"c":3,"e":"'Critics' تعني من ينتقدون أو يشككون في فكرة ما، أي عكس المؤيدين."},{"p":"","q":"Choose the best linking word: 'She studied hard, ____ she still failed the test.'","o":["yet","because","so","and"],"c":0,"e":"'Yet' تربط بين فكرتين متناقضتين (الدراسة بجد مقابل الرسوب)، وهي الأنسب هنا."},{"p":"","q":"Identify the error: 'Each of the students have submitted their essay.'","o":["have","of the students","their","Each"],"c":0,"e":"الفاعل 'Each' مفرد، لذا الفعل الصحيح 'has' وليس 'have'."},{"p":"","q":"Choose the word that best completes: 'The new policy will ____ significant changes to the curriculum.'","o":["bring up","bring in","bring down","bring about"],"c":3,"e":"'Bring about' تعني تُحدث أو تُسبب تغييراً، وهو المعنى المطلوب هنا."},{"p":"Despite its small size, the device can store an enormous amount of data, which has made it popular among students who need to carry files between home and school.","q":"The word 'enormous' is closest in meaning to:","o":["fragile","huge","tiny","average"],"c":1,"e":"'Enormous' تعني ضخماً جداً، وهو عكس 'tiny'."},{"p":"","q":"Rewrite in passive voice: 'The engineer designed the bridge.'","o":["The bridge has design by the engineer.","The bridge was designed by the engineer.","The bridge is designing by the engineer.","The bridge designed the engineer."],"c":1,"e":"صيغة المبني للمجهول الصحيحة: The bridge was designed by the engineer."},{"p":"","q":"Choose the correct form: 'If I ____ more time, I would learn another language.'","o":["will have","have","had","having"],"c":2,"e":"الجملة الشرطية من النوع الثاني (افتراض غير حقيقي في الحاضر) تتطلب Past Simple بعد 'if': had."},{"p":"","q":"Which sentence uses the semicolon correctly?","o":["She loves reading; he prefers films.","She loves reading, he; prefers films.","She; loves reading he prefers films.","She loves; reading he prefers films."],"c":0,"e":"الفاصلة المنقوطة تربط جملتين تامتين مترابطتين في المعنى، كما في الخيار الأول."},{"p":"","q":"Choose the best synonym for 'reluctant' in: 'He was reluctant to answer the question.'","o":["confident","eager","unwilling","quick"],"c":2,"e":"'Reluctant' تعني متردداً أو غير راغب، أي مرادفة لـ 'unwilling'."}];
 let idx=0,score=0,answered=false;
 const quiz=document.getElementById('quiz'), resultbox=document.getElementById('resultbox');
 function render(){
   const q=QUESTIONS[idx]; answered=false;
   quiz.innerHTML=`
-  <div class="bar"><span class="counter">${idx+1} / ${QUESTIONS.length}</span><div class="progress"><i style="width:${(idx/QUESTIONS.length)*100}%"></i></div><span class="counter">النتيجة: ${score}</span></div>
+  <div class="bar"><span class="counter">${idx+1} / ${QUESTIONS.length}</span><div class="progress"><i style="width:${(idx/(QUESTIONS.length-1))*100}%"></i></div><span class="counter">النتيجة: ${score}</span></div>
   <div class="card stage">
     ${q.p?`<div class="passage">${q.p}</div>`:''}
     <p class="q">${q.q}</p>

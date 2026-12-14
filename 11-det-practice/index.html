@@ -67,50 +67,13 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
 <footer>© 2026 حمد فلاح الفهد — نموذج تدريبي أصلي، بلا مواد محمية الحقوق.</footer>
 
 <script>
-const QUESTIONS = [
-{t:"Real Word or Not",p:"",q:"Which of these is a real English word?",o:["flirtation","flirtanious","flirtable","flirtment"],c:0,
- e:"'Flirtation' كلمة إنجليزية حقيقية بمعنى المغازلة؛ البقية كلمات غير موجودة في اللغة."},
-{t:"Real Word or Not",p:"",q:"Which of these is NOT a real English word?",o:["consequence","consequential","consequal","consequently"],c:2,
- e:"'Consequal' ليست كلمة حقيقية؛ أما الثلاث الباقية فمستخدمة فعلاً في الإنجليزية."},
-{t:"Fill in the Blanks",p:"",q:"Complete: 'The committee will ____ the proposal before making a final decision.'",o:["review","reviewal","reviewing","reviewed"],c:0,
- e:"بعد 'will' يأتي الفعل بصيغته الأساسية (المصدر): review."},
-{t:"Fill in the Blanks",p:"",q:"Complete: 'She has been working here ____ five years.'",o:["since","for","from","during"],c:1,
- e:"'For' تُستخدم مع مدة زمنية (five years)، بينما 'since' تُستخدم مع نقطة زمنية محددة."},
-{t:"Read and Select",p:"Economic growth depends not only on natural resources but also on the quality of institutions — the rules and organizations that shape how people and businesses interact.",
- q:"According to the passage, economic growth depends on:",o:["only natural resources","only government spending","both resources and institutions","neither resources nor institutions"],c:2,
- e:"النص يذكر أن النمو الاقتصادي يعتمد على الموارد الطبيعية وجودة المؤسسات معاً."},
-{t:"Real Word or Not",p:"",q:"Which of these is a real English word?",o:["gratitude","gratitable","gratiful","gratement"],c:0,
- e:"'Gratitude' كلمة حقيقية بمعنى الامتنان؛ بقية الخيارات غير موجودة."},
-{t:"Fill in the Blanks",p:"",q:"Complete: 'If I had known about the meeting, I ____ attended.'",o:["would","would have","will","will have"],c:1,
- e:"في الجملة الشرطية الثالثة (ماضٍ غير واقعي) نستخدم 'would have' مع الفعل في صيغة التمام."},
-{t:"Read and Select",p:"Although remote work offers flexibility, many employees report feeling isolated, since the informal conversations that build team spirit rarely happen online.",
- q:"According to the passage, why do remote employees feel isolated?",o:["They prefer working alone","Informal team conversations rarely happen online","Remote work is too flexible","They dislike their colleagues"],c:1,
- e:"النص يوضح أن العزلة سببها غياب المحادثات غير الرسمية التي تبني روح الفريق أونلاين."},
-{t:"Real Word or Not",p:"",q:"Which of these is NOT a real English word?",o:["admirable","admiration","admirency","admiring"],c:2,
- e:"'Admirency' ليست كلمة حقيقية؛ الباقي كلمات مستخدمة فعلاً."},
-{t:"Fill in the Blanks",p:"",q:"Complete: 'Neither the manager nor the employees ____ satisfied with the new schedule.'",o:["is","was","were","being"],c:2,
- e:"مع 'Neither...nor' يتفق الفعل مع الاسم الأقرب له (employees، جمع)، لذا 'were' هي الصحيحة."},
-{t:"Read and Select",p:"The museum's new exhibit uses interactive screens rather than printed labels, allowing visitors to explore each artifact's history at their own pace.",
- q:"What is the main advantage of the new exhibit described in the passage?",o:["It removes all artifacts","It lets visitors explore at their own pace","It requires printed labels","It shortens visiting hours"],c:1,
- e:"النص يذكر أن الشاشات التفاعلية تتيح للزوار استكشاف تاريخ كل قطعة بالسرعة التي تناسبهم."},
-{t:"Fill in the Blanks",p:"",q:"Complete: 'By next year, she ____ her degree.'",o:["will complete","will have completed","completes","is completing"],c:1,
- e:"'Future Perfect' (will have completed) يُستخدم لحدث سيكتمل قبل نقطة زمنية مستقبلية محددة (next year)."},
-{t:"Real Word or Not",p:"",q:"Which of these is a real English word?",o:["persistence","persistency","persistable","persistation"],c:0,
- e:"'Persistence' هي الكلمة الحقيقية الشائعة بمعنى المثابرة."},
-{t:"Read and Select",p:"Researchers found that short, frequent breaks improved concentration more than one long break, likely because the brain stays more alert when tasks are varied.",
- q:"According to the passage, what improves concentration more than one long break?",o:["No breaks at all","Short, frequent breaks","Longer working hours","Listening to music"],c:1,
- e:"النص يذكر أن فترات الراحة القصيرة والمتكررة تحسن التركيز أكثر من فترة راحة طويلة واحدة."},
-{t:"Fill in the Blanks",p:"",q:"Complete: 'The report, along with the supporting documents, ____ due tomorrow.'",o:["are","is","were","being"],c:1,
- e:"الفاعل الحقيقي هنا 'the report' (مفرد)، أما 'along with...' فهي عبارة اعتراضية لا تغيّر عدد الفعل."},
-{t:"Real Word or Not",p:"",q:"Which of these is NOT a real English word?",o:["inevitable","inevitability","inevitous","inevitably"],c:2,
- e:"'Inevitous' ليست كلمة حقيقية؛ الباقي كلمات صحيحة مشتقة من 'inevitable'."}
-];
+const QUESTIONS = [{"t":"Real Word or Not","p":"","q":"Which of these is a real English word?","o":["flirtment","flirtation","flirtable","flirtanious"],"c":1,"e":"'Flirtation' كلمة إنجليزية حقيقية بمعنى المغازلة؛ البقية كلمات غير موجودة في اللغة."},{"t":"Real Word or Not","p":"","q":"Which of these is NOT a real English word?","o":["consequence","consequently","consequential","consequal"],"c":3,"e":"'Consequal' ليست كلمة حقيقية؛ أما الثلاث الباقية فمستخدمة فعلاً في الإنجليزية."},{"t":"Fill in the Blanks","p":"","q":"Complete: 'The committee will ____ the proposal before making a final decision.'","o":["reviewed","reviewing","review","reviewal"],"c":2,"e":"بعد 'will' يأتي الفعل بصيغته الأساسية (المصدر): review."},{"t":"Fill in the Blanks","p":"","q":"Complete: 'She has been working here ____ five years.'","o":["for","since","from","during"],"c":0,"e":"'For' تُستخدم مع مدة زمنية (five years)، بينما 'since' تُستخدم مع نقطة زمنية محددة."},{"t":"Read and Select","p":"Economic growth depends not only on natural resources but also on the quality of institutions — the rules and organizations that shape how people and businesses interact.","q":"According to the passage, economic growth depends on:","o":["only government spending","only natural resources","neither resources nor institutions","both resources and institutions"],"c":3,"e":"النص يذكر أن النمو الاقتصادي يعتمد على الموارد الطبيعية وجودة المؤسسات معاً."},{"t":"Real Word or Not","p":"","q":"Which of these is a real English word?","o":["gratiful","gratement","gratitude","gratitable"],"c":2,"e":"'Gratitude' كلمة حقيقية بمعنى الامتنان؛ بقية الخيارات غير موجودة."},{"t":"Fill in the Blanks","p":"","q":"Complete: 'If I had known about the meeting, I ____ attended.'","o":["would","will","would have","will have"],"c":2,"e":"في الجملة الشرطية الثالثة (ماضٍ غير واقعي) نستخدم 'would have' مع الفعل في صيغة التمام."},{"t":"Read and Select","p":"Although remote work offers flexibility, many employees report feeling isolated, since the informal conversations that build team spirit rarely happen online.","q":"According to the passage, why do remote employees feel isolated?","o":["Informal team conversations rarely happen online","They prefer working alone","They dislike their colleagues","Remote work is too flexible"],"c":0,"e":"النص يوضح أن العزلة سببها غياب المحادثات غير الرسمية التي تبني روح الفريق أونلاين."},{"t":"Real Word or Not","p":"","q":"Which of these is NOT a real English word?","o":["admirency","admiration","admirable","admiring"],"c":0,"e":"'Admirency' ليست كلمة حقيقية؛ الباقي كلمات مستخدمة فعلاً."},{"t":"Fill in the Blanks","p":"","q":"Complete: 'Neither the manager nor the employees ____ satisfied with the new schedule.'","o":["being","is","were","was"],"c":2,"e":"مع 'Neither...nor' يتفق الفعل مع الاسم الأقرب له (employees، جمع)، لذا 'were' هي الصحيحة."},{"t":"Read and Select","p":"The museum's new exhibit uses interactive screens rather than printed labels, allowing visitors to explore each artifact's history at their own pace.","q":"What is the main advantage of the new exhibit described in the passage?","o":["It shortens visiting hours","It lets visitors explore at their own pace","It removes all artifacts","It requires printed labels"],"c":1,"e":"النص يذكر أن الشاشات التفاعلية تتيح للزوار استكشاف تاريخ كل قطعة بالسرعة التي تناسبهم."},{"t":"Fill in the Blanks","p":"","q":"Complete: 'By next year, she ____ her degree.'","o":["will have completed","completes","will complete","is completing"],"c":0,"e":"'Future Perfect' (will have completed) يُستخدم لحدث سيكتمل قبل نقطة زمنية مستقبلية محددة (next year)."},{"t":"Real Word or Not","p":"","q":"Which of these is a real English word?","o":["persistable","persistence","persistacious","persistment"],"c":1,"e":"'Persistence' هي الكلمة الحقيقية الصحيحة بمعنى المثابرة؛ بقية الخيارات ليست كلمات إنجليزية حقيقية."},{"t":"Read and Select","p":"Researchers found that short, frequent breaks improved concentration more than one long break, likely because the brain stays more alert when tasks are varied.","q":"According to the passage, what improves concentration more than one long break?","o":["No breaks at all","Short, frequent breaks","Longer working hours","Listening to music"],"c":1,"e":"النص يذكر أن فترات الراحة القصيرة والمتكررة تحسن التركيز أكثر من فترة راحة طويلة واحدة."},{"t":"Fill in the Blanks","p":"","q":"Complete: 'The report, along with the supporting documents, ____ due tomorrow.'","o":["are","being","were","is"],"c":3,"e":"الفاعل الحقيقي هنا 'the report' (مفرد)، أما 'along with...' فهي عبارة اعتراضية لا تغيّر عدد الفعل."},{"t":"Real Word or Not","p":"","q":"Which of these is NOT a real English word?","o":["inevitably","inevitable","inevitability","inevitous"],"c":3,"e":"'Inevitous' ليست كلمة حقيقية؛ الباقي كلمات صحيحة مشتقة من 'inevitable'."}];
 let idx=0,score=0,answered=false;
 const quiz=document.getElementById('quiz'), resultbox=document.getElementById('resultbox');
 function render(){
   const q=QUESTIONS[idx]; answered=false;
   quiz.innerHTML=`
-  <div class="bar"><span class="counter">${idx+1} / ${QUESTIONS.length}</span><div class="progress"><i style="width:${(idx/QUESTIONS.length)*100}%"></i></div><span class="counter">النتيجة: ${score}</span></div>
+  <div class="bar"><span class="counter">${idx+1} / ${QUESTIONS.length}</span><div class="progress"><i style="width:${(idx/(QUESTIONS.length-1))*100}%"></i></div><span class="counter">النتيجة: ${score}</span></div>
   <div class="card stage">
     <span class="typepill">${q.t}</span>
     ${q.p?`<div class="passage">${q.p}</div>`:''}
