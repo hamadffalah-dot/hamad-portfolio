@@ -23,6 +23,7 @@ Visitors see a designed site with filter chips and preview/download cards — no
 | [11 · Duolingo English Test (DET) interactive practice (instant correction)](11-det-practice/) | DET / test-prep teaching roles |
 | [12 · Kuwait University English Aptitude — 5-level prep course (155 original questions)](12-ku-english-aptitude/) | University admissions test-prep roles |
 | [13 · HAMAD DET 110 · Model D — full-skills DET practice (audio, recording, writing)](13-det-model-d/) | DET / full-skills test-prep roles |
+| [14 · Al-Hamad Smart Series 2026-2027 — 9 full grade-level study guide + exam packs](14-smart-series-showcase/) | Curriculum / instructional-content author roles |
 
 Ready-to-review application texts: [PROPOSALS.md](PROPOSALS.md)
 
