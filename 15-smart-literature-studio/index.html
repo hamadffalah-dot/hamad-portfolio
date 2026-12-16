@@ -817,6 +817,72 @@ textarea{min-height:78px;resize:vertical}
   .poem-stage{max-height:none;overflow:visible}
   .panel{box-shadow:none;break-inside:avoid}
 }
+
+/* === Episode 01 Arabic Critical Film Showcase === */
+.film-showcase{
+  margin-top:20px;
+  background:linear-gradient(135deg,#0e251b 0%,#163829 55%,#0e251b 100%);
+  border:2px solid var(--gold);
+  border-radius:var(--radius);
+  padding:22px 24px;
+  color:#fff;
+  box-shadow:var(--shadow);
+}
+.film-grid{
+  display:grid;
+  grid-template-columns:minmax(260px,360px) 1fr;
+  gap:26px;
+  align-items:center;
+}
+@media(max-width:860px){
+  .film-grid{grid-template-columns:1fr;justify-items:center}
+  .film-info{text-align:center}
+  .film-actions{justify-content:center}
+}
+.film-player-wrap{
+  width:100%;
+  max-width:360px;
+  border-radius:16px;
+  overflow:hidden;
+  border:3px solid var(--gold);
+  background:#0a1c14;
+  box-shadow:0 14px 36px rgba(0,0,0,.38);
+}
+.film-player-wrap video{
+  width:100%;
+  display:block;
+  aspect-ratio:9/16;
+  background:#0a1c14;
+}
+.film-info{display:flex;flex-direction:column;gap:12px}
+.film-pill{
+  display:inline-flex;align-items:center;gap:8px;width:fit-content;
+  background:rgba(194,146,63,.2);border:1px solid var(--gold-light);
+  color:var(--gold-light);padding:4px 14px;border-radius:999px;
+  font-size:12.5px;font-weight:700;letter-spacing:.04em;
+}
+.film-title-ar{
+  direction:rtl;font-size:26px;font-weight:800;color:#fff;margin:0;line-height:1.35;
+}
+.film-title-en{
+  font-size:16px;font-weight:600;color:var(--gold-light);margin:-4px 0 0;
+}
+.film-desc-ar{
+  direction:rtl;font-size:15.5px;line-height:1.75;color:#e7efe9;margin:0;
+}
+.film-desc-en{
+  font-size:14px;line-height:1.6;color:#c9dbd0;margin:0;
+}
+.film-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.film-dl-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:9px 16px;border-radius:10px;text-decoration:none;
+  font-weight:700;font-size:14px;cursor:pointer;
+  background:rgba(255,255,255,.1);color:#fff;
+  border:1px solid rgba(245,223,168,.45);
+}
+.film-dl-btn:hover{background:rgba(255,255,255,.18)}
+
 </style>
 </head>
 <body>
@@ -842,6 +908,7 @@ textarea{min-height:78px;resize:vertical}
       <span class="save-dot" id="saveDot">Autosave on</span>
       <button type="button" id="btnProjector" title="Toggle large classroom screen mode">Projector</button>
       <button type="button" id="btnShareApp" title="Copy formatted lesson summary">Share</button>
+      <button type="button" id="btnJumpFilm" class="gold-btn" title="Watch Episode 1 Arabic Critical Film">&#9654; Arabic Film</button>
       <button type="button" id="btnOpenContext">Sources</button>
     </div>
   </div>
@@ -988,6 +1055,29 @@ textarea{min-height:78px;resize:vertical}
         </div>
       </article>
     </div>
+
+    <!-- Episode 01: Arabic Critical Film Showcase (Lazy-loaded, zero page-load overhead) -->
+    <article class="film-showcase" id="arabicFilmSection" aria-label="Episode 1 Arabic Poetic Criticism Film">
+      <div class="film-grid">
+        <div class="film-player-wrap">
+          <video id="ep01Video" controls playsinline preload="metadata" poster="ep01_poster.jpg">
+            <source src="Hamad_Smart_Literature_Ep01_Studio_Final.mp4" type="video/mp4">
+            Your browser does not support HTML5 video.
+          </video>
+        </div>
+        <div class="film-info">
+          <span class="film-pill">EPISODE 01 &middot; HAMAD SMART LITERATURE STUDIO</span>
+          <h2 class="film-title-ar" lang="ar">حين ينقد الشعرُ الشعرَ &mdash; قصائد إنجليزية بلسان عربي ناقد</h2>
+          <p class="film-title-en">When Poetry Critiques Poetry &middot; Arabic Poetic Adaptation &amp; Critical Counter-Poem (3:16)</p>
+          <p class="film-desc-ar" lang="ar">شاهد الحلقة الأولى كاملةً بالصوت والصورة: محاكاة شعرية لقصيدة روبرت فروست بأسلوب إيليا أبي ماضي (الدَّربُ الذي لم يُسلَك)، تليها المعارضة النقدية (الدَّربُ المَوهوم) على بحر الكامل ونفس القافية مع إضاءات أدبية ونقدية متزامنة.</p>
+          <p class="film-desc-en">Watch the complete studio edition featuring the classical Arabic poetic adaptation paired with an original critical counter-poem on Bahr al-Kamil, synchronized stanza commentary, and studio narration.</p>
+          <div class="film-actions">
+            <button type="button" class="gold-btn" id="btnPlayFilmCard">&#9654; Play Film Now</button>
+            <a class="film-dl-btn" href="Hamad_Smart_Literature_Ep01_Studio_Final.mp4" download="Hamad_Smart_Literature_Ep01_Studio_Final.mp4">&#11015; Download Video (MP4)</a>
+          </div>
+        </div>
+      </div>
+    </article>
   </section>
 
   <!-- ==================== VIEW 2: FIVE KEYS & GIBRAN ==================== -->
@@ -3125,5 +3215,28 @@ textarea{min-height:78px;resize:vertical}
   wireEvents();
 })();
 </script>
+
+<script>
+(function(){
+  var btnJump = document.getElementById('btnJumpFilm');
+  var btnPlay = document.getElementById('btnPlayFilmCard');
+  var sec = document.getElementById('arabicFilmSection');
+  var vid = document.getElementById('ep01Video');
+  if(btnJump && sec){
+    btnJump.addEventListener('click', function(){
+      var cinemaTab = document.querySelector('[data-view="cinema"]');
+      if(cinemaTab && cinemaTab.getAttribute('aria-pressed') !== 'true') cinemaTab.click();
+      setTimeout(function(){ sec.scrollIntoView({behavior:'smooth', block:'start'}); }, 60);
+    });
+  }
+  if(btnPlay && vid){
+    btnPlay.addEventListener('click', function(){
+      vid.scrollIntoView({behavior:'smooth', block:'center'});
+      vid.play().catch(function(){});
+    });
+  }
+})();
+</script>
+
 </body>
 </html>
