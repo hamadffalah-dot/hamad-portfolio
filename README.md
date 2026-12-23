@@ -6,6 +6,7 @@ Visitors see a designed site with filter chips and preview/download cards — no
 
 | Real work (not a mockup) | Target |
 |---|---|
+| [18 · Professional Library — bilingual (AR/EN) executive achievements record](18-professional-library/) | Hiring teams, school principals, interviews |
 | [Q-HealthCare — live Arabic platform](https://q-healthcare.pages.dev) | Proof of end-to-end product delivery |
 | [08 · Real classroom achievement record](08-teacher-achievements-2026-2027/) | School principals / supervisors |
 

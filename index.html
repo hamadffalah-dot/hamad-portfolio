@@ -34,7 +34,7 @@ body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--ink);ba
 .contact a.y{background:var(--seal);color:#2a2109}
 
 /* ---- Flagship proof strip ---- */
-.flagships{max-width:1080px;margin:-26px auto 0;padding:0 clamp(18px,5vw,64px);position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.flagships{max-width:1080px;margin:-26px auto 0;padding:0 clamp(18px,5vw,64px);position:relative;z-index:2;display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
 .flag{background:var(--paper);border-inline-start:4px solid var(--seal);border-radius:4px;padding:20px 22px;box-shadow:0 10px 28px rgba(18,46,39,.14)}
 .flag .k{font-size:12px;font-weight:700;color:var(--seal-ink);letter-spacing:.2px;margin:0 0 6px}
 .flag h3{margin:0 0 6px;font-size:18px}
@@ -127,6 +127,12 @@ footer a{color:var(--cover)}
 
 <div class="flagships">
   <div class="flag">
+    <p class="k">المكتبة المهنية التنفيذية</p>
+    <h3><a href="18-professional-library/">مكتبة الأستاذ حمد الفهد<span class="live">ثنائية اللغة</span></a></h3>
+    <p>سجل الإنجازات المهني في مكان واحد: شواهد الفيديو، عرض القراءة وفق بلوم، سلسلة الحمد الذكية، إدارة القسم، والمهارات مع أدلتها.</p>
+    <div class="btns"><a class="open" href="18-professional-library/">فتح المكتبة</a><a class="dl" href="18-professional-library/index.html" download="مكتبة_الأستاذ_حمد_الفهد.html">تحميل</a></div>
+  </div>
+  <div class="flag">
     <p class="k">دليل رقمي مباشر</p>
     <h3><a href="https://q-healthcare.pages.dev" target="_blank" rel="noopener">Q-HealthCare ↗<span class="live">مباشر الآن</span></a></h3>
     <p>منصة عربية كاملة للمكمّلات الغذائية — 191 صفحة، بناها وأدارها بمفرده من الفكرة إلى النشر والصيانة المستمرة.</p>
@@ -160,6 +166,14 @@ footer a{color:var(--cover)}
         <div class="pillar-head"><span class="no">01</span><h3>القيادة والتدريب</h3></div>
         <p class="skill">إشراف بالإنابة على القسم، تدريب نحو 6 معلمين سنوياً، وبناء خطة تطوير فردية لكل متعلم بين أكثر من 90 طالباً — وأنهى دورة رسمية لإعداد رؤساء الأقسام في الجابرية.</p>
         <div class="evidence">
+          <div class="ev">
+            <div>
+              <h4><a href="18-professional-library/">مكتبة الأستاذ حمد الفهد — سجل الإنجازات المهني</a></h4>
+              <p>قسم «إدارة القسم» (ورشة القراءة الهادفة وفق بلوم لزملاء القسم) وقسم «المهارات وأدلتها» بروابط إلى الأعمال الحية.</p>
+              <p class="src">ثنائية اللغة (عربي / English)</p>
+            </div>
+            <div class="btns"><a class="open" href="18-professional-library/">عرض</a></div>
+          </div>
           <div class="ev">
             <div>
               <h4><a href="08-teacher-achievements-2026-2027/">ملف الإنجاز الصفي 2026–2027</a></h4>
