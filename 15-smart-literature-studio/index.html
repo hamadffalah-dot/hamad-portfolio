@@ -883,6 +883,21 @@ textarea{min-height:78px;resize:vertical}
 }
 .film-dl-btn:hover{background:rgba(255,255,255,.18)}
 
+
+/* Floating audio controls (visible while a recital plays and the dock is off-screen) */
+.float-audio{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:8px;background:#0f241b;border:1.5px solid var(--gold-light);border-radius:999px;padding:7px 8px 7px 16px;box-shadow:0 8px 28px rgba(0,0,0,.45);color:#fff;max-width:calc(100% - 24px)}
+.float-audio[hidden]{display:none}
+.float-audio .fa-label{font-size:13px;font-weight:700;white-space:nowrap}
+.float-audio button{display:inline-flex;flex-direction:row;align-items:center;justify-content:center;gap:6px;white-space:nowrap;min-height:42px;padding:6px 16px;border-radius:999px;font-size:13.5px;font-weight:700;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#fff;cursor:pointer}
+.float-audio button.fa-stop{background:var(--gold);border-color:var(--gold);color:#112219}
+@media(max-width:600px){
+  .brand-sub{display:none}
+  .workspace-tabs,.topbar-right{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .workspace-tabs::-webkit-scrollbar,.topbar-right::-webkit-scrollbar{display:none}
+  .workspace-tabs button,.topbar-right button,.topbar-right .save-dot{flex-shrink:0;white-space:nowrap}
+  .topbar-inner{gap:6px;padding:6px 12px}
+  .film-player-wrap video{object-fit:contain;max-height:78vh}
+}
 </style>
 </head>
 <body>
@@ -3238,5 +3253,28 @@ textarea{min-height:78px;resize:vertical}
 })();
 </script>
 
+
+<script>
+(function(){
+  var dock=document.querySelector('.audio-dock'), pauseB=document.getElementById('btnPauseAudio'), stopB=document.getElementById('btnStopAudio');
+  if(!dock||!pauseB||!stopB) return;
+  var bar=document.createElement('div');
+  bar.className='float-audio'; bar.hidden=true; bar.setAttribute('role','group'); bar.setAttribute('aria-label','Audio controls');
+  bar.innerHTML='<span class="fa-label">Recital playing</span><button type="button" class="fa-pause"></button><button type="button" class="fa-stop">&#9632; Stop</button>';
+  document.body.appendChild(bar);
+  var fp=bar.querySelector('.fa-pause'), fl=bar.querySelector('.fa-label'), dockVisible=true;
+  function update(){
+    var on=!pauseB.disabled;
+    fp.textContent=pauseB.textContent;
+    fl.textContent=/Resume/.test(pauseB.textContent)?'Recital paused':'Recital playing';
+    bar.hidden=!(on&&!dockVisible);
+  }
+  if('IntersectionObserver' in window) new IntersectionObserver(function(es){dockVisible=es[0].isIntersecting;update();}).observe(dock);
+  new MutationObserver(update).observe(pauseB,{attributes:true,childList:true,characterData:true,subtree:true});
+  fp.addEventListener('click',function(){pauseB.click();});
+  bar.querySelector('.fa-stop').addEventListener('click',function(){stopB.click();});
+  update();
+})();
+</script>
 </body>
 </html>
