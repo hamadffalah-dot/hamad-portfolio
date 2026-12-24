@@ -294,5 +294,6 @@ $('#gloss').innerHTML=G.map(([e,a])=>`<button data-w="${e}"><b>${e}</b><span cla
 $$('#gloss button').forEach(b=>b.onclick=()=>{HSB.play('pop');HSB.speech.speak(b.dataset.w,{rate:.85})});
 document.addEventListener('hsb-sound',e=>{$$('[data-sound-toggle] span').forEach(s=>s.textContent=e.detail.muted?'Sound off':'Sound on')});
 </script>
+<footer class="hsb-foot no-print"><a href="../"><span class="mark">HF</span>← Back to portfolio</a><a href="mailto:hffahad@gmail.com" dir="ltr">hffahad@gmail.com</a></footer>
 </body>
 </html>
