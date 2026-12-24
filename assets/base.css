@@ -7,7 +7,7 @@ button{font:inherit;cursor:pointer}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hsb-bar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px clamp(14px,4vw,40px);background:rgba(255,255,255,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(15,23,42,.08);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;font-size:14px}
 .hsb-bar a{color:#0f172a;text-decoration:none;font-weight:600;display:flex;align-items:center;gap:8px}
-.hsb-bar .mark{width:28px;height:28px;border-radius:8px;background:#1f3d36;color:#ffd84d;display:grid;place-items:center;font-weight:700;font-size:13px;font-family:"Bricolage Grotesque",sans-serif}
+.hsb-bar .mark{width:28px;height:28px;border-radius:8px;background:#fff;color:#122e27;border:1.5px solid #b8902c;display:grid;place-items:center;font-weight:700;font-size:13px;font-family:"Bricolage Grotesque",sans-serif}
 .hsb-bar .tools{display:flex;gap:8px;align-items:center}
 .pill{border:1px solid rgba(15,23,42,.15);background:#fff;color:#0f172a;border-radius:999px;padding:7px 14px;font-weight:600;font-size:13px;display:inline-flex;gap:6px;align-items:center}
 .pill[aria-pressed="false"]{color:#64748b}
