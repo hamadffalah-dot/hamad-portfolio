@@ -93,33 +93,39 @@ footer a{color:var(--cover)}
 .contact-float a{flex:1;text-align:center;padding:13px 8px;text-decoration:none;font-weight:700;font-size:14px;background:var(--cover);color:#fff}
 .contact-float a.wa{background:var(--seal);color:#2a2109}
 @media (max-width:680px){.contact-float{display:flex}body{padding-bottom:50px}}
+
+html[lang="en"] .sig{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.5px}
+html[lang="en"] body{font-family:"Bricolage Grotesque","IBM Plex Sans Arabic",system-ui,sans-serif}
+html[lang="en"] .role,html[lang="en"] .ev p,html[lang="en"] .flag p,html[lang="en"] .skill,html[lang="en"] .note,html[lang="en"] .dossier-head p{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#langBtn{cursor:pointer;font-family:inherit}
+.hsb-bar .tools{flex-wrap:nowrap}
 </style>
 </head>
 <body>
 <header class="hsb-bar">
-  <a href="./"><span class="mark">HF</span>حمد الفهد</a>
-  <div class="tools"><a class="pill" href="mailto:hffahad@gmail.com" style="font-weight:600">تواصل معي</a></div>
+  <a href="./"><span class="mark">HF</span><span class="t" data-ar="حمد الفهد" data-en="Hamad Al-Fahad">حمد الفهد</span></a>
+  <div class="tools"><button type="button" class="pill" id="langBtn" aria-label="تغيير اللغة" data-aria-ar="تغيير اللغة" data-aria-en="Switch language">English</button><a class="pill" href="mailto:hffahad@gmail.com" style="font-weight:600" data-ar="تواصل معي" data-en="Contact me">تواصل معي</a></div>
 </header>
 
 <section class="hero">
   <div class="inner">
-    <p class="sig">حمد فلاح الفهد</p>
-    <p class="role">معلّم لغة إنجليزية بخبرة ميدانية طويلة في وزارة التربية بالكويت، حوّل مسؤولياته اليومية إلى كفاءات تُستخدم خارج الصف أيضاً: قيادة فرق وتدريب، إدارة وتنسيق، تطوير مناهج ومحتوى، وبناء منتجات رقمية بالذكاء الاصطناعي من الفكرة حتى النشر.</p>
+    <p class="sig" data-ar="حمد فلاح الفهد" data-en="Hamad Falah Al-Fahad">حمد فلاح الفهد</p>
+    <p class="role" data-ar="معلّم لغة إنجليزية بخبرة ميدانية طويلة في وزارة التربية بالكويت، حوّل مسؤولياته اليومية إلى كفاءات تُستخدم خارج الصف أيضاً: قيادة فرق وتدريب، إدارة وتنسيق، تطوير مناهج ومحتوى، وبناء منتجات رقمية بالذكاء الاصطناعي من الفكرة حتى النشر." data-en="An English teacher with long field experience in Kuwait&#x27;s Ministry of Education, who has turned his daily responsibilities into skills that work beyond the classroom: leading and training teams, administration and coordination, developing curricula and content, and building AI-assisted digital products from idea to launch.">معلّم لغة إنجليزية بخبرة ميدانية طويلة في وزارة التربية بالكويت، حوّل مسؤولياته اليومية إلى كفاءات تُستخدم خارج الصف أيضاً: قيادة فرق وتدريب، إدارة وتنسيق، تطوير مناهج ومحتوى، وبناء منتجات رقمية بالذكاء الاصطناعي من الفكرة حتى النشر.</p>
     <div class="chips">
-      <span>قيادة وتدريب</span>
-      <span>إدارة وتنسيق</span>
-      <span>تطوير مناهج ومحتوى</span>
-      <span>منتجات رقمية وذكاء اصطناعي</span>
-      <span>صيدلة ورعاية صحية</span>
+      <span data-ar="قيادة وتدريب" data-en="Leadership &amp; Training">قيادة وتدريب</span>
+      <span data-ar="إدارة وتنسيق" data-en="Administration &amp; Coordination">إدارة وتنسيق</span>
+      <span data-ar="تطوير مناهج ومحتوى" data-en="Curriculum &amp; Content Development">تطوير مناهج ومحتوى</span>
+      <span data-ar="منتجات رقمية وذكاء اصطناعي" data-en="Digital Products &amp; AI">منتجات رقمية وذكاء اصطناعي</span>
+      <span data-ar="صيدلة ورعاية صحية" data-en="Pharmacy &amp; Healthcare">صيدلة ورعاية صحية</span>
     </div>
     <div class="facts">
-      <div><b>28+</b><span>عاماً معلماً بوزارة التربية الكويتية</span></div>
-      <div><b>5</b><span>تقييمات «امتياز» متتالية ⁦2022 –⁠ 2026⁩</span></div>
-      <div><b>191</b><span>صفحة عربية منشورة حيّة وقيد الصيانة</span></div>
+      <div><b>28+</b><span data-ar="عاماً معلماً بوزارة التربية الكويتية" data-en="years teaching with the Kuwait Ministry of Education">عاماً معلماً بوزارة التربية الكويتية</span></div>
+      <div><b>5</b><span data-ar="تقييمات «امتياز» متتالية ⁦2022 –⁠ 2026⁩" data-en="consecutive “Excellent” appraisals, 2022–2026">تقييمات «امتياز» متتالية ⁦2022 –⁠ 2026⁩</span></div>
+      <div><b>191</b><span data-ar="صفحة عربية منشورة حيّة وقيد الصيانة" data-en="Arabic pages published live and actively maintained">صفحة عربية منشورة حيّة وقيد الصيانة</span></div>
     </div>
     <div class="contact">
       <a class="y" href="mailto:hffahad@gmail.com">✉ hffahad@gmail.com</a>
-      <a href="https://wa.me/96550666722" dir="ltr">واتساب +965 50666722</a>
+      <a href="https://wa.me/96550666722" dir="ltr" data-ar="واتساب +965 50666722" data-en="WhatsApp +965 50666722">واتساب +965 50666722</a>
       <a href="https://github.com/hamadffalah-dot">GitHub</a>
     </div>
   </div>
@@ -127,169 +133,169 @@ footer a{color:var(--cover)}
 
 <div class="flagships">
   <div class="flag">
-    <p class="k">المكتبة المهنية التنفيذية</p>
-    <h3><a href="18-professional-library/">مكتبة الأستاذ حمد الفهد<span class="live">ثنائية اللغة</span></a></h3>
-    <p>سجل الإنجازات المهني في مكان واحد: شواهد الفيديو، عرض القراءة وفق بلوم، سلسلة الحمد الذكية، إدارة القسم، والمهارات مع أدلتها.</p>
-    <div class="btns"><a class="open" href="18-professional-library/">فتح المكتبة</a><a class="dl" href="18-professional-library/index.html" download="مكتبة_الأستاذ_حمد_الفهد.html">تحميل</a></div>
+    <p class="k" data-ar="المكتبة المهنية التنفيذية" data-en="The Executive Professional Library">المكتبة المهنية التنفيذية</p>
+    <h3><a href="18-professional-library/"><span class="t" data-ar="مكتبة الأستاذ حمد الفهد" data-en="Mr. Hamad Al-Fahad’s Library">مكتبة الأستاذ حمد الفهد</span><span class="live" data-ar="ثنائية اللغة" data-en="Bilingual">ثنائية اللغة</span></a></h3>
+    <p data-ar="سجل الإنجازات المهني في مكان واحد: شواهد الفيديو، عرض القراءة وفق بلوم، سلسلة الحمد الذكية، إدارة القسم، والمهارات مع أدلتها." data-en="The professional achievements record in one place: video evidence, the Bloom’s Taxonomy reading presentation, the Al-Hamad Smart Series, department leadership, and skills with their proof.">سجل الإنجازات المهني في مكان واحد: شواهد الفيديو، عرض القراءة وفق بلوم، سلسلة الحمد الذكية، إدارة القسم، والمهارات مع أدلتها.</p>
+    <div class="btns"><a class="open" href="18-professional-library/" data-ar="فتح المكتبة" data-en="Open the library">فتح المكتبة</a><a class="dl" href="18-professional-library/index.html" download="مكتبة_الأستاذ_حمد_الفهد.html" data-ar="تحميل" data-en="Download">تحميل</a></div>
   </div>
   <div class="flag">
-    <p class="k">دليل رقمي مباشر</p>
-    <h3><a href="https://q-healthcare.pages.dev" target="_blank" rel="noopener">Q-HealthCare ↗<span class="live">مباشر الآن</span></a></h3>
-    <p>منصة عربية كاملة للمكمّلات الغذائية — 191 صفحة، بناها وأدارها بمفرده من الفكرة إلى النشر والصيانة المستمرة.</p>
-    <div class="btns"><a class="open" href="https://q-healthcare.pages.dev" target="_blank" rel="noopener">معاينة المنصة</a></div>
+    <p class="k" data-ar="دليل رقمي مباشر" data-en="Live digital evidence">دليل رقمي مباشر</p>
+    <h3><a href="https://q-healthcare.pages.dev" target="_blank" rel="noopener">Q-HealthCare ↗<span class="live" data-ar="مباشر الآن" data-en="Live now">مباشر الآن</span></a></h3>
+    <p data-ar="منصة عربية كاملة للمكمّلات الغذائية — 191 صفحة، بناها وأدارها بمفرده من الفكرة إلى النشر والصيانة المستمرة." data-en="A complete Arabic platform for dietary supplements — 191 pages, built and run single-handedly from idea to launch and ongoing maintenance.">منصة عربية كاملة للمكمّلات الغذائية — 191 صفحة، بناها وأدارها بمفرده من الفكرة إلى النشر والصيانة المستمرة.</p>
+    <div class="btns"><a class="open" href="https://q-healthcare.pages.dev" target="_blank" rel="noopener" data-ar="معاينة المنصة" data-en="Preview the platform">معاينة المنصة</a></div>
   </div>
 </div>
 
 <main>
   <div class="dossier-head">
-    <h2>الكفاءات الأساسية</h2>
-    <p>كل كفاءة أدناه مبنية على مسؤولية فعلية يقوم بها، مرفقة بدليل عمل حقيقي يمكن معاينته أو تحميله مباشرة — غير مرتبطة بوظيفة بعينها.</p>
+    <h2 data-ar="الكفاءات الأساسية" data-en="Core Competencies">الكفاءات الأساسية</h2>
+    <p data-ar="كل كفاءة أدناه مبنية على مسؤولية فعلية يقوم بها، مرفقة بدليل عمل حقيقي يمكن معاينته أو تحميله مباشرة — غير مرتبطة بوظيفة بعينها." data-en="Each competency below rests on a real responsibility he carries out, with real work evidence you can preview or download directly — not tied to any one job title.">كل كفاءة أدناه مبنية على مسؤولية فعلية يقوم بها، مرفقة بدليل عمل حقيقي يمكن معاينته أو تحميله مباشرة — غير مرتبطة بوظيفة بعينها.</p>
   </div>
 
   <div class="dossier">
-    <nav class="toc" aria-label="فهرس الكفاءات">
-      <a href="#leadership"><span class="no">01</span> القيادة والتدريب</a>
-      <a href="#admin"><span class="no">02</span> الإدارة والتنسيق</a>
-      <a href="#curriculum"><span class="no">03</span> المناهج والمحتوى</a>
-      <a href="#digital"><span class="no">04</span> المنتجات الرقمية</a>
-      <a href="#pharma"><span class="no">05</span> الصيدلة والرعاية الصحية</a>
+    <nav class="toc" aria-label="فهرس الكفاءات" data-aria-ar="فهرس الكفاءات" data-aria-en="Competencies index">
+      <a href="#leadership"><span class="no">01</span> <span class="t" data-ar="القيادة والتدريب" data-en="Leadership &amp; Training">القيادة والتدريب</span></a>
+      <a href="#admin"><span class="no">02</span> <span class="t" data-ar="الإدارة والتنسيق" data-en="Administration &amp; Coordination">الإدارة والتنسيق</span></a>
+      <a href="#curriculum"><span class="no">03</span> <span class="t" data-ar="المناهج والمحتوى" data-en="Curricula &amp; Content">المناهج والمحتوى</span></a>
+      <a href="#digital"><span class="no">04</span> <span class="t" data-ar="المنتجات الرقمية" data-en="Digital Products">المنتجات الرقمية</span></a>
+      <a href="#pharma"><span class="no">05</span> <span class="t" data-ar="الصيدلة والرعاية الصحية" data-en="Pharmacy &amp; Healthcare">الصيدلة والرعاية الصحية</span></a>
     </nav>
 
     <div class="pillars">
       <section class="pillar" id="leadership">
-        <div class="pillar-head"><span class="no">01</span><h3>القيادة والتدريب</h3></div>
-        <p class="skill">إشراف بالإنابة على القسم، تدريب نحو 6 معلمين سنوياً، وبناء خطة تطوير فردية لكل متعلم بين أكثر من 90 طالباً — وأنهى دورة رسمية لإعداد رؤساء الأقسام في الجابرية.</p>
+        <div class="pillar-head"><span class="no">01</span><h3 data-ar="القيادة والتدريب" data-en="Leadership &amp; Training">القيادة والتدريب</h3></div>
+        <p class="skill" data-ar="إشراف بالإنابة على القسم، تدريب نحو 6 معلمين سنوياً، وبناء خطة تطوير فردية لكل متعلم بين أكثر من 90 طالباً — وأنهى دورة رسمية لإعداد رؤساء الأقسام في الجابرية." data-en="Acting department supervision, training about 6 teachers a year, and building an individual development plan for each of 90+ learners — and completed an official course preparing heads of department in Al-Jabriya.">إشراف بالإنابة على القسم، تدريب نحو 6 معلمين سنوياً، وبناء خطة تطوير فردية لكل متعلم بين أكثر من 90 طالباً — وأنهى دورة رسمية لإعداد رؤساء الأقسام في الجابرية.</p>
         <div class="evidence">
           <div class="ev">
             <div>
-              <h4><a href="18-professional-library/">مكتبة الأستاذ حمد الفهد — سجل الإنجازات المهني</a></h4>
-              <p>قسم «إدارة القسم» (ورشة القراءة الهادفة وفق بلوم لزملاء القسم) وقسم «المهارات وأدلتها» بروابط إلى الأعمال الحية.</p>
-              <p class="src">ثنائية اللغة (عربي / English)</p>
+              <h4><a href="18-professional-library/" data-ar="مكتبة الأستاذ حمد الفهد — سجل الإنجازات المهني" data-en="Mr. Hamad Al-Fahad’s Library — Professional Achievements Record">مكتبة الأستاذ حمد الفهد — سجل الإنجازات المهني</a></h4>
+              <p data-ar="قسم «إدارة القسم» (ورشة القراءة الهادفة وفق بلوم لزملاء القسم) وقسم «المهارات وأدلتها» بروابط إلى الأعمال الحية." data-en="The “Department Leadership” section (a purposeful-reading workshop on Bloom’s Taxonomy for department colleagues) and the “Skills &amp; Evidence” section, with links to live work.">قسم «إدارة القسم» (ورشة القراءة الهادفة وفق بلوم لزملاء القسم) وقسم «المهارات وأدلتها» بروابط إلى الأعمال الحية.</p>
+              <p class="src" data-ar="ثنائية اللغة (عربي / English)" data-en="Bilingual (Arabic / English)">ثنائية اللغة (عربي / English)</p>
             </div>
-            <div class="btns"><a class="open" href="18-professional-library/">عرض</a></div>
+            <div class="btns"><a class="open" href="18-professional-library/" data-ar="عرض" data-en="View">عرض</a></div>
           </div>
 <div class="ev">
             <div>
-              <h4><a href="07-observation-tool/">بطاقة الزيارة الصفية والتوجيه المهني</a></h4>
-              <p>أداة ملاحظة بخمسة محاور وفق Cognia ELEOT وBloom's، تُنتج تقرير توجيه مهني تلقائياً.</p>
-              <p class="src">نموذج لأسلوبه في تقييم أداء الزملاء وتوجيههم</p>
+              <h4><a href="07-observation-tool/" data-ar="بطاقة الزيارة الصفية والتوجيه المهني" data-en="Classroom Walkthrough &amp; Professional Coaching Card">بطاقة الزيارة الصفية والتوجيه المهني</a></h4>
+              <p data-ar="أداة ملاحظة بخمسة محاور وفق Cognia ELEOT وBloom&#x27;s، تُنتج تقرير توجيه مهني تلقائياً." data-en="An observation tool with five domains based on Cognia ELEOT and Bloom’s, which automatically generates a professional coaching report.">أداة ملاحظة بخمسة محاور وفق Cognia ELEOT وBloom's، تُنتج تقرير توجيه مهني تلقائياً.</p>
+              <p class="src" data-ar="نموذج لأسلوبه في تقييم أداء الزملاء وتوجيههم" data-en="A sample of his approach to evaluating and coaching colleagues">نموذج لأسلوبه في تقييم أداء الزملاء وتوجيههم</p>
             </div>
-            <div class="btns"><a class="open" href="07-observation-tool/">عرض</a><a class="dl" href="downloads/07-observation-tool.zip" download>تحميل</a></div>
+            <div class="btns"><a class="open" href="07-observation-tool/" data-ar="عرض" data-en="View">عرض</a><a class="dl" href="downloads/07-observation-tool.zip" download data-ar="تحميل" data-en="Download">تحميل</a></div>
           </div>
         </div>
       </section>
 
       <section class="pillar" id="admin">
-        <div class="pillar-head"><span class="no">02</span><h3>الإدارة والتنسيق</h3></div>
-        <p class="skill">تنسيق يومي بين أولياء الأمور والإدارة والمشرف ومكتب الشؤون الاجتماعية، وإدارة سجلات أداء أكثر من 90 متعلماً سنوياً وتصنيفهم حسب المستوى عبر Excel وMicrosoft Teams وOutlook.</p>
+        <div class="pillar-head"><span class="no">02</span><h3 data-ar="الإدارة والتنسيق" data-en="Administration &amp; Coordination">الإدارة والتنسيق</h3></div>
+        <p class="skill" data-ar="تنسيق يومي بين أولياء الأمور والإدارة والمشرف ومكتب الشؤون الاجتماعية، وإدارة سجلات أداء أكثر من 90 متعلماً سنوياً وتصنيفهم حسب المستوى عبر Excel وMicrosoft Teams وOutlook." data-en="Daily coordination among parents, administration, the supervisor and the social affairs office, and managing performance records for 90+ learners a year, grouping them by level using Excel, Microsoft Teams and Outlook.">تنسيق يومي بين أولياء الأمور والإدارة والمشرف ومكتب الشؤون الاجتماعية، وإدارة سجلات أداء أكثر من 90 متعلماً سنوياً وتصنيفهم حسب المستوى عبر Excel وMicrosoft Teams وOutlook.</p>
         <div class="evidence">
           <div class="ev">
             <div>
-              <h4><a href="02-course-qa/">لوحة مراجعة جودة دورة إلكترونية</a></h4>
-              <p>8 ملاحظات موثقة بالدقيقة مع تصحيح جاهز، ومؤشر جاهزية حي، وتصدير سجل إلى Excel.</p>
-              <p class="src">يعكس أسلوبه في التوثيق والمتابعة المنهجية للجودة</p>
+              <h4><a href="02-course-qa/" data-ar="لوحة مراجعة جودة دورة إلكترونية" data-en="E-learning Course Quality Review Dashboard">لوحة مراجعة جودة دورة إلكترونية</a></h4>
+              <p data-ar="8 ملاحظات موثقة بالدقيقة مع تصحيح جاهز، ومؤشر جاهزية حي، وتصدير سجل إلى Excel." data-en="8 findings, each timestamped to the minute, with a ready-made fix, a live readiness gauge, and a log export to Excel.">8 ملاحظات موثقة بالدقيقة مع تصحيح جاهز، ومؤشر جاهزية حي، وتصدير سجل إلى Excel.</p>
+              <p class="src" data-ar="يعكس أسلوبه في التوثيق والمتابعة المنهجية للجودة" data-en="Reflects his approach to documentation and systematic quality follow-up">يعكس أسلوبه في التوثيق والمتابعة المنهجية للجودة</p>
             </div>
-            <div class="btns"><a class="open" href="02-course-qa/">عرض</a><a class="dl" href="downloads/02-course-qa.zip" download>تحميل</a></div>
+            <div class="btns"><a class="open" href="02-course-qa/" data-ar="عرض" data-en="View">عرض</a><a class="dl" href="downloads/02-course-qa.zip" download data-ar="تحميل" data-en="Download">تحميل</a></div>
           </div>
-          <p class="note">يقوم يومياً بتصحيح الاختبارات واحتساب درجات المتعلمين في Excel، وفرز النتائج إلى مجموعات حسب المستوى، وبناء اختبارات علاجية لكل مجموعة — إلى جانب تنسيق مستمر مع <b>رئيس القسم</b> و<b>الموجّه</b> و<b>الإدارة المدرسية</b>.</p>
+          <p class="note" data-html="1" data-ar="يقوم يومياً بتصحيح الاختبارات واحتساب درجات المتعلمين في Excel، وفرز النتائج إلى مجموعات حسب المستوى، وبناء اختبارات علاجية لكل مجموعة — إلى جانب تنسيق مستمر مع &lt;b&gt;رئيس القسم&lt;/b&gt; و&lt;b&gt;الموجّه&lt;/b&gt; و&lt;b&gt;الإدارة المدرسية&lt;/b&gt;." data-en="Every day he marks tests and calculates learners’ scores in Excel, sorts results into groups by level, and builds remedial tests for each group — alongside ongoing coordination with the &lt;b&gt;head of department&lt;/b&gt;, the &lt;b&gt;subject supervisor&lt;/b&gt; and &lt;b&gt;school administration&lt;/b&gt;.">يقوم يومياً بتصحيح الاختبارات واحتساب درجات المتعلمين في Excel، وفرز النتائج إلى مجموعات حسب المستوى، وبناء اختبارات علاجية لكل مجموعة — إلى جانب تنسيق مستمر مع <b>رئيس القسم</b> و<b>الموجّه</b> و<b>الإدارة المدرسية</b>.</p>
         </div>
       </section>
 
       <section class="pillar" id="curriculum">
-        <div class="pillar-head"><span class="no">03</span><h3>تطوير المناهج والمحتوى التعليمي</h3></div>
-        <p class="skill">من نواتج التعلم الرسمية ومعايير Common Core إلى درس ومحتوى تفاعلي جاهز للاستخدام، للأطفال وللمرحلة المتوسطة على حد سواء.</p>
+        <div class="pillar-head"><span class="no">03</span><h3 data-ar="تطوير المناهج والمحتوى التعليمي" data-en="Curriculum &amp; Educational Content Development">تطوير المناهج والمحتوى التعليمي</h3></div>
+        <p class="skill" data-ar="من نواتج التعلم الرسمية ومعايير Common Core إلى درس ومحتوى تفاعلي جاهز للاستخدام، للأطفال وللمرحلة المتوسطة على حد سواء." data-en="From official learning outcomes and Common Core standards to ready-to-use interactive lessons and content, for both young children and middle school.">من نواتج التعلم الرسمية ومعايير Common Core إلى درس ومحتوى تفاعلي جاهز للاستخدام، للأطفال وللمرحلة المتوسطة على حد سواء.</p>
         <div class="evidence">
 <div class="ev">
-            <div><h4><a href="05-curriculum-map/">خريطة المنهج وتوزيعه الزمني — المرحلة المتوسطة</a></h4><p>أربع وحدات بفصلين، محاذاة دقيقة مع Common Core وCognia ELEOT.</p></div>
-            <div class="btns"><a class="open" href="05-curriculum-map/">عرض</a><a class="dl" href="downloads/05-curriculum-map.zip" download>تحميل</a></div>
+            <div><h4><a href="05-curriculum-map/" data-ar="خريطة المنهج وتوزيعه الزمني — المرحلة المتوسطة" data-en="Curriculum Map &amp; Pacing Guide — Middle School">خريطة المنهج وتوزيعه الزمني — المرحلة المتوسطة</a></h4><p data-ar="أربع وحدات بفصلين، محاذاة دقيقة مع Common Core وCognia ELEOT." data-en="Four units across two semesters, closely aligned with Common Core and Cognia ELEOT.">أربع وحدات بفصلين، محاذاة دقيقة مع Common Core وCognia ELEOT.</p></div>
+            <div class="btns"><a class="open" href="05-curriculum-map/" data-ar="عرض" data-en="View">عرض</a><a class="dl" href="downloads/05-curriculum-map.zip" download data-ar="تحميل" data-en="Download">تحميل</a></div>
           </div>
           <div class="ev">
-            <div><h4><a href="06-rubric-builder/">روبرِك تفاعلي لمقال الإقناع</a></h4><p>تصحيح بنقرة واحدة وفق معيار Common Core W.1 مع تغذية راجعة تلقائية.</p></div>
-            <div class="btns"><a class="open" href="06-rubric-builder/">عرض</a><a class="dl" href="downloads/06-rubric-builder.zip" download>تحميل</a></div>
+            <div><h4><a href="06-rubric-builder/" data-ar="روبرِك تفاعلي لمقال الإقناع" data-en="Interactive Persuasive-Essay Rubric">روبرِك تفاعلي لمقال الإقناع</a></h4><p data-ar="تصحيح بنقرة واحدة وفق معيار Common Core W.1 مع تغذية راجعة تلقائية." data-en="One-click scoring against Common Core W.1 with automatic feedback.">تصحيح بنقرة واحدة وفق معيار Common Core W.1 مع تغذية راجعة تلقائية.</p></div>
+            <div class="btns"><a class="open" href="06-rubric-builder/" data-ar="عرض" data-en="View">عرض</a><a class="dl" href="downloads/06-rubric-builder.zip" download data-ar="تحميل" data-en="Download">تحميل</a></div>
           </div>
           <div class="ev">
-            <div><h4><a href="01-phonics/">مغامرة الحروف: النطق والكتابة على 4 أسطر</a></h4><p>21 كلمة بمشاهد متحركة ولوحة كتابة تقيس التغطية فعلياً.</p></div>
-            <div class="btns"><a class="open" href="01-phonics/">عرض</a><a class="dl" href="downloads/01-phonics.zip" download>تحميل</a></div>
+            <div><h4><a href="01-phonics/" data-ar="مغامرة الحروف: النطق والكتابة على 4 أسطر" data-en="Phonics Adventure: Pronunciation and Writing on 4 Lines">مغامرة الحروف: النطق والكتابة على 4 أسطر</a></h4><p data-ar="21 كلمة بمشاهد متحركة ولوحة كتابة تقيس التغطية فعلياً." data-en="21 words with animated scenes and a writing pad that actually measures coverage.">21 كلمة بمشاهد متحركة ولوحة كتابة تقيس التغطية فعلياً.</p></div>
+            <div class="btns"><a class="open" href="01-phonics/" data-ar="عرض" data-en="View">عرض</a><a class="dl" href="downloads/01-phonics.zip" download data-ar="تحميل" data-en="Download">تحميل</a></div>
           </div>
           <div class="ev">
-            <div><h4><a href="03-water-cycle/">Where did the puddle go؟ — درس دورة الماء</a></h4><p>درس استقصائي بأربع مراحل متحركة وبطاقة خروج واختبار.</p></div>
-            <div class="btns"><a class="open" href="03-water-cycle/">عرض</a><a class="dl" href="downloads/03-water-cycle.zip" download>تحميل</a></div>
+            <div><h4><a href="03-water-cycle/" data-ar="Where did the puddle go؟ — درس دورة الماء" data-en="Where did the puddle go? — Water Cycle Lesson">Where did the puddle go؟ — درس دورة الماء</a></h4><p data-ar="درس استقصائي بأربع مراحل متحركة وبطاقة خروج واختبار." data-en="An inquiry lesson with four animated stages, an exit ticket and a quiz.">درس استقصائي بأربع مراحل متحركة وبطاقة خروج واختبار.</p></div>
+            <div class="btns"><a class="open" href="03-water-cycle/" data-ar="عرض" data-en="View">عرض</a><a class="dl" href="downloads/03-water-cycle.zip" download data-ar="تحميل" data-en="Download">تحميل</a></div>
           </div>
           <div class="ev">
-            <div><h4><a href="04-storyboard/">Pip's Big Adventure — ستوري بورد متحرك</a></h4><p>خمس لقطات متحركة لفيديو تعليمي قصير، مع جدول لقطات جاهز للإنتاج.</p></div>
-            <div class="btns"><a class="open" href="04-storyboard/">عرض</a><a class="dl" href="downloads/04-storyboard.zip" download>تحميل</a></div>
+            <div><h4><a href="04-storyboard/" data-ar="Pip&#x27;s Big Adventure — ستوري بورد متحرك" data-en="Pip’s Big Adventure — Animated Storyboard">Pip's Big Adventure — ستوري بورد متحرك</a></h4><p data-ar="خمس لقطات متحركة لفيديو تعليمي قصير، مع جدول لقطات جاهز للإنتاج." data-en="Five animated shots for a short educational video, with a production-ready shot list.">خمس لقطات متحركة لفيديو تعليمي قصير، مع جدول لقطات جاهز للإنتاج.</p></div>
+            <div class="btns"><a class="open" href="04-storyboard/" data-ar="عرض" data-en="View">عرض</a><a class="dl" href="downloads/04-storyboard.zip" download data-ar="تحميل" data-en="Download">تحميل</a></div>
           </div>
           <div class="ev">
-            <div><h4><a href="09-igcse-practice/">تدريب تفاعلي — IGCSE ESL</a></h4><p>15 سؤالاً قراءة ومفردات وقواعد بمستوى B2–C1، بتصحيح فوري ونتيجة مباشرة.</p></div>
-            <div class="btns"><a class="open" href="09-igcse-practice/">عرض</a><a class="dl" href="downloads/09-igcse-practice.zip" download>تحميل</a></div>
+            <div><h4><a href="09-igcse-practice/" data-ar="تدريب تفاعلي — IGCSE ESL" data-en="Interactive Practice — IGCSE ESL">تدريب تفاعلي — IGCSE ESL</a></h4><p data-ar="15 سؤالاً قراءة ومفردات وقواعد بمستوى B2–C1، بتصحيح فوري ونتيجة مباشرة." data-en="15 questions on reading, vocabulary and grammar at B2–C1 level, with instant correction and an immediate score.">15 سؤالاً قراءة ومفردات وقواعد بمستوى B2–C1، بتصحيح فوري ونتيجة مباشرة.</p></div>
+            <div class="btns"><a class="open" href="09-igcse-practice/" data-ar="عرض" data-en="View">عرض</a><a class="dl" href="downloads/09-igcse-practice.zip" download data-ar="تحميل" data-en="Download">تحميل</a></div>
           </div>
           <div class="ev">
-            <div><h4><a href="10-toefl-practice/">تدريب تفاعلي — TOEFL iBT</a></h4><p>15 سؤالاً قراءة أكاديمية وبنية لغوية، بتصحيح فوري ونتيجة مباشرة.</p></div>
-            <div class="btns"><a class="open" href="10-toefl-practice/">عرض</a><a class="dl" href="downloads/10-toefl-practice.zip" download>تحميل</a></div>
+            <div><h4><a href="10-toefl-practice/" data-ar="تدريب تفاعلي — TOEFL iBT" data-en="Interactive Practice — TOEFL iBT">تدريب تفاعلي — TOEFL iBT</a></h4><p data-ar="15 سؤالاً قراءة أكاديمية وبنية لغوية، بتصحيح فوري ونتيجة مباشرة." data-en="15 questions on academic reading and sentence structure, with instant correction and an immediate score.">15 سؤالاً قراءة أكاديمية وبنية لغوية، بتصحيح فوري ونتيجة مباشرة.</p></div>
+            <div class="btns"><a class="open" href="10-toefl-practice/" data-ar="عرض" data-en="View">عرض</a><a class="dl" href="downloads/10-toefl-practice.zip" download data-ar="تحميل" data-en="Download">تحميل</a></div>
           </div>
           <div class="ev">
-            <div><h4><a href="11-det-practice/">تدريب تفاعلي — Duolingo English Test</a></h4><p>16 سؤالاً بأنماط DET الفعلية (Real Word, Fill in the Blanks, Read and Select)، بتصحيح فوري.</p></div>
-            <div class="btns"><a class="open" href="11-det-practice/">عرض</a><a class="dl" href="downloads/11-det-practice.zip" download>تحميل</a></div>
+            <div><h4><a href="11-det-practice/" data-ar="تدريب تفاعلي — Duolingo English Test" data-en="Interactive Practice — Duolingo English Test">تدريب تفاعلي — Duolingo English Test</a></h4><p data-ar="16 سؤالاً بأنماط DET الفعلية (Real Word, Fill in the Blanks, Read and Select)، بتصحيح فوري." data-en="16 questions in the real DET formats (Real Word, Fill in the Blanks, Read and Select), with instant correction.">16 سؤالاً بأنماط DET الفعلية (Real Word, Fill in the Blanks, Read and Select)، بتصحيح فوري.</p></div>
+            <div class="btns"><a class="open" href="11-det-practice/" data-ar="عرض" data-en="View">عرض</a><a class="dl" href="downloads/11-det-practice.zip" download data-ar="تحميل" data-en="Download">تحميل</a></div>
           </div>
           <div class="ev">
-            <div><h4><a href="12-ku-english-aptitude/">دورة استعداد لاختبار قدرات اللغة الإنجليزية — جامعة الكويت</a></h4><p>5 مستويات تصاعدية (155 سؤالاً أصلياً، بلا تكرار بين المستويات)، تصحيح فوري وتقرير أداء قابل للتصدير.</p></div>
-            <div class="btns"><a class="open" href="12-ku-english-aptitude/">عرض</a><a class="dl" href="downloads/12-ku-english-aptitude.zip" download>تحميل</a></div>
+            <div><h4><a href="12-ku-english-aptitude/" data-ar="دورة استعداد لاختبار قدرات اللغة الإنجليزية — جامعة الكويت" data-en="English Aptitude Test Preparation Course — Kuwait University">دورة استعداد لاختبار قدرات اللغة الإنجليزية — جامعة الكويت</a></h4><p data-ar="5 مستويات تصاعدية (155 سؤالاً أصلياً، بلا تكرار بين المستويات)، تصحيح فوري وتقرير أداء قابل للتصدير." data-en="5 progressive levels (155 original questions, none repeated across levels), instant correction and an exportable performance report.">5 مستويات تصاعدية (155 سؤالاً أصلياً، بلا تكرار بين المستويات)، تصحيح فوري وتقرير أداء قابل للتصدير.</p></div>
+            <div class="btns"><a class="open" href="12-ku-english-aptitude/" data-ar="عرض" data-en="View">عرض</a><a class="dl" href="downloads/12-ku-english-aptitude.zip" download data-ar="تحميل" data-en="Download">تحميل</a></div>
           </div>
           <div class="ev">
-            <div><h4><a href="13-det-model-d/">HAMAD DET 110 · Model D — تدريب كامل المهارات</a></h4><p>نموذج DET متكامل (قراءة، استماع، إملاء، كتابة، محادثة بتسجيل صوتي حقيقي ونطق آلي)، مستوى B2.</p></div>
-            <div class="btns"><a class="open" href="13-det-model-d/">عرض</a><a class="dl" href="downloads/13-det-model-d.zip" download>تحميل</a></div>
+            <div><h4><a href="13-det-model-d/" data-ar="HAMAD DET 110 · Model D — تدريب كامل المهارات" data-en="HAMAD DET 110 · Model D — Full-Skills Practice">HAMAD DET 110 · Model D — تدريب كامل المهارات</a></h4><p data-ar="نموذج DET متكامل (قراءة، استماع، إملاء، كتابة، محادثة بتسجيل صوتي حقيقي ونطق آلي)، مستوى B2." data-en="A complete DET model (reading, listening, dictation, writing, and speaking with real voice recording and automatic pronunciation checking), B2 level.">نموذج DET متكامل (قراءة، استماع، إملاء، كتابة، محادثة بتسجيل صوتي حقيقي ونطق آلي)، مستوى B2.</p></div>
+            <div class="btns"><a class="open" href="13-det-model-d/" data-ar="عرض" data-en="View">عرض</a><a class="dl" href="downloads/13-det-model-d.zip" download data-ar="تحميل" data-en="Download">تحميل</a></div>
           </div>
           <div class="ev">
             <div>
               <h4><a href="15-smart-literature-studio/">Hamad Smart Literature Studio — The Road Not Taken</a></h4>
-              <p>درس أدبي تفاعلي لتحليل قصيدة Robert Frost وفق إطار التحليل الأدبي الشامل، مع أنشطة صفية للمعلم والطلاب.</p>
-              <p class="src">تصميم ومحتوى وإنتاج تعليمي من إعداد حمد</p>
+              <p data-ar="درس أدبي تفاعلي لتحليل قصيدة Robert Frost وفق إطار التحليل الأدبي الشامل، مع أنشطة صفية للمعلم والطلاب." data-en="An interactive literature lesson analyzing Robert Frost’s poem within a comprehensive literary-analysis framework, with classroom activities for teacher and students.">درس أدبي تفاعلي لتحليل قصيدة Robert Frost وفق إطار التحليل الأدبي الشامل، مع أنشطة صفية للمعلم والطلاب.</p>
+              <p class="src" data-ar="تصميم ومحتوى وإنتاج تعليمي من إعداد حمد" data-en="Design, content and educational production by Hamad">تصميم ومحتوى وإنتاج تعليمي من إعداد حمد</p>
             </div>
-            <div class="btns"><a class="open" href="15-smart-literature-studio/">عرض</a><a class="dl" href="downloads/15-smart-literature-studio.zip" download>تحميل</a></div>
+            <div class="btns"><a class="open" href="15-smart-literature-studio/" data-ar="عرض" data-en="View">عرض</a><a class="dl" href="downloads/15-smart-literature-studio.zip" download data-ar="تحميل" data-en="Download">تحميل</a></div>
           </div>
         </div>
       </section>
 
       <section class="pillar" id="digital">
-        <div class="pillar-head"><span class="no">04</span><h3>المنتجات الرقمية والذكاء الاصطناعي</h3></div>
-        <p class="skill">بناء وإدارة منتج رقمي كامل من الفكرة حتى النشر: تصميم، محتوى، برمجة، وصيانة مستمرة — دون فريق تقني.</p>
+        <div class="pillar-head"><span class="no">04</span><h3 data-ar="المنتجات الرقمية والذكاء الاصطناعي" data-en="Digital Products &amp; AI">المنتجات الرقمية والذكاء الاصطناعي</h3></div>
+        <p class="skill" data-ar="بناء وإدارة منتج رقمي كامل من الفكرة حتى النشر: تصميم، محتوى، برمجة، وصيانة مستمرة — دون فريق تقني." data-en="Building and running a complete digital product from idea to launch: design, content, coding and ongoing maintenance — without a technical team.">بناء وإدارة منتج رقمي كامل من الفكرة حتى النشر: تصميم، محتوى، برمجة، وصيانة مستمرة — دون فريق تقني.</p>
         <div class="evidence">
           <div class="ev">
             <div>
-              <h4><a href="17-store-catalog/">كتالوج شغلنا: كتالوجات ومتاجر إلكترونية</a></h4>
-              <p>خدمات Hamad Smart Business، مع كتالوج تجريبي بالطلب على واتساب ونماذج تصاميم.</p>
+              <h4><a href="17-store-catalog/" data-ar="كتالوج شغلنا: كتالوجات ومتاجر إلكترونية" data-en="Our Work Catalog: Catalogs and Online Stores">كتالوج شغلنا: كتالوجات ومتاجر إلكترونية</a></h4>
+              <p data-ar="خدمات Hamad Smart Business، مع كتالوج تجريبي بالطلب على واتساب ونماذج تصاميم." data-en="Hamad Smart Business services, with a demo catalog that takes orders over WhatsApp and design samples.">خدمات Hamad Smart Business، مع كتالوج تجريبي بالطلب على واتساب ونماذج تصاميم.</p>
             </div>
-            <div class="btns"><a class="open" href="17-store-catalog/">عرض</a><a class="dl" href="downloads/17-store-catalog.zip" download>تحميل</a></div>
+            <div class="btns"><a class="open" href="17-store-catalog/" data-ar="عرض" data-en="View">عرض</a><a class="dl" href="downloads/17-store-catalog.zip" download data-ar="تحميل" data-en="Download">تحميل</a></div>
           </div>
           <div class="ev">
             <div>
-              <h4><a href="16-al-hamad-ad/">تصميم المتاجر والمواقع الإلكترونية لنشاطك التجاري</a></h4>
-              <p>متجر إلكتروني تفاعلي باسمك وألوانك من Hamad Smart Business — شاهد العرض بالفيديو.</p>
+              <h4><a href="16-al-hamad-ad/" data-ar="تصميم المتاجر والمواقع الإلكترونية لنشاطك التجاري" data-en="Online Store and Website Design for Your Business">تصميم المتاجر والمواقع الإلكترونية لنشاطك التجاري</a></h4>
+              <p data-ar="متجر إلكتروني تفاعلي باسمك وألوانك من Hamad Smart Business — شاهد العرض بالفيديو." data-en="An interactive online store in your name and colors from Hamad Smart Business — watch the video demo.">متجر إلكتروني تفاعلي باسمك وألوانك من Hamad Smart Business — شاهد العرض بالفيديو.</p>
             </div>
-            <div class="btns"><a class="open" href="16-al-hamad-ad/">عرض</a><a class="dl" href="downloads/16-al-hamad-ad.zip" download>تحميل</a></div>
+            <div class="btns"><a class="open" href="16-al-hamad-ad/" data-ar="عرض" data-en="View">عرض</a><a class="dl" href="downloads/16-al-hamad-ad.zip" download data-ar="تحميل" data-en="Download">تحميل</a></div>
           </div>
           <div class="ev">
             <div>
-              <h4><a href="https://q-healthcare.pages.dev" target="_blank" rel="noopener">Q-HealthCare — منصة عربية حيّة<span class="live">مباشر الآن</span></a></h4>
-              <p>191 صفحة محتوى، محرك إنتاج ومراجعة آلية، ونشر مستمر على نطاقه الخاص.</p>
+              <h4><a href="https://q-healthcare.pages.dev" target="_blank" rel="noopener"><span class="t" data-ar="Q-HealthCare — منصة عربية حيّة" data-en="Q-HealthCare — A Live Arabic Platform">Q-HealthCare — منصة عربية حيّة</span><span class="live" data-ar="مباشر الآن" data-en="Live now">مباشر الآن</span></a></h4>
+              <p data-ar="191 صفحة محتوى، محرك إنتاج ومراجعة آلية، ونشر مستمر على نطاقه الخاص." data-en="191 content pages, an automated production and review engine, and continuous publishing on its own domain.">191 صفحة محتوى، محرك إنتاج ومراجعة آلية، ونشر مستمر على نطاقه الخاص.</p>
             </div>
-            <div class="btns"><a class="open" href="https://q-healthcare.pages.dev" target="_blank" rel="noopener">معاينة</a></div>
+            <div class="btns"><a class="open" href="https://q-healthcare.pages.dev" target="_blank" rel="noopener" data-ar="معاينة" data-en="Preview">معاينة</a></div>
           </div>
         </div>
       </section>
 
       <section class="pillar" id="pharma">
-        <div class="pillar-head"><span class="no">05</span><h3>الصيدلة والرعاية الصحية</h3></div>
-        <p class="skill">خبرة ميدانية مباشرة في قطاع الصيدلة، تمتد اليوم إلى منصة متخصصة في المكمّلات الغذائية ومنتجات الرعاية الصحية.</p>
+        <div class="pillar-head"><span class="no">05</span><h3 data-ar="الصيدلة والرعاية الصحية" data-en="Pharmacy &amp; Healthcare">الصيدلة والرعاية الصحية</h3></div>
+        <p class="skill" data-ar="خبرة ميدانية مباشرة في قطاع الصيدلة، تمتد اليوم إلى منصة متخصصة في المكمّلات الغذائية ومنتجات الرعاية الصحية." data-en="Direct field experience in the pharmacy sector, now extending to a specialized platform for dietary supplements and healthcare products.">خبرة ميدانية مباشرة في قطاع الصيدلة، تمتد اليوم إلى منصة متخصصة في المكمّلات الغذائية ومنتجات الرعاية الصحية.</p>
         <div class="evidence">
           <div class="ev">
             <div>
-              <h4><a href="https://q-healthcare.pages.dev" target="_blank" rel="noopener">Q-HealthCare — محتوى صحي متخصص<span class="live">مباشر الآن</span></a></h4>
-              <p>منصة مرجعية لاختيار المكمّلات الغذائية، مبنية على فهم منتجات القطاع واحتياجات المستخدم.</p>
+              <h4><a href="https://q-healthcare.pages.dev" target="_blank" rel="noopener"><span class="t" data-ar="Q-HealthCare — محتوى صحي متخصص" data-en="Q-HealthCare — Specialized Health Content">Q-HealthCare — محتوى صحي متخصص</span><span class="live" data-ar="مباشر الآن" data-en="Live now">مباشر الآن</span></a></h4>
+              <p data-ar="منصة مرجعية لاختيار المكمّلات الغذائية، مبنية على فهم منتجات القطاع واحتياجات المستخدم." data-en="A reference platform for choosing dietary supplements, built on an understanding of sector products and user needs.">منصة مرجعية لاختيار المكمّلات الغذائية، مبنية على فهم منتجات القطاع واحتياجات المستخدم.</p>
             </div>
-            <div class="btns"><a class="open" href="https://q-healthcare.pages.dev" target="_blank" rel="noopener">معاينة</a></div>
+            <div class="btns"><a class="open" href="https://q-healthcare.pages.dev" target="_blank" rel="noopener" data-ar="معاينة" data-en="Preview">معاينة</a></div>
           </div>
-          <p class="note">عمل سابقاً مندوباً لصيدلية في سوريا: تنسيق الطلبيات مباشرة مع الشركات الدوائية، إصدار الفواتير، ومتابعة التوريد حتى وصوله للصيدلية.</p>
+          <p class="note" data-ar="عمل سابقاً مندوباً لصيدلية في سوريا: تنسيق الطلبيات مباشرة مع الشركات الدوائية، إصدار الفواتير، ومتابعة التوريد حتى وصوله للصيدلية." data-en="Previously worked as a pharmacy representative in Syria: coordinating orders directly with pharmaceutical companies, issuing invoices, and following up supply until it reached the pharmacy.">عمل سابقاً مندوباً لصيدلية في سوريا: تنسيق الطلبيات مباشرة مع الشركات الدوائية، إصدار الفواتير، ومتابعة التوريد حتى وصوله للصيدلية.</p>
         </div>
       </section>
     </div>
@@ -297,12 +303,12 @@ footer a{color:var(--cover)}
 </main>
 
 <footer>
-  <span>© 2026 حمد فلاح الفهد — منطقة الدوحة، دولة الكويت</span>
-  <span>جميع العيّنات أصلية ولا تتضمن مواد أي عميل.</span>
+  <span data-ar="© 2026 حمد فلاح الفهد — منطقة الدوحة، دولة الكويت" data-en="© 2026 Hamad Falah Al-Fahad — Al-Doha area, State of Kuwait">© 2026 حمد فلاح الفهد — منطقة الدوحة، دولة الكويت</span>
+  <span data-ar="جميع العيّنات أصلية ولا تتضمن مواد أي عميل." data-en="All samples are original and contain no client material.">جميع العيّنات أصلية ولا تتضمن مواد أي عميل.</span>
 </footer>
 <div class="contact-float no-print">
-  <a class="wa" href="https://wa.me/96550666722">💬 واتساب</a>
-  <a href="mailto:hffahad@gmail.com">✉ راسلني</a>
+  <a class="wa" href="https://wa.me/96550666722" data-ar="💬 واتساب" data-en="💬 WhatsApp">💬 واتساب</a>
+  <a href="mailto:hffahad@gmail.com" data-ar="✉ راسلني" data-en="✉ Email me">✉ راسلني</a>
 </div>
 <script>
 (function(){
@@ -315,6 +321,41 @@ footer a{color:var(--cover)}
   }
   document.addEventListener('scroll',onScroll,{passive:true});
   onScroll();
+})();
+</script>
+<script>
+(function(){
+  var T={
+    ar:{title:"حمد فلاح الفهد — ملف الكفاءات المهنية",btn:"English"},
+    en:{title:"Hamad Falah Al-Fahad — Professional Competency Portfolio",btn:"العربية"}
+  };
+  var META={
+    en:{description:"Hamad Falah Al-Fahad: leadership and training, administration and coordination, curriculum and educational content development, digital products and AI, and a background in pharmacy — real, previewable work evidence.",
+        "og:title":"Hamad Falah Al-Fahad — Professional Competency Portfolio",
+        "og:description":"A live digital platform, a bilingual professional library and interactive work samples — organized by competency, not by a single job title."}
+  };
+  var arMeta={};
+  function metaEl(k){return document.querySelector('meta[name="'+k+'"],meta[property="'+k+'"]');}
+  ["description","og:title","og:description"].forEach(function(k){var e=metaEl(k);if(e)arMeta[k]=e.getAttribute("content");});
+  var cur="ar";
+  function apply(l){
+    cur=l;var d=document.documentElement;d.lang=l;d.dir=l==="ar"?"rtl":"ltr";
+    document.querySelectorAll("[data-ar]").forEach(function(e){
+      var v=e.getAttribute("data-"+l);
+      if(e.hasAttribute("data-html"))e.innerHTML=v;else e.textContent=v;
+    });
+    document.querySelectorAll("[data-aria-ar]").forEach(function(e){e.setAttribute("aria-label",e.getAttribute("data-aria-"+l));});
+    document.title=T[l].title;
+    document.getElementById("langBtn").textContent=T[l].btn;
+    Object.keys(arMeta).forEach(function(k){var e=metaEl(k);if(e)e.setAttribute("content",l==="ar"?arMeta[k]:META.en[k]);});
+    try{localStorage.setItem("hf-lang",l);}catch(e){}
+  }
+  var q=(location.search.match(/[?&]lang=(ar|en)/)||[])[1],s=null;
+  try{s=localStorage.getItem("hf-lang");}catch(e){}
+  var nav=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||"en"]);
+  var isAr=nav.some(function(x){return /^ar/i.test(x);});
+  apply(q||s||(isAr?"ar":"en"));
+  document.getElementById("langBtn").addEventListener("click",function(){apply(cur==="ar"?"en":"ar");});
 })();
 </script>
 </body>
