@@ -18,14 +18,15 @@ body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--ink);ba
 .en{font-family:"Bricolage Grotesque",sans-serif;direction:ltr;unicode-bidi:isolate}
 .hsb-bar a{font-size:15px}
 .hsb-bar .mark{background:#fff;color:var(--cover);border:1.5px solid var(--seal)}
-.bsm{font-family:"Amiri",serif;font-size:clamp(15px,3.8vw,19px);color:var(--seal);text-align:center;letter-spacing:.5px;margin:0 0 14px;opacity:.95}
+.bsm{font-family:"Amiri",serif;font-size:clamp(15px,3.8vw,19px);color:#d4ae4e;text-align:center;letter-spacing:.5px;margin:0 0 14px}
 .portrait{display:block;width:clamp(128px,34vw,168px);height:clamp(128px,34vw,168px);margin:0 auto 22px;border-radius:50%;object-fit:cover;border:3px solid var(--seal);box-shadow:0 10px 30px rgba(0,0,0,.45)}
 
 /* ---- Hero ---- */
 .hero{background:linear-gradient(175deg,var(--cover),var(--cover2));color:var(--paper);position:relative;overflow:hidden;padding:60px clamp(18px,5vw,64px) 44px}
 .hero::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.02) 0 2px,transparent 2px 34px);pointer-events:none}
-.hero .inner{max-width:1080px;margin:auto;position:relative;z-index:1}
-.sig{font-family:"Amiri",serif;font-weight:700;font-size:clamp(34px,5.4vw,56px);margin:0 0 4px;color:var(--paper)}
+.hero .inner{max-width:1080px;margin:auto;position:relative;z-index:1;text-align:center}
+.hero .role{margin-inline:auto}.hero .chips,.hero .contact{justify-content:center}.hero .facts{justify-content:center;text-align:center;gap:clamp(22px,5vw,64px)}
+.sig{text-wrap:balance;font-family:"Amiri",serif;font-weight:700;font-size:clamp(34px,5.4vw,56px);margin:0 0 4px;color:var(--paper)}
 .role{margin:0 0 20px;font-size:clamp(16px,2vw,19px);color:#d6e2db;max-width:62ch;line-height:1.75}
 .chips{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 26px}
 .chips span{border:1px solid rgba(214,226,219,.35);color:#eaf1ec;border-radius:999px;padding:7px 15px;font-size:13.5px;font-weight:500}
@@ -38,17 +39,24 @@ body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--ink);ba
 .contact a.y{background:var(--seal);color:#2a2109}
 
 /* ---- Flagship proof strip ---- */
-.flagships{max-width:1080px;margin:-26px auto 0;padding:0 clamp(18px,5vw,64px);position:relative;z-index:2;display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
-.flag{background:var(--paper);border-inline-start:4px solid var(--seal);border-radius:4px;padding:20px 22px;box-shadow:0 10px 28px rgba(18,46,39,.14)}
+.flagships{max-width:1080px;margin:0 auto;padding:0 clamp(18px,5vw,64px);position:relative;z-index:2;display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.flag{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:start;background:var(--paper2);border-radius:10px;padding:20px 22px}
+.flag .ic{grid-row:1/4;width:48px;height:48px;border-radius:12px;background:var(--cover);color:var(--seal);display:grid;place-items:center}
+.flag .ic svg{width:26px;height:26px}
+.flag .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 6px}
+.flag .top .k{margin:0}
+.flag .top .live{margin:0;flex:none}
+.flag-head{max-width:1080px;margin:34px auto 12px;padding:0 clamp(18px,5vw,64px);font-size:13px;font-weight:700;letter-spacing:.3px;color:var(--seal-ink)}
 .flag .k{font-size:12px;font-weight:700;color:var(--seal-ink);letter-spacing:.2px;margin:0 0 6px}
 .flag h3{margin:0 0 6px;font-size:18px}
 .flag h3 a{color:var(--ink);text-decoration:none}
 .flag h3 a:hover{text-decoration:underline;text-decoration-color:var(--seal);text-decoration-thickness:3px}
 .flag p{margin:0 0 12px;font-size:14.5px;color:var(--muted);line-height:1.65}
-.flag .btns a{display:inline-block;text-decoration:none;border-radius:8px;padding:7px 13px;font-weight:600;font-size:13.5px}
+.flag .btns a{display:inline-block;text-decoration:none;border-radius:7px;padding:7px 12px;font-weight:600;font-size:13px}
 .flag .open{background:var(--cover);color:#fff}
 .flag .dl{background:transparent;color:var(--cover);border:1.5px solid var(--cover);margin-inline-start:8px}
-@media (max-width:760px){.flagships{grid-template-columns:1fr;margin-top:-16px}}
+@media (max-width:760px){.flagships{grid-template-columns:1fr}.flag-head{margin-top:26px}}
+@media (max-width:600px){.flag{grid-template-columns:1fr;row-gap:2px}.flag .ic{grid-row:auto;width:42px;height:42px;margin-bottom:8px}.flag .ic svg{width:22px;height:22px}.hero .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.hero .facts div{min-width:0}.hero .facts b{font-size:25px}.hero .facts span{font-size:11.5px;line-height:1.45}}
 
 /* ---- Competency dossier ---- */
 main{max-width:1080px;margin:0 auto;padding:54px clamp(18px,5vw,64px) 10px}
@@ -74,7 +82,7 @@ main{max-width:1080px;margin:0 auto;padding:54px clamp(18px,5vw,64px) 10px}
 .ev h4 a{color:var(--ink);text-decoration:none}
 .ev h4 a:hover{text-decoration:underline;text-decoration-color:var(--seal);text-decoration-thickness:3px}
 .ev p{margin:0 0 4px;font-size:14px;color:var(--muted);line-height:1.6}
-.ev .src{font-size:12px;color:#8b968f}
+.ev .src{font-size:12px;color:#5c6a63}
 .ev .btns{display:flex;gap:8px;white-space:nowrap}
 .ev .btns a{text-decoration:none;border-radius:7px;padding:7px 12px;font-weight:600;font-size:13px}
 .ev .open{background:var(--cover);color:#fff}
@@ -96,7 +104,7 @@ footer a{color:var(--cover)}
 .contact-float{position:fixed;bottom:0;inset-inline:0;display:none;z-index:60;box-shadow:0 -6px 18px rgba(0,0,0,.18)}
 .contact-float a{flex:1;text-align:center;padding:13px 8px;text-decoration:none;font-weight:700;font-size:14px;background:var(--cover);color:#fff}
 .contact-float a.wa{background:var(--seal);color:#2a2109}
-@media (max-width:680px){.contact-float{display:flex}body{padding-bottom:50px}}
+@media (max-width:680px){.contact-float{display:flex}body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}.contact-float a{padding-bottom:calc(13px + env(safe-area-inset-bottom))}}
 
 html[lang="en"] .sig{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.5px}
 html[lang="en"] body{font-family:"Bricolage Grotesque","IBM Plex Sans Arabic",system-ui,sans-serif}
@@ -137,16 +145,19 @@ html[lang="en"] .role,html[lang="en"] .ev p,html[lang="en"] .flag p,html[lang="e
   </div>
 </section>
 
+<p class="flag-head" data-ar="أبرز الأعمال" data-en="Featured work">أبرز الأعمال</p>
 <div class="flagships">
   <div class="flag">
-    <p class="k" data-ar="المكتبة المهنية التنفيذية" data-en="The Executive Professional Library">المكتبة المهنية التنفيذية</p>
-    <h3><a href="18-professional-library/"><span class="t" data-ar="مكتبة الأستاذ حمد الفهد" data-en="Mr. Hamad Al-Fahad’s Library">مكتبة الأستاذ حمد الفهد</span><span class="live" data-ar="ثنائية اللغة" data-en="Bilingual">ثنائية اللغة</span></a></h3>
+    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5V5.5"/><path d="M9 8h7M9 12h5"/></svg></span>
+    <div class="top"><p class="k" data-ar="المكتبة المهنية التنفيذية" data-en="The Executive Professional Library">المكتبة المهنية التنفيذية</p><span class="live" data-ar="ثنائية اللغة" data-en="Bilingual">ثنائية اللغة</span></div>
+    <h3><a href="18-professional-library/"><span class="t" data-ar="مكتبة الأستاذ حمد الفهد" data-en="Mr. Hamad Al-Fahad’s Library">مكتبة الأستاذ حمد الفهد</span></a></h3>
     <p data-ar="سجل الإنجازات المهني في مكان واحد: شواهد الفيديو، عرض القراءة وفق بلوم، سلسلة الحمد الذكية، إدارة القسم، والمهارات مع أدلتها." data-en="The professional achievements record in one place: video evidence, the Bloom’s Taxonomy reading presentation, the Al-Hamad Smart Series, department leadership, and skills with their proof.">سجل الإنجازات المهني في مكان واحد: شواهد الفيديو، عرض القراءة وفق بلوم، سلسلة الحمد الذكية، إدارة القسم، والمهارات مع أدلتها.</p>
     <div class="btns"><a class="open" href="18-professional-library/" data-ar="فتح المكتبة" data-en="Open the library">فتح المكتبة</a><a class="dl" href="18-professional-library/index.html" download="مكتبة_الأستاذ_حمد_الفهد.html" data-ar="تحميل" data-en="Download">تحميل</a></div>
   </div>
   <div class="flag">
-    <p class="k" data-ar="دليل رقمي مباشر" data-en="Live digital evidence">دليل رقمي مباشر</p>
-    <h3><a href="https://q-healthcare.pages.dev" target="_blank" rel="noopener">Q-HealthCare ↗<span class="live" data-ar="مباشر الآن" data-en="Live now">مباشر الآن</span></a></h3>
+    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-14 15-15 0 10-6 15-14 15"/><path d="M5 19c3-5 6-8 10-10"/></svg></span>
+    <div class="top"><p class="k" data-ar="دليل رقمي مباشر" data-en="Live digital evidence">دليل رقمي مباشر</p><span class="live" data-ar="مباشر الآن" data-en="Live now">مباشر الآن</span></div>
+    <h3><a href="https://q-healthcare.pages.dev" target="_blank" rel="noopener">Q-HealthCare</a></h3>
     <p data-ar="منصة عربية كاملة للمكمّلات الغذائية — 191 صفحة، بناها وأدارها بمفرده من الفكرة إلى النشر والصيانة المستمرة." data-en="A complete Arabic platform for dietary supplements — 191 pages, built and run single-handedly from idea to launch and ongoing maintenance.">منصة عربية كاملة للمكمّلات الغذائية — 191 صفحة، بناها وأدارها بمفرده من الفكرة إلى النشر والصيانة المستمرة.</p>
     <div class="btns"><a class="open" href="https://q-healthcare.pages.dev" target="_blank" rel="noopener" data-ar="معاينة المنصة" data-en="Preview the platform">معاينة المنصة</a></div>
   </div>
