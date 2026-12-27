@@ -26,9 +26,3 @@ jobs:
           uploadArtifacts: true
           temporaryPublicStorage: true
           configPath: ./.github/lighthouserc.json
-      - name: Print metrics
-        if: always()
-        run: |
-          for f in .lighthouseci/lhr-*.json; do
-            jq -c '{url:.requestedUrl, perf:.categories.performance.score, fcp:.audits["first-contentful-paint"].numericValue, lcp:.audits["largest-contentful-paint"].numericValue, tbt:.audits["total-blocking-time"].numericValue, cls:.audits["cumulative-layout-shift"].numericValue, si:.audits["speed-index"].numericValue, bench:.environment.benchmarkIndex, main:[.audits["mainthread-work-breakdown"].details.items[]?|[.groupLabel,(.duration|floor)]], long:[.audits["long-tasks"].details.items[]?|[.url,(.duration|floor)]]}' "$f"
-          done
