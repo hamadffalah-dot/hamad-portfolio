@@ -2,7 +2,9 @@
 Run with: python3 -I scripts/_generate.py
 """
 import json
+import shutil
 import subprocess
+import tempfile
 from pathlib import Path
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill
@@ -135,7 +137,7 @@ def build_attendance_workbook(path):
 
     # Formula column: periods covered by substitute = COUNTIF of this teacher's ID appearing as someone's substitute
     for r in range(2, last + 1):
-        ws.cell(row=r, column=7, value=f'=COUNTIF(D2:D{last},A{r})')
+        ws.cell(row=r, column=7, value=f'=COUNTIF($D$2:$D${last},A{r})')
 
     for i, w in enumerate([14, 9, 14, 20, 24, 14, 26], start=1):
         ws.column_dimensions[get_column_letter(i)].width = w
@@ -154,7 +156,23 @@ def build_attendance_workbook(path):
     wb.save(path)
 
 
+def recalculate(path):
+    """Re-save through headless LibreOffice so every formula also stores its computed value
+    (mobile viewers, Drive preview and Excel Protected View do not calculate)."""
+    office = shutil.which("soffice") or shutil.which("libreoffice")
+    if not office:
+        raise SystemExit("LibreOffice is required to store cached formula values.")
+    with tempfile.TemporaryDirectory() as tmp:
+        out = Path(tmp) / "out"
+        subprocess.run([office, f"-env:UserInstallation=file://{tmp}/profile", "--headless",
+                        "--convert-to", "xlsx:Calc MS Excel 2007 XML", "--outdir", str(out), str(path)],
+                       check=True, stdout=subprocess.DEVNULL)
+        shutil.move(out / Path(path).name, path)
+
+
 if __name__ == "__main__":
     build_student_workbook(str(TEMPLATES_DIR / "Differentiated_Student_Skills_Remediation_Enrichment_Template.xlsx"))
     build_attendance_workbook(str(TEMPLATES_DIR / "Daily_Teacher_Attendance_Substitution_LessonPrep_Template.xlsx"))
-    print("Generated both workbooks.")
+    for f in TEMPLATES_DIR.glob("*.xlsx"):
+        recalculate(f)
+    print("Generated and recalculated both workbooks.")

@@ -212,23 +212,32 @@ function exportRosterCsv(){
    ====================================================================== */
 function renderRubric(){
   var card = document.getElementById("rubricCard");
+  var keep = {};
+  card.querySelectorAll("input:checked").forEach(function(i){ keep[i.name] = Number(i.value); });
   card.innerHTML = "";
   D.OBS_DOMAINS.forEach(function(dom){
     var div = document.createElement("div");
     div.className = "rubric-domain";
     div.innerHTML = "<b>" + t(dom) + "</b><div class='levels'>" +
       D.OBS_LEVELS.map(function(lv){
-        return "<label><input type='radio' name='dom-" + dom.id + "' value='" + lv.v + "'" + (lv.v===2?" checked":"") + "> " + t(lv) + "</label>";
+        return "<label><input type='radio' name='dom-" + dom.id + "' value='" + lv.v + "'" + (lv.v===(keep["dom-" + dom.id] || 2)?" checked":"") + "> " + t(lv) + "</label>";
       }).join("") + "</div>";
     card.appendChild(div);
   });
 }
+var feedbackScores = null; // scores behind the report on screen
 function generateFeedback(){
   var scores = {};
   D.OBS_DOMAINS.forEach(function(dom){
     var picked = document.querySelector("input[name='dom-" + dom.id + "']:checked");
     scores[dom.id] = picked ? Number(picked.value) : 2;
   });
+  feedbackScores = scores;
+  renderFeedback();
+}
+function renderFeedback(){
+  var scores = feedbackScores;
+  if (!scores) return;
   var ranked = D.OBS_DOMAINS.slice().sort(function(a,b){ return scores[b.id]-scores[a.id]; });
   var strengths = ranked.slice(0,2).map(function(d){ return t(d); });
   var growth = ranked[ranked.length-1];
@@ -317,7 +326,7 @@ var galleryFilter = "all";
 function renderGalleryFilters(){
   var cats = [["all",{ar:"الكل",en:"All"}],["ela",{ar:"الأدب في الثانوية الأمريكية",en:"American High School ELA"}],
     ["visual",{ar:"وسائل بصرية",en:"Visual Aids/PPT/HTML"}],["activities",{ar:"أنشطة مدرسية",en:"School Activities"}],
-    ["curriculum",{ar:"مناهج ومذكرات",en:"Curriculum & Booklets"}],["exams",{ar:"اختبارات دولية",en:"International Exams"}]];
+    ["curriculum",{ar:"مناهج ومذكرات",en:"Curriculum & Booklets"}],["coaching",{ar:"توجيه بالأقران",en:"Peer Coaching"}],["exams",{ar:"اختبارات دولية",en:"International Exams"}]];
   var bar = document.getElementById("galleryFilters");
   bar.innerHTML = "";
   cats.forEach(function(c){
@@ -346,6 +355,8 @@ function renderGallery(){
 /* ======================================================================
    TAB 5 — SOP checklists
    ====================================================================== */
+var sopStore = {}; // in-memory copy, so the list still works when storage is blocked or corrupt
+try { sopStore = JSON.parse(localStorage.getItem("hf-hub-sop")) || {}; } catch(e){}
 function renderSop(){
   var list = document.getElementById("sopList");
   list.innerHTML = "";
@@ -354,7 +365,7 @@ function renderSop(){
     det.className = "sop"; det.open = true;
     var itemsHtml = group.items.map(function(it, i){
       var key = "sop-" + group.id + "-" + i;
-      var checked = (JSON.parse(localStorage.getItem("hf-hub-sop")||"{}")[key]) ? "checked" : "";
+      var checked = sopStore[key] ? "checked" : "";
       return "<label><input type='checkbox' data-sop-key='" + key + "' " + checked + "> " + t(it) + "</label>";
     }).join("");
     det.innerHTML = "<summary>" + t(group) + " <span class='progress-pill' data-progress-for='" + group.id + "'></span></summary>" +
@@ -363,19 +374,17 @@ function renderSop(){
   });
   list.querySelectorAll("input[data-sop-key]").forEach(function(cb){
     cb.addEventListener("change", function(){
-      var store = JSON.parse(localStorage.getItem("hf-hub-sop") || "{}");
-      store[cb.getAttribute("data-sop-key")] = cb.checked;
-      localStorage.setItem("hf-hub-sop", JSON.stringify(store));
+      sopStore[cb.getAttribute("data-sop-key")] = cb.checked;
+      try { localStorage.setItem("hf-hub-sop", JSON.stringify(sopStore)); } catch(e){}
       updateSopProgress();
     });
   });
   updateSopProgress();
 }
 function updateSopProgress(){
-  var store = JSON.parse(localStorage.getItem("hf-hub-sop") || "{}");
   D.SOP_CHECKLISTS.forEach(function(group){
     var total = group.items.length;
-    var done = group.items.filter(function(it, i){ return store["sop-" + group.id + "-" + i]; }).length;
+    var done = group.items.filter(function(it, i){ return sopStore["sop-" + group.id + "-" + i]; }).length;
     var pill = document.querySelector("[data-progress-for='" + group.id + "']");
     if (pill) pill.textContent = done + "/" + total;
   });
@@ -386,6 +395,7 @@ function renderAll(){
   renderSkillFilterOptions(); renderKPIs(); renderSkillChart(); renderTierPlan();
   renderRoster();
   renderRubric();
+  renderFeedback();
   renderFrameworkOptions(); renderPacing(); renderExamMatrix();
   renderGalleryFilters(); renderGallery();
   renderSop();
@@ -413,7 +423,9 @@ document.addEventListener("DOMContentLoaded", function(){
   document.getElementById("pacingSearch").addEventListener("input", renderPacing);
 
   document.getElementById("sopResetBtn").addEventListener("click", function(){
-    localStorage.removeItem("hf-hub-sop"); renderSop();
+    sopStore = {};
+    try { localStorage.removeItem("hf-hub-sop"); } catch(e){}
+    renderSop();
   });
   document.getElementById("sopPrintBtn").addEventListener("click", function(){ window.print(); });
 

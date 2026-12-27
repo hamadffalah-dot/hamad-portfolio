@@ -11,8 +11,7 @@ module.exports = defineConfig({
   },
   use: {
     baseURL: 'http://localhost:8743',
-    launchOptions: {
-      executablePath: '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome',
-    },
+    // Optional: point at a custom Chrome binary; otherwise Playwright's own browser is used.
+    launchOptions: process.env.PW_CHROME_PATH ? { executablePath: process.env.PW_CHROME_PATH } : {},
   },
 });

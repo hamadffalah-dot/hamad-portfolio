@@ -236,3 +236,25 @@ test('every stage shows learners in all three tiers', async ({ page }) => {
     expect(counts.reduce((a, b) => a + b)).toBe(10);
   }
 });
+
+test('coaching filter, and rubric + report survive a language switch', async ({ page }) => {
+  await page.goto('/leadership-hub/?lang=en');
+  await page.evaluate(() => {
+    document.querySelector("#rubricCard input[value='1']").click();
+    document.getElementById('genFeedbackBtn').click();
+    document.getElementById('langBtn').click();
+  });
+  await expect(page.locator("#rubricCard input[value='1']").first()).toBeChecked();
+  await expect(page.locator('#feedbackOut')).toContainText('نقاط القوة');
+  await expect(page.locator('#galleryFilters button', { hasText: 'توجيه بالأقران' })).toHaveCount(1);
+});
+
+test('SOP works with blocked storage', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  await page.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked'); } }));
+  await page.goto('/leadership-hub/?lang=en');
+  await page.evaluate(() => { document.querySelector('input[data-sop-key]').click(); document.getElementById('langBtn').click(); });
+  await expect(page.locator('input[data-sop-key]').first()).toBeChecked();
+  expect(errors).toEqual([]);
+});
