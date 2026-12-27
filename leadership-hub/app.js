@@ -22,7 +22,7 @@ function applyLang(l){
   document.querySelectorAll("[data-aria-ar]").forEach(function(e){
     e.setAttribute("aria-label", e.getAttribute("data-aria-" + l));
   });
-  document.title = l === "ar" ? "مركز قيادة قسم اللغة الإنجليزية والمناهج — حمد فلاح الفهد"
+  document.title = l === "ar" ? "مركز تميّز قسم اللغة الإنجليزية والمناهج — حمد فلاح الفهد"
     : "English Department & Curriculum Excellence Hub — Hamad Falah Al-Fahad";
   document.getElementById("langBtn").textContent = LANG_T[l].langBtn;
   var dark = document.documentElement.getAttribute("data-theme") === "dark";
