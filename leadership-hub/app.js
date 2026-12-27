@@ -275,8 +275,8 @@ function renderExamMatrix(){
 var GALLERY = [
   {cat:"ela", ar_tag:"أمريكي ثانوي ELA", en_tag:"American High School ELA",
    ar_h:"The Road Not Taken — تحليل مقارن مع الشعر العربي", en_h:"The Road Not Taken — a Comparative Note with Arabic Poetry",
-   ar_p:"نموذج تحليل أدبي من تصميمه للصف 10-12 بأسلوب Common Core، يقارن أسلوبياً (دون اقتباس الأبيات) قصيدة روبرت فروست مع إيليا أبو ماضي والمتنبي وأحمد شوقي وحسان بن ثابت.",
-   en_p:"A Grade 10-12 literature-comparison model he authored in the Common Core style, comparing style (no verses quoted) between Robert Frost and Elia Abu Madi, Al-Mutanabbi, Ahmad Shawqi and Hassan ibn Thabit.",
+   ar_p:"نموذج تحليل أدبي مقارن للصفوف 10–12 بأسلوب معايير Common Core، يقارن أسلوبياً (دون اقتباس الأبيات) قصيدة روبرت فروست مع إيليا أبو ماضي والمتنبي وأحمد شوقي وحسان بن ثابت.",
+   en_p:"Comparative literature analysis model (Grades 10–12, Common Core ELA style), comparing style (no verses quoted) between Robert Frost and Elia Abu Madi, Al-Mutanabbi, Ahmad Shawqi and Hassan ibn Thabit.",
    href:"../15-smart-literature-studio/"},
   {cat:"visual", ar_tag:"وسائل بصرية", en_tag:"Visual Aids/PPT/HTML",
    ar_h:"عرض بلوم لمهارة القراءة", en_h:"Bloom's Taxonomy Reading Presentation",
