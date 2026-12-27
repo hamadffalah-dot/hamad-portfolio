@@ -10,6 +10,8 @@
 <meta property="og:title" content="حمد فلاح الفهد — ملف الكفاءات المهنية">
 <meta property="og:description" content="منصة رقمية مباشرة، مكتبة مهنية ثنائية اللغة، وعيّنات عمل تفاعلية — منظمة حسب الكفاءة لا حسب وظيفة بعينها.">
 <link rel="preload" href="leadership-hub/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="leadership-hub/fonts/bricolage-grotesque-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="leadership-hub/fonts/bricolage-grotesque-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/amiri-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.className="wait";setTimeout(function(){document.documentElement.className=""},3000)</script>
 <link rel="stylesheet" href="assets/base.css">
@@ -406,9 +408,7 @@ html[lang="en"] .role,html[lang="en"] .ev p,html[lang="en"] .flag p,html[lang="e
   var isAr=nav.some(function(x){return /^ar/i.test(x);});
   apply(q||s||(isAr?"ar":"en"));
   document.getElementById("langBtn").addEventListener("click",function(){apply(cur==="ar"?"en":"ar");});
-  function reveal(){document.documentElement.className="";}
-  void document.body.offsetHeight;
-  Promise.race([document.fonts.ready,new Promise(function(r){setTimeout(r,1500)})]).then(reveal,reveal);
+  document.documentElement.className=""; // language is applied: show (do not wait for fonts, it delays first paint)
 })();
 </script>
 </body>
