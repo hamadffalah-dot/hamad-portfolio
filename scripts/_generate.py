@@ -1,15 +1,24 @@
 """Generates the two anonymized Excel templates for the Leadership Hub.
 Run with: python3 -I scripts/_generate.py
 """
-import random
+import json
+import subprocess
 from pathlib import Path
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill
 from openpyxl.utils import get_column_letter
 
-random.seed(42)
-
 TEMPLATES_DIR = Path(__file__).resolve().parent.parent / "leadership-hub" / "templates"
+
+DATA_JS = TEMPLATES_DIR.parent / "data.js"
+
+
+def demo_learners():
+    """Single source of truth: the same learners the web dashboard shows (needs node)."""
+    js = ("global.window={};require(process.argv[1]);const D=window.HUB_DATA;"
+          "console.log(JSON.stringify(D.learners.map(l=>[l.id,...D.SKILLS.map(s=>l.scores[s])])))")
+    return json.loads(subprocess.check_output(["node", "-e", js, str(DATA_JS)]))
+
 
 SKILLS = ["Reading", "Writing", "Spelling & Dictation", "Vocabulary & Grammar", "Listening & Speaking"]
 
@@ -23,9 +32,9 @@ def build_student_workbook(path):
     raw.append(header)
     for c in raw[1]:
         c.font = Font(bold=True)
-    n_learners = 30
-    for i in range(1, n_learners + 1):
-        row = [f"Learner-{i:02d}"] + [random.randint(35, 98) for _ in SKILLS]
+    learners = demo_learners()
+    n_learners = len(learners)
+    for row in learners:
         raw.append(row)
     for i, w in enumerate([14, 10, 10, 18, 20, 18], start=1):
         raw.column_dimensions[get_column_letter(i)].width = w

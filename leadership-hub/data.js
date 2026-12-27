@@ -19,13 +19,18 @@ window.HUB_DATA = (function(){
 
   function seeded(n){ var x = Math.sin(n*999.7)*10000; return x-Math.floor(x); }
 
+  // Intended tier per learner (10 per stage) so every stage shows all three tiers.
+  // Score ranges guarantee the average lands in that tier (<60, 60-81, 82+).
+  var TIER_MIX = "2312323212" + "1223212312" + "2213222321";
+  var CENTER = {1:49, 2:71, 3:92};
+
   var learners=[];
   for(var i=1;i<=30;i++){
     var stage = STAGES[Math.floor((i-1)/10)];
+    var base = CENTER[TIER_MIX[i-1]] + Math.round(seeded(i)*6-3);
     var scores={};
     SKILLS.forEach(function(sk,si){
-      var base = 40+seeded(i*7+si*3)*58; // 40-98
-      scores[sk]=Math.round(base);
+      scores[sk]=Math.min(100, base + Math.round(seeded(i*7+si*3)*14-7));
     });
     var avg = Math.round(SKILLS.reduce(function(a,sk){return a+scores[sk];},0)/SKILLS.length);
     var tier = avg<60?1:(avg<82?2:3);

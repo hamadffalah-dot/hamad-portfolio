@@ -226,3 +226,13 @@ test('template downloads look like buttons', async ({ page }) => {
     await expect(a).toHaveCSS('text-decoration-line', 'none');
   }
 });
+
+test('every stage shows learners in all three tiers', async ({ page }) => {
+  await page.goto('/leadership-hub/index.html');
+  for (const stage of ['primary', 'intermediate', 'secondary']) {
+    await page.selectOption('#stageFilter', stage);
+    const counts = (await page.locator('#kpiRow .kpi b').allInnerTexts()).slice(2).map(Number);
+    expect(Math.min(...counts)).toBeGreaterThan(0);
+    expect(counts.reduce((a, b) => a + b)).toBe(10);
+  }
+});
