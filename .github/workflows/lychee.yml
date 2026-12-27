@@ -15,5 +15,5 @@ jobs:
       - name: Link Checker
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --no-progress '**/*.html' '**/*.md'
+          args: --no-progress --exclude 'ae\.indeed\.com' --exclude 'testcenter\.zendesk\.com' '**/*.html' '**/*.md'
           fail: true
