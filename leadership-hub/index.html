@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>مركز قيادة قسم اللغة الإنجليزية والمناهج — حمد فلاح الفهد</title>
+<meta name="description" content="مركز تفاعلي يعرض شواهد عمل رئيس قسم ومنسّق مناهج ومعلّم أول ومدرّب تعليمي ومنسّق أكاديمي — بيانات تجريبية مجهولة الهوية بالكامل.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="hub-bar">
+  <a class="brand" href="./" aria-label="مركز قيادة قسم اللغة الإنجليزية والمناهج — الصفحة الرئيسية" data-aria-ar="مركز قيادة قسم اللغة الإنجليزية والمناهج — الصفحة الرئيسية" data-aria-en="English Department &amp; Curriculum Excellence Hub — home">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M6 10.5V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-5.5"/><path d="M21 8v6"/></svg>
+    <span class="title" data-ar="مركز قيادة قسم اللغة الإنجليزية والمناهج" data-en="English Department &amp; Curriculum Excellence Hub">مركز قيادة قسم اللغة الإنجليزية والمناهج</span>
+  </a>
+  <div class="spacer"></div>
+  <div class="tools">
+    <button type="button" class="pill" id="langBtn" aria-label="تغيير اللغة">English</button>
+    <button type="button" class="pill" id="themeBtn" data-ar="الوضع الداكن" data-en="Dark mode">الوضع الداكن</button>
+    <a class="pill back" href="../index.html" data-ar="⟵ العودة إلى الملف" data-en="⟶ Back to Portfolio">⟵ العودة إلى الملف</a>
+  </div>
+</header>
+
+<div class="legal-badge">
+  <p data-ar="نموذج تجريبي مجهول الهوية — بدون أي أسماء حقيقية لمعلمين أو متعلمين (متوافق مع الخصوصية والسلامة)" data-en="Anonymized Demonstration Model — Zero Real Teacher or Learner Identities (Privacy &amp; Safeguarding Compliant)">نموذج تجريبي مجهول الهوية — بدون أي أسماء حقيقية لمعلمين أو متعلمين (متوافق مع الخصوصية والسلامة)</p>
+</div>
+
+<nav class="nav-strip" aria-label="الانتقال السريع حسب الدور">
+  <a href="#hod" data-ar="رئيس القسم" data-en="HOD">رئيس القسم</a>
+  <a href="#curriculum" data-ar="منسّق مناهج" data-en="Curriculum Coordinator">منسّق مناهج</a>
+  <a href="#teaching" data-ar="معلّم أول" data-en="Senior English Teacher">معلّم أول</a>
+  <a href="#coaching" data-ar="مدرّب تعليمي" data-en="Instructional Coach">مدرّب تعليمي</a>
+  <a href="#operations" data-ar="منسّق أكاديمي وعمليات" data-en="Academic &amp; Ops Coordinator">منسّق أكاديمي وعمليات</a>
+</nav>
+
+<main>
+
+  <!-- ===== Tab 1: Differentiated Excel Analytics ===== -->
+  <section class="hub-section" id="excel-analytics">
+    <h2 data-ar="التحليلات المتمايزة (Excel)" data-en="Differentiated Excel Analytics">التحليلات المتمايزة (Excel)</h2>
+    <p class="lede" data-ar="لوحة حيّة مبنية على بيانات تجريبية مجهولة الهوية (Learner-01 إلى Learner-30) تحاكي أسلوب حمد اليومي في تصنيف المتعلمين وبناء خطط علاجية وإثرائية." data-en="A live dashboard built on anonymized demo data (Learner-01 to Learner-30) mirroring Hamad's day-to-day method for tiering learners and building remedial/enrichment plans.">لوحة حيّة مبنية على بيانات تجريبية مجهولة الهوية (Learner-01 إلى Learner-30) تحاكي أسلوب حمد اليومي في تصنيف المتعلمين وبناء خطط علاجية وإثرائية.</p>
+
+    <div class="controls">
+      <select id="stageFilter" aria-label="المرحلة الدراسية">
+        <option value="primary" data-ar="ابتدائي 3-5" data-en="Primary 3-5">ابتدائي 3-5</option>
+        <option value="intermediate" data-ar="متوسط 6-9" data-en="Intermediate 6-9">متوسط 6-9</option>
+        <option value="secondary" data-ar="ثانوي 10-12" data-en="Secondary 10-12">ثانوي 10-12</option>
+      </select>
+      <select id="skillFilter" aria-label="مجال المهارة"></select>
+      <select id="tierFilter" aria-label="فئة التمكن">
+        <option value="all" data-ar="كل الفئات" data-en="All tiers">كل الفئات</option>
+        <option value="1" data-ar="الفئة 1 — علاجي" data-en="Tier 1 — Struggling">الفئة 1 — علاجي</option>
+        <option value="2" data-ar="الفئة 2 — أساسي" data-en="Tier 2 — On-Track">الفئة 2 — أساسي</option>
+        <option value="3" data-ar="الفئة 3 — إثرائي" data-en="Tier 3 — Elite">الفئة 3 — إثرائي</option>
+      </select>
+      <button class="btn ghost" id="exportCsvBtn" data-ar="تصدير CSV للمُرشّح" data-en="Export Filtered CSV">تصدير CSV للمُرشّح</button>
+    </div>
+
+    <div class="grid cols-5" id="kpiRow" role="list"></div>
+
+    <div class="card mt-16">
+      <p class="label-strong" data-ar="توزيع المهارات (متوسط الدرجات)" data-en="Skill Distribution (average score)">توزيع المهارات (متوسط الدرجات)</p>
+      <div class="bar-chart" id="skillChart" role="img" aria-label="Skill distribution bar chart"></div>
+    </div>
+
+    <div class="card mt-16" id="tierPlanCard"></div>
+
+    <div class="controls mt-16">
+      <a class="btn" href="templates/Differentiated_Student_Skills_Remediation_Enrichment_Template.xlsx" download data-ar="⬇ تحميل قالب التصنيف المتمايز (Excel)" data-en="⬇ Download Differentiated Tiering Template (Excel)">⬇ تحميل قالب التصنيف المتمايز (Excel)</a>
+      <a class="btn ghost" href="templates/Daily_Teacher_Attendance_Substitution_LessonPrep_Template.xlsx" download data-ar="⬇ تحميل قالب الحضور اليومي (Excel)" data-en="⬇ Download Daily Attendance Template (Excel)">⬇ تحميل قالب الحضور اليومي (Excel)</a>
+    </div>
+  </section>
+
+  <!-- ===== Tab 2a: HOD daily log ===== -->
+  <section class="hub-section" id="hod">
+    <h2 data-ar="سجل الحضور والتغطية والتحقق من خطط الدروس" data-en="Daily Teacher Attendance, Substitution &amp; Lesson-Plan Log">سجل الحضور والتغطية والتحقق من خطط الدروس</h2>
+    <p class="lede" data-ar="أدوار رئيس القسم اليومية: تتبّع حضور 6 معلمين، اقتراح بديل تلقائي عند الغياب، والتحقق من خطط الدروس وجاهزية الوسائط." data-en="The HOD's daily duties: tracking attendance for 6 teachers, auto-suggesting a substitute on absence, and verifying lesson plans and media readiness.">أدوار رئيس القسم اليومية: تتبّع حضور 6 معلمين، اقتراح بديل تلقائي عند الغياب، والتحقق من خطط الدروس وجاهزية الوسائط.</p>
+    <div class="card">
+      <div class="roster-row roster-head">
+        <div data-ar="المعلّم" data-en="Teacher">المعلّم</div>
+        <div data-ar="الحضور" data-en="Attendance">الحضور</div>
+        <div data-ar="خطة الدرس" data-en="Lesson Plan">خطة الدرس</div>
+        <div data-ar="جاهزية الوسائط" data-en="Media Readiness">جاهزية الوسائط</div>
+        <div data-ar="البديل المقترح" data-en="Suggested Substitute">البديل المقترح</div>
+      </div>
+      <div id="rosterBody"></div>
+      <div class="controls mt-14">
+        <button class="btn ghost" id="rosterCsvBtn" data-ar="تصدير CSV" data-en="Export CSV">تصدير CSV</button>
+        <button class="btn ghost" id="rosterPrintBtn" data-ar="طباعة" data-en="Print">طباعة</button>
+      </div>
+    </div>
+
+    <div class="card mt-16">
+      <p class="label-strong" data-ar="نموذج: الاجتماع الأسبوعي للقسم وورشة التوجيه بالأقران (القراءة)" data-en="Showcase: Weekly Department Meeting &amp; Reading Peer-Coaching">نموذج: الاجتماع الأسبوعي للقسم وورشة التوجيه بالأقران (القراءة)</p>
+      <p class="note-muted" data-ar="هذا نموذج توضيحي لأسلوب إدارة الاجتماعات — وليس سجلاً مباشراً." data-en="This is a descriptive model of the meeting format — not a live log.">هذا نموذج توضيحي لأسلوب إدارة الاجتماعات — وليس سجلاً مباشراً.</p>
+      <p data-ar="جدول الأعمال: (1) مراجعة نتائج الأسبوع عبر لوحة Excel المتمايزة، (2) عرض توجيهي قصير (15 د) حول تطبيق تصنيف بلوم في درس القراءة، (3) نمذجة حيّة لسؤال استنتاجي أمام الزملاء، (4) نقاش وتبادل ملاحظات. أبرز ما خرج به الفريق: استخدام سؤال 'الدليل من النص' قبل كل إجابة استنتاجية، وربط كل نشاط قراءة بمستوى واحد على الأقل من بلوم بشكل معلن للمتعلمين." data-en="Agenda: (1) review the week's results from the differentiated Excel dashboard, (2) a short (15 min) coaching demo on applying Bloom's taxonomy to a reading lesson, (3) a live model of an inferential question in front of colleagues, (4) discussion and feedback exchange. Key takeaway: require a 'evidence from the text' prompt before every inferential answer, and make each reading activity's Bloom's level explicit to learners.">جدول الأعمال: (1) مراجعة نتائج الأسبوع عبر لوحة Excel المتمايزة، (2) عرض توجيهي قصير (15 د) حول تطبيق تصنيف بلوم في درس القراءة، (3) نمذجة حيّة لسؤال استنتاجي أمام الزملاء، (4) نقاش وتبادل ملاحظات. أبرز ما خرج به الفريق: استخدام سؤال 'الدليل من النص' قبل كل إجابة استنتاجية، وربط كل نشاط قراءة بمستوى واحد على الأقل من بلوم بشكل معلن للمتعلمين.</p>
+    </div>
+  </section>
+
+  <!-- ===== Tab 2c: Coaching rubric ===== -->
+  <section class="hub-section" id="coaching">
+    <h2 data-ar="أداة الملاحظة الصفية والتوجيه المهني" data-en="Classroom Observation &amp; Coaching Rubric">أداة الملاحظة الصفية والتوجيه المهني</h2>
+    <p class="lede" data-ar="خمسة محاور بمقياس من 4 مستويات، تولّد تلقائياً تقرير توجيه يتضمن نقاط القوة وهدف النمو ومتابعة بعد أسبوعين." data-en="Five domains on a 4-level scale, auto-generating a coaching report with key strengths, a priority growth target, and a 2-week follow-up.">خمسة محاور بمقياس من 4 مستويات، تولّد تلقائياً تقرير توجيه يتضمن نقاط القوة وهدف النمو ومتابعة بعد أسبوعين.</p>
+    <div class="card" id="rubricCard"></div>
+    <div class="controls mt-12">
+      <button class="btn" id="genFeedbackBtn" data-ar="توليد تقرير التوجيه" data-en="Generate Coaching Report">توليد تقرير التوجيه</button>
+      <button class="btn ghost" id="copyFeedbackBtn" data-ar="نسخ الملخص" data-en="Copy Summary">نسخ الملخص</button>
+      <button class="btn ghost" id="printFeedbackBtn" data-ar="طباعة" data-en="Print">طباعة</button>
+    </div>
+    <pre class="feedback-out" id="feedbackOut" aria-live="polite"></pre>
+  </section>
+
+  <!-- ===== Tab 3: Curriculum ===== -->
+  <section class="hub-section" id="curriculum">
+    <h2 data-ar="تنسيق المناهج والتوزيع الزمني" data-en="Curriculum Coordination &amp; Pacing">تنسيق المناهج والتوزيع الزمني</h2>
+    <p class="lede" data-ar="محاذاة أسبوعية قابلة للتبديل بين ثلاثة أطر مرجعية، مع جدول توزيع زمني ومصفوفة تأليف امتحانات." data-en="Weekly alignment switchable across three reference frameworks, with a pacing table and an exam-authoring matrix.">محاذاة أسبوعية قابلة للتبديل بين ثلاثة أطر مرجعية، مع جدول توزيع زمني ومصفوفة تأليف امتحانات.</p>
+
+    <div class="controls">
+      <select id="frameworkSelect" aria-label="الإطار المرجعي"></select>
+      <input type="search" id="pacingSearch" placeholder="بحث بالصف أو الكلمة المفتاحية…" data-ar-ph="بحث بالصف أو الكلمة المفتاحية…" data-en-ph="Search by grade or keyword…">
+    </div>
+
+    <div class="table-wrap">
+      <table id="pacingTable">
+        <caption data-ar="جدول التوزيع الزمني الأسبوعي" data-en="Weekly Pacing Table">جدول التوزيع الزمني الأسبوعي</caption>
+        <thead><tr>
+          <th data-ar="الأسبوع" data-en="Week">الأسبوع</th>
+          <th data-ar="الصف والوحدة" data-en="Grade &amp; Unit">الصف والوحدة</th>
+          <th data-ar="المعايير/النواتج" data-en="Standards/Outcomes">المعايير/النواتج</th>
+          <th data-ar="تركيز الإملاء" data-en="Dictation Focus">تركيز الإملاء</th>
+          <th data-ar="الوسائط" data-en="Teaching Media">الوسائط</th>
+          <th data-ar="مهام الفئات" data-en="Tier Tasks">مهام الفئات</th>
+          <th data-ar="حالة المتابعة" data-en="Follow-Up">حالة المتابعة</th>
+        </tr></thead>
+        <tbody id="pacingBody"></tbody>
+      </table>
+    </div>
+
+    <div class="table-wrap mt-20">
+      <table>
+        <caption data-ar="مصفوفة تأليف الامتحانات" data-en="Exam-Authoring Matrix">مصفوفة تأليف الامتحانات</caption>
+        <thead><tr>
+          <th data-ar="المجال" data-en="Area">المجال</th>
+          <th data-ar="إملاء أسبوعي" data-en="Weekly Dictation">إملاء أسبوعي</th>
+          <th data-ar="اختبارات تكوينية" data-en="Formative Quizzes">اختبارات تكوينية</th>
+          <th data-ar="تدريبات متمايزة" data-en="Differentiated Drills">تدريبات متمايزة</th>
+          <th data-ar="امتحانات ختامية" data-en="Summative Exams">امتحانات ختامية</th>
+        </tr></thead>
+        <tbody id="examMatrixBody"></tbody>
+      </table>
+    </div>
+
+    <div class="grid cols-3 mt-20">
+      <div class="card">
+        <p class="tag" data-ar="أدلة منهجية" data-en="Curriculum Evidence">أدلة منهجية</p>
+        <h3 data-ar="سلسلة الحمد الذكية (الصفوف 1-12 و6أ-12أ)" data-en="Al-Hamad Smart Guide Series (Grades 1–12 &amp; 6A–12A)">سلسلة الحمد الذكية (الصفوف 1-12 و6أ-12أ)</h3>
+        <p data-ar="سلسلة مذكرات تعليمية منهجية ومتكاملة تغطي كل مرحلة دراسية، بمعيار تصميم وجودة موحّد." data-en="A coherent instructional booklet series covering every grade band, under one design and QA standard.">سلسلة مذكرات تعليمية منهجية ومتكاملة تغطي كل مرحلة دراسية، بمعيار تصميم وجودة موحّد.</p>
+        <a href="../19-smart-booklet-mindmaps/" data-ar="عرض نموذج حيّ" data-en="View a live sample">عرض نموذج حيّ</a>
+      </div>
+      <div class="card">
+        <p class="tag" data-ar="أدلة منهجية" data-en="Curriculum Evidence">أدلة منهجية</p>
+        <h3 data-ar="مذكرة تحضير الامتحان — الصف 12أ (131 صفحة)" data-en="Grade 12A Exam Prep Booklet (131 pages)">مذكرة تحضير الامتحان — الصف 12أ (131 صفحة)</h3>
+        <p data-ar="مذكرة شاملة لتحضير طلاب الثانوية للامتحان النهائي، بتغطية كاملة للمهارات الأربع." data-en="A comprehensive final-exam prep booklet for secondary learners, covering all four skill areas.">مذكرة شاملة لتحضير طلاب الثانوية للامتحان النهائي، بتغطية كاملة للمهارات الأربع.</p>
+      </div>
+      <div class="card">
+        <p class="tag" data-ar="أدلة منهجية" data-en="Curriculum Evidence">أدلة منهجية</p>
+        <h3 data-ar="مذكرة القبول والتقييم المصوّرة — الصف 1 (150 صفحة)" data-en="Grade 1 Illustrated Admission &amp; Assessment Booklet (150 pages)">مذكرة القبول والتقييم المصوّرة — الصف 1 (150 صفحة)</h3>
+        <p data-ar="مذكرة مصوّرة بالكامل لتقييم استعداد الملتحقين الجدد بالصف الأول." data-en="A fully illustrated booklet for assessing new Grade 1 learners' readiness.">مذكرة مصوّرة بالكامل لتقييم استعداد الملتحقين الجدد بالصف الأول.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Tab 4: Teaching evidence gallery ===== -->
+  <section class="hub-section" id="teaching">
+    <h2 data-ar="معرض شواهد التدريس" data-en="Teaching Evidence Gallery">معرض شواهد التدريس</h2>
+    <p class="lede" data-ar="عيّنات من أسلوب حمد في التدريس المباشر، التصميم البصري، والتقييمات الدولية." data-en="Samples of Hamad's classroom teaching, visual design and international-assessment work.">عيّنات من أسلوب حمد في التدريس المباشر، التصميم البصري، والتقييمات الدولية.</p>
+
+    <div class="filter-bar" id="galleryFilters"></div>
+    <div class="gallery" id="galleryGrid"></div>
+  </section>
+
+  <!-- ===== Tab 5: Operations SOP ===== -->
+  <section class="hub-section" id="operations">
+    <h2 data-ar="قوائم إجراءات التشغيل القياسية" data-en="Standard Operating Procedure Checklists">قوائم إجراءات التشغيل القياسية</h2>
+    <p class="lede" data-ar="خمس قوائم تشغيلية بعدّاد تقدّم حيّ، لضمان الاتساق اليومي والأسبوعي في إدارة القسم." data-en="Five operational checklists with live progress counters, ensuring daily and weekly consistency in department management.">خمس قوائم تشغيلية بعدّاد تقدّم حيّ، لضمان الاتساق اليومي والأسبوعي في إدارة القسم.</p>
+    <div id="sopList"></div>
+    <div class="controls mt-10">
+      <button class="btn ghost" id="sopResetBtn" data-ar="إعادة تعيين الكل" data-en="Reset All">إعادة تعيين الكل</button>
+      <button class="btn ghost" id="sopPrintBtn" data-ar="عرض للطباعة" data-en="Print View">عرض للطباعة</button>
+    </div>
+  </section>
+
+</main>
+
+<footer class="hub-footer">
+  <span data-ar="© 2026 حمد فلاح الفهد — بيانات تجريبية بالكامل، لأغراض العرض المهني فقط." data-en="© 2026 Hamad Falah Al-Fahad — fully synthetic demo data, for professional showcase purposes only.">© 2026 حمد فلاح الفهد — بيانات تجريبية بالكامل، لأغراض العرض المهني فقط.</span>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
