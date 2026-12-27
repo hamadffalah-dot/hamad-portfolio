@@ -37,7 +37,7 @@ window.HUB_DATA = (function(){
       id:"Teacher-"+String(n).padStart(2,"0"),
       present:true,
       lessonPlan:"verified",
-      media:["projector","whiteboard-kit"],
+      media:[{ar:"جهاز العرض",en:"Projector"},{ar:"أدوات السبورة",en:"Whiteboard kit"}],
       period:n
     };
   });
@@ -75,19 +75,19 @@ window.HUB_DATA = (function(){
   var FRAMEWORK_LABEL={moe:{ar:"منهج وزارة التربية الكويتية",en:"Kuwait MOE English"},ccss:{ar:"Common Core ELA",en:"Common Core ELA"},igcse:{ar:"IGCSE / EYFS / KS3 البريطاني",en:"British IGCSE-EYFS-KS3"}};
 
   var PACING=[
-    {week:1,grade:"Grade 6 — Unit 1",moe:"MOE-E6-U1.2",ccss:"RL.6.1 / W.6.3",igcse:"0510-R2",dictation:"Short vowels + high-frequency words",media:"Flashcards + audio",tier:"Tier1: picture cards · Tier2: core drill · Tier3: creative extension",followup:"done"},
-    {week:2,grade:"Grade 6 — Unit 1",moe:"MOE-E6-U1.3",ccss:"L.6.4 / RI.6.2",igcse:"0510-R3",dictation:"Consonant blends",media:"Interactive slides",tier:"Tier1: re-teach blends · Tier2: mixed set · Tier3: peer tutoring",followup:"done"},
-    {week:3,grade:"Grade 7 — Unit 2",moe:"MOE-E7-U2.1",ccss:"W.7.1",igcse:"0510-W1",dictation:"Silent letters",media:"Video clip + worksheet",tier:"Tier1: audio-paired drill · Tier2: timed quiz · Tier3: essay draft",followup:"pending"},
-    {week:4,grade:"Grade 8 — Unit 1",moe:"MOE-E8-U1.4",ccss:"RI.8.3",igcse:"0510-R4",dictation:"Compound words",media:"Whiteboard mind map",tier:"Tier1: guided reading · Tier2: independent reading · Tier3: literature circle",followup:"in-progress"},
-    {week:5,grade:"Grade 9 — Unit 2",moe:"MOE-E9-U2.2",ccss:"W.9-10.2",igcse:"0510-W2",dictation:"Homophones",media:"Google Slides",tier:"Tier1: sentence frames · Tier2: paragraph task · Tier3: argumentative essay",followup:"done"},
-    {week:6,grade:"Grade 10 — Unit 1",moe:"MOE-E10-U1.1",ccss:"RL.9-10.2",igcse:"0500-R1",dictation:"Academic vocabulary set 1",media:"Poetry audio recording",tier:"Tier1: glossary support · Tier2: theme analysis · Tier3: comparative essay",followup:"pending"}
+    {week:1,grade:{ar:"الصف السادس — الوحدة 1",en:"Grade 6 — Unit 1"},moe:"MOE-E6-U1.2",ccss:"RL.6.1 / W.6.3",igcse:"0510-R2",dictation:{ar:"الحركات القصيرة والكلمات الشائعة",en:"Short vowels + high-frequency words"},media:{ar:"بطاقات تعليمية + صوت",en:"Flashcards + audio"},tier:{ar:"الفئة 1: بطاقات مصوّرة · الفئة 2: تدريب أساسي · الفئة 3: امتداد إبداعي",en:"Tier 1: picture cards · Tier 2: core drill · Tier 3: creative extension"},followup:{ar:"مكتمل",en:"Done"}},
+    {week:2,grade:{ar:"الصف السادس — الوحدة 1",en:"Grade 6 — Unit 1"},moe:"MOE-E6-U1.3",ccss:"L.6.4 / RI.6.2",igcse:"0510-R3",dictation:{ar:"الأصوات الساكنة المدمجة",en:"Consonant blends"},media:{ar:"شرائح تفاعلية",en:"Interactive slides"},tier:{ar:"الفئة 1: إعادة تدريس الأصوات المدمجة · الفئة 2: تدريبات منوّعة · الفئة 3: تعليم الأقران",en:"Tier 1: re-teach blends · Tier 2: mixed set · Tier 3: peer tutoring"},followup:{ar:"مكتمل",en:"Done"}},
+    {week:3,grade:{ar:"الصف السابع — الوحدة 2",en:"Grade 7 — Unit 2"},moe:"MOE-E7-U2.1",ccss:"W.7.1",igcse:"0510-W1",dictation:{ar:"الحروف الصامتة",en:"Silent letters"},media:{ar:"مقطع مرئي + ورقة عمل",en:"Video clip + worksheet"},tier:{ar:"الفئة 1: تدريب مقترن بالصوت · الفئة 2: اختبار قصير موقوت · الفئة 3: مسوّدة مقال",en:"Tier 1: audio-paired drill · Tier 2: timed quiz · Tier 3: essay draft"},followup:{ar:"قيد الانتظار",en:"Pending"}},
+    {week:4,grade:{ar:"الصف الثامن — الوحدة 1",en:"Grade 8 — Unit 1"},moe:"MOE-E8-U1.4",ccss:"RI.8.3",igcse:"0510-R4",dictation:{ar:"الكلمات المركّبة",en:"Compound words"},media:{ar:"خريطة ذهنية على السبورة",en:"Whiteboard mind map"},tier:{ar:"الفئة 1: قراءة موجّهة · الفئة 2: قراءة مستقلة · الفئة 3: حلقة أدبية",en:"Tier 1: guided reading · Tier 2: independent reading · Tier 3: literature circle"},followup:{ar:"قيد التنفيذ",en:"In progress"}},
+    {week:5,grade:{ar:"الصف التاسع — الوحدة 2",en:"Grade 9 — Unit 2"},moe:"MOE-E9-U2.2",ccss:"W.9-10.2",igcse:"0510-W2",dictation:{ar:"الألفاظ المتجانسة (Homophones)",en:"Homophones"},media:{ar:"عروض Google التقديمية",en:"Google Slides"},tier:{ar:"الفئة 1: قوالب جمل · الفئة 2: كتابة فقرة · الفئة 3: مقال إقناعي",en:"Tier 1: sentence frames · Tier 2: paragraph task · Tier 3: argumentative essay"},followup:{ar:"مكتمل",en:"Done"}},
+    {week:6,grade:{ar:"الصف العاشر — الوحدة 1",en:"Grade 10 — Unit 1"},moe:"MOE-E10-U1.1",ccss:"RL.9-10.2",igcse:"0500-R1",dictation:{ar:"مجموعة المفردات الأكاديمية 1",en:"Academic vocabulary set 1"},media:{ar:"تسجيل صوتي لقصيدة",en:"Poetry audio recording"},tier:{ar:"الفئة 1: دعم بمسرد الكلمات · الفئة 2: تحليل الفكرة · الفئة 3: مقال مقارن",en:"Tier 1: glossary support · Tier 2: theme analysis · Tier 3: comparative essay"},followup:{ar:"قيد الانتظار",en:"Pending"}}
   ];
 
   var EXAM_MATRIX=[
-    {row:"vocab",ar:"المفردات والقواعد",en:"Vocabulary & Grammar",dictation:"✓ weekly",formative:"✓",mock:"✓",summative:"✓"},
-    {row:"grammar",ar:"القواعد التركيبية",en:"Sentence Grammar",dictation:"—",formative:"✓",mock:"✓",summative:"✓"},
-    {row:"reading",ar:"القراءة",en:"Reading",dictation:"—",formative:"✓",mock:"✓",summative:"✓"},
-    {row:"writing",ar:"الكتابة",en:"Writing",dictation:"—",formative:"✓",mock:"✓",summative:"✓"}
+    {row:"vocab",ar:"المفردات",en:"Vocabulary",dictation:{ar:"✓ أسبوعياً",en:"✓ weekly"},formative:"✓",mock:"✓",summative:"✓"},
+    {row:"grammar",ar:"القواعد",en:"Grammar",dictation:{ar:"—",en:"—"},formative:"✓",mock:"✓",summative:"✓"},
+    {row:"reading",ar:"القراءة",en:"Reading",dictation:{ar:"—",en:"—"},formative:"✓",mock:"✓",summative:"✓"},
+    {row:"writing",ar:"الكتابة",en:"Writing",dictation:{ar:"—",en:"—"},formative:"✓",mock:"✓",summative:"✓"}
   ];
 
   var SOP_CHECKLISTS=[
@@ -101,9 +101,9 @@ window.HUB_DATA = (function(){
     {id:"excel",ar:"دورة Excel المتمايزة شاملة معيار إخفاء الهوية",en:"Differentiated Excel Cycle incl. anonymization standard",
      items:[
       {ar:"إدخال الدرجات الأسبوعية في الورقة الخام",en:"Enter weekly scores in the raw data sheet"},
-      {ar:"التأكد من أن معرّفات المتعلمين مجهولة (Learner-NN) فقط",en:"Confirm learner identifiers are anonymized (Learner-NN) only"},
-      {ar:"مراجعة تصنيف الفئات التلقائي (IF) بعد كل تحديث",en:"Review the automatic (IF) tier classification after each update"},
-      {ar:"تحديث لوحة مؤشرات الأداء (COUNTIF)",en:"Refresh the KPI summary (COUNTIF)"}
+      {ar:"التأكد من أن معرّفات المتعلمين مجهولة (متعلم-⁠NN) فقط",en:"Confirm learner identifiers are anonymized (Learner-NN) only"},
+      {ar:"مراجعة معادلات التصنيف التلقائي في Excel بعد كل تحديث",en:"Review the automatic (IF) tier classification after each update"},
+      {ar:"تحديث لوحة مؤشرات الأداء في Excel",en:"Refresh the KPI summary (COUNTIF)"}
      ]},
     {id:"meeting",ar:"دورة الاجتماع الأسبوعي والتوجيه بالأقران",en:"Weekly Meeting & Coaching Cycle",
      items:[

@@ -22,6 +22,8 @@ function applyLang(l){
   document.querySelectorAll("[data-aria-ar]").forEach(function(e){
     e.setAttribute("aria-label", e.getAttribute("data-aria-" + l));
   });
+  document.title = l === "ar" ? "مركز قيادة قسم اللغة الإنجليزية والمناهج — حمد فلاح الفهد"
+    : "English Department & Curriculum Excellence Hub — Hamad Falah Al-Fahad";
   document.getElementById("langBtn").textContent = LANG_T[l].langBtn;
   var dark = document.documentElement.getAttribute("data-theme") === "dark";
   document.getElementById("themeBtn").textContent = dark ? LANG_T[l].themeOff : LANG_T[l].themeOn;
@@ -51,6 +53,8 @@ function initTheme(){
 }
 
 function t(obj){ return obj[cur]; }
+/* Coded IDs stay Learner-NN / Teacher-NN in data; only the Arabic display is localized. */
+function idLabel(id){ return cur === "ar" ? id.replace("Teacher", "معلم").replace("Learner", "متعلم") : id; }
 
 /* ======================================================================
    TAB 1 — Differentiated Excel Analytics
@@ -64,6 +68,7 @@ function currentLearners(){
 }
 function renderSkillFilterOptions(){
   var sel = document.getElementById("skillFilter");
+  var keep = sel.value;
   sel.innerHTML = "";
   var allOpt = document.createElement("option");
   allOpt.value = "all"; allOpt.textContent = cur === "ar" ? "كل المهارات" : "All skill areas";
@@ -73,6 +78,7 @@ function renderSkillFilterOptions(){
     o.value = sk; o.textContent = t(D.SKILL_LABEL[sk]);
     sel.appendChild(o);
   });
+  if (keep) sel.value = keep;
 }
 function renderKPIs(){
   var rows = currentLearners();
@@ -131,7 +137,7 @@ function toCSV(rows, headers){
   return lines.join("\r\n");
 }
 function downloadBlob(text, filename){
-  var blob = new Blob([text], { type: "text/csv;charset=utf-8;" });
+  var blob = new Blob(["\ufeff" + text], { type: "text/csv;charset=utf-8;" });
   var a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = filename;
@@ -140,9 +146,11 @@ function downloadBlob(text, filename){
 }
 function exportFilteredCsv(){
   var rows = currentLearners();
-  var headers = ["Learner ID","Stage","Reading","Writing","Dictation","Vocab","Listening","Average","Tier"];
+  var headers = cur === "ar"
+    ? ["معرّف المتعلم","المرحلة","القراءة","الكتابة","الإملاء","المفردات والقواعد","الاستماع والمحادثة","المتوسط","الفئة"]
+    : ["Learner ID","Stage","Reading","Writing","Dictation","Vocab","Listening","Average","Tier"];
   var data = rows.map(function(l){
-    return [l.id, l.stage, l.scores.reading, l.scores.writing, l.scores.dictation, l.scores.vocab, l.scores.listening, l.avg, l.tier];
+    return [idLabel(l.id), t(D.STAGE_LABEL[l.stage]), l.scores.reading, l.scores.writing, l.scores.dictation, l.scores.vocab, l.scores.listening, l.avg, l.tier];
   });
   downloadBlob(toCSV(data, headers), "differentiated-cohort-export.csv");
 }
@@ -155,24 +163,23 @@ var PLAN_STATES = ["verified","needs-revision","pending"];
 var PLAN_LABEL = {verified:{ar:"موثّقة",en:"Verified"}, "needs-revision":{ar:"تحتاج تعديل",en:"Needs Revision"}, pending:{ar:"قيد الانتظار",en:"Pending"}};
 function suggestSubstitute(forId){
   var present = rosterState.filter(function(tc){ return tc.present && tc.id !== forId; });
-  return present.length ? present[0].id : (cur === "ar" ? "لا يوجد متاح" : "None available");
+  return present.length ? idLabel(present[0].id) : (cur === "ar" ? "لا يوجد متاح" : "None available");
 }
 function renderRoster(){
   var body = document.getElementById("rosterBody");
   body.innerHTML = "";
   rosterState.forEach(function(tc){
-    var row = document.createElement("div");
-    row.className = "roster-row";
+    var row = document.createElement("tr");
     var sub = tc.present ? "—" : suggestSubstitute(tc.id);
     row.innerHTML =
-      "<div><b>" + tc.id + "</b></div>" +
-      "<div><label><input type='checkbox' data-attend='" + tc.id + "' " + (tc.present ? "checked" : "") + "> " +
-        (tc.present ? (cur==="ar"?"حاضر":"Present") : (cur==="ar"?"غائب":"Absent")) + "</label></div>" +
-      "<div><select data-plan='" + tc.id + "' aria-label='" + (cur==="ar"?"حالة خطة الدرس لـ":"Lesson plan status for ") + tc.id + "'>" + PLAN_STATES.map(function(p){
+      "<td><b>" + idLabel(tc.id) + "</b></td>" +
+      "<td><label><input type='checkbox' data-attend='" + tc.id + "' " + (tc.present ? "checked" : "") + "> " +
+        (tc.present ? (cur==="ar"?"حاضر":"Present") : (cur==="ar"?"غائب":"Absent")) + "</label></td>" +
+      "<td><select data-plan='" + tc.id + "' aria-label='" + (cur==="ar"?"حالة خطة الدرس لـ":"Lesson plan status for ") + idLabel(tc.id) + "'>" + PLAN_STATES.map(function(p){
         return "<option value='" + p + "'" + (p===tc.lessonPlan?" selected":"") + ">" + t(PLAN_LABEL[p]) + "</option>";
-      }).join("") + "</select></div>" +
-      "<div>" + tc.media.join(", ") + "</div>" +
-      "<div>" + sub + "</div>";
+      }).join("") + "</select></td>" +
+      "<td>" + tc.media.map(t).join(cur === "ar" ? "، " : ", ") + "</td>" +
+      "<td>" + sub + "</td>";
     body.appendChild(row);
   });
   body.querySelectorAll("[data-attend]").forEach(function(cb){
@@ -190,9 +197,12 @@ function renderRoster(){
   });
 }
 function exportRosterCsv(){
-  var headers = ["Teacher","Attendance","Lesson Plan","Media","Suggested Substitute"];
+  var headers = cur === "ar"
+    ? ["المعلّم","الحضور","خطة الدرس","جاهزية الوسائط","البديل المقترح"]
+    : ["Teacher","Attendance","Lesson Plan","Media","Suggested Substitute"];
   var data = rosterState.map(function(tc){
-    return [tc.id, tc.present?"Present":"Absent", tc.lessonPlan, tc.media.join(" | "), tc.present?"—":suggestSubstitute(tc.id)];
+    return [idLabel(tc.id), tc.present ? (cur === "ar" ? "حاضر" : "Present") : (cur === "ar" ? "غائب" : "Absent"),
+      t(PLAN_LABEL[tc.lessonPlan]), tc.media.map(t).join(" | "), tc.present ? "—" : suggestSubstitute(tc.id)];
   });
   downloadBlob(toCSV(data, headers), "daily-attendance-export.csv");
 }
@@ -237,12 +247,14 @@ function generateFeedback(){
    ====================================================================== */
 function renderFrameworkOptions(){
   var sel = document.getElementById("frameworkSelect");
+  var keep = sel.value;
   sel.innerHTML = "";
   D.FRAMEWORKS.forEach(function(fw){
     var o = document.createElement("option");
     o.value = fw; o.textContent = t(D.FRAMEWORK_LABEL[fw]);
     sel.appendChild(o);
   });
+  if (keep) sel.value = keep;
 }
 function renderPacing(){
   var fw = document.getElementById("frameworkSelect").value;
@@ -250,12 +262,12 @@ function renderPacing(){
   var body = document.getElementById("pacingBody");
   body.innerHTML = "";
   D.PACING.filter(function(row){
-    var hay = (row.grade + " " + row.week).toLowerCase();
+    var hay = [row.week, row.grade.ar, row.grade.en, row.dictation.ar, row.dictation.en, row.tier.ar, row.tier.en].join(" ").toLowerCase();
     return hay.indexOf(q) !== -1;
   }).forEach(function(row){
     var tr = document.createElement("tr");
-    tr.innerHTML = "<td>" + row.week + "</td><td>" + row.grade + "</td><td>" + row[fw] + "</td><td>" + row.dictation +
-      "</td><td>" + row.media + "</td><td>" + row.tier + "</td><td>" + row.followup + "</td>";
+    tr.innerHTML = "<td>" + row.week + "</td><td>" + t(row.grade) + "</td><td><bdi>" + row[fw] + "</bdi></td><td>" + t(row.dictation) +
+      "</td><td>" + t(row.media) + "</td><td>" + t(row.tier) + "</td><td>" + t(row.followup) + "</td>";
     body.appendChild(tr);
   });
 }
@@ -264,7 +276,7 @@ function renderExamMatrix(){
   body.innerHTML = "";
   D.EXAM_MATRIX.forEach(function(row){
     var tr = document.createElement("tr");
-    tr.innerHTML = "<td>" + t({ar:row.ar,en:row.en}) + "</td><td>" + row.dictation + "</td><td>" + row.formative + "</td><td>" + row.mock + "</td><td>" + row.summative + "</td>";
+    tr.innerHTML = "<td>" + t({ar:row.ar,en:row.en}) + "</td><td>" + t(row.dictation) + "</td><td>" + row.formative + "</td><td>" + row.mock + "</td><td>" + row.summative + "</td>";
     body.appendChild(tr);
   });
 }
@@ -273,8 +285,8 @@ function renderExamMatrix(){
    TAB 4 — Evidence gallery
    ====================================================================== */
 var GALLERY = [
-  {cat:"ela", ar_tag:"أمريكي ثانوي ELA", en_tag:"American High School ELA",
-   ar_h:"The Road Not Taken — تحليل مقارن مع الشعر العربي", en_h:"The Road Not Taken — a Comparative Note with Arabic Poetry",
+  {cat:"ela", ar_tag:"الأدب في الثانوية الأمريكية", en_tag:"American High School ELA",
+   ar_h:"«الطريق الذي لم يُسلك» — تحليل مقارن مع الشعر العربي", en_h:"The Road Not Taken — a Comparative Note with Arabic Poetry",
    ar_p:"نموذج تحليل أدبي مقارن للصفوف 10–12 بأسلوب معايير Common Core، يقارن أسلوبياً (دون اقتباس الأبيات) قصيدة روبرت فروست مع إيليا أبو ماضي والمتنبي وأحمد شوقي وحسان بن ثابت.",
    en_p:"Comparative literature analysis model (Grades 10–12, Common Core ELA style), comparing style (no verses quoted) between Robert Frost and Elia Abu Madi, Al-Mutanabbi, Ahmad Shawqi and Hassan ibn Thabit.",
    href:"../15-smart-literature-studio/"},
@@ -289,7 +301,7 @@ var GALLERY = [
    href:"../18-professional-library/"},
   {cat:"curriculum", ar_tag:"مناهج ومذكرات", en_tag:"Curriculum & Booklets",
    ar_h:"سلسلة الحمد الذكية", en_h:"Al-Hamad Smart Guide Series",
-   ar_p:"مذكرة Smart كاملة للصف السادس مع خرائط ذهنية — عيّنة من السلسلة.", en_p:"A full Smart Booklet for Grade 6 with mind maps — a sample from the series.",
+   ar_p:"مذكرة ذكية كاملة للصف السادس مع خرائط ذهنية — عيّنة من السلسلة.", en_p:"A full Smart Booklet for Grade 6 with mind maps — a sample from the series.",
    href:"../19-smart-booklet-mindmaps/"},
   {cat:"coaching", ar_tag:"توجيه بالأقران", en_tag:"Peer Coaching",
    ar_h:"ورشة التوجيه بالأقران (القراءة)", en_h:"Reading Peer-Coaching Showcase",
@@ -298,11 +310,12 @@ var GALLERY = [
   {cat:"exams", ar_tag:"اختبارات دولية", en_tag:"International Exams",
    ar_h:"تدريب IGCSE / TOEFL / DET التفاعلي", en_h:"Interactive IGCSE / TOEFL / DET Practice",
    ar_p:"ثلاث أدوات تدريب تفاعلية بتصحيح فوري للتقييمات الدولية الثلاثة.", en_p:"Three interactive practice tools with instant correction for the three international assessments.",
-   href:"../09-igcse-practice/"}
+   href:"../09-igcse-practice/",
+   links:[["IGCSE","../09-igcse-practice/"],["TOEFL","../10-toefl-practice/"],["DET","../11-det-practice/"]]}
 ];
 var galleryFilter = "all";
 function renderGalleryFilters(){
-  var cats = [["all",{ar:"الكل",en:"All"}],["ela",{ar:"أمريكي ثانوي ELA",en:"American High School ELA"}],
+  var cats = [["all",{ar:"الكل",en:"All"}],["ela",{ar:"الأدب في الثانوية الأمريكية",en:"American High School ELA"}],
     ["visual",{ar:"وسائل بصرية",en:"Visual Aids/PPT/HTML"}],["activities",{ar:"أنشطة مدرسية",en:"School Activities"}],
     ["curriculum",{ar:"مناهج ومذكرات",en:"Curriculum & Booklets"}],["exams",{ar:"اختبارات دولية",en:"International Exams"}]];
   var bar = document.getElementById("galleryFilters");
@@ -323,7 +336,9 @@ function renderGallery(){
     div.className = "card";
     div.innerHTML = "<span class='tag'>" + (cur==="ar"?g.ar_tag:g.en_tag) + "</span>" +
       "<h3>" + (cur==="ar"?g.ar_h:g.en_h) + "</h3><p>" + (cur==="ar"?g.ar_p:g.en_p) + "</p>" +
-      "<a href='" + g.href + "'>" + (cur==="ar"?"عرض":"View") + " ⟶</a>";
+      "<div class='card-links'>" + (g.links || [[cur==="ar"?"عرض":"View", g.href]]).map(function(l){
+        return "<a href='" + l[1] + "'>" + l[0] + (cur==="ar"?" ⟵":" ⟶") + "</a>";
+      }).join("") + "</div>";
     grid.appendChild(div);
   });
 }
@@ -403,9 +418,12 @@ document.addEventListener("DOMContentLoaded", function(){
   document.getElementById("sopPrintBtn").addEventListener("click", function(){ window.print(); });
 
   initLang(); // calls renderAll() internally
+  void document.body.offsetHeight; // start the needed font loads before fonts.ready
 
   // Final language/theme/content are set synchronously above; reveal now so
   // the ar->en text/dir swap never happens on a visible, already-painted frame.
-  document.documentElement.setAttribute("data-ready", "true");
+  function reveal(){ document.documentElement.setAttribute("data-ready", "true"); }
+  var fonts = document.fonts ? document.fonts.ready : Promise.resolve();
+  Promise.race([fonts, new Promise(function(r){ setTimeout(r, 1500); })]).then(reveal, reveal);
 });
 })();

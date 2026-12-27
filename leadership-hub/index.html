@@ -7,6 +7,8 @@
 <title>مركز قيادة قسم اللغة الإنجليزية والمناهج — حمد فلاح الفهد</title>
 <meta name="description" content="مركز تفاعلي يعرض شواهد عمل رئيس قسم ومنسّق مناهج ومعلّم أول ومدرّب تعليمي ومنسّق أكاديمي — بيانات تجريبية مجهولة الهوية بالكامل.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -18,17 +20,19 @@
   </a>
   <div class="spacer"></div>
   <div class="tools">
-    <button type="button" class="pill" id="langBtn" aria-label="تغيير اللغة">English</button>
+    <button type="button" class="pill" id="langBtn" aria-label="تغيير اللغة" data-aria-ar="تغيير اللغة" data-aria-en="Change language">English</button>
     <button type="button" class="pill" id="themeBtn" data-ar="الوضع الداكن" data-en="Dark mode">الوضع الداكن</button>
     <a class="pill back" href="../index.html" data-ar="⟵ العودة إلى الملف" data-en="⟶ Back to Portfolio">⟵ العودة إلى الملف</a>
   </div>
 </header>
 
+<h1 class="id-strip" data-ar="الأستاذ حمد فلاح الفهد — معلم لغة إنجليزية أول (معلم أ) | خبرة رئاسة قسم بالإنابة" data-en="Hamad Falah Al-Fahad — Senior English Educator (Teacher A) | Acting HOD Experience">الأستاذ حمد فلاح الفهد — معلم لغة إنجليزية أول (معلم أ) | خبرة رئاسة قسم بالإنابة</h1>
+
 <div class="legal-badge">
   <p data-ar="نموذج تجريبي مجهول الهوية — بدون أي أسماء حقيقية لمعلمين أو متعلمين (متوافق مع الخصوصية والسلامة)" data-en="Anonymized Demonstration Model — Zero Real Teacher or Learner Identities (Privacy &amp; Safeguarding Compliant)">نموذج تجريبي مجهول الهوية — بدون أي أسماء حقيقية لمعلمين أو متعلمين (متوافق مع الخصوصية والسلامة)</p>
 </div>
 
-<nav class="nav-strip" aria-label="الانتقال السريع حسب الدور">
+<nav class="nav-strip" aria-label="الانتقال السريع حسب الدور" data-aria-ar="الانتقال السريع حسب الدور" data-aria-en="Quick role navigator">
   <a href="#hod" data-ar="رئيس القسم" data-en="HOD">رئيس القسم</a>
   <a href="#curriculum" data-ar="منسّق مناهج" data-en="Curriculum Coordinator">منسّق مناهج</a>
   <a href="#teaching" data-ar="معلّم أول" data-en="Senior English Teacher">معلّم أول</a>
@@ -41,16 +45,16 @@
   <!-- ===== Tab 1: Differentiated Excel Analytics ===== -->
   <section class="hub-section" id="excel-analytics">
     <h2 data-ar="التحليلات المتمايزة (Excel)" data-en="Differentiated Excel Analytics">التحليلات المتمايزة (Excel)</h2>
-    <p class="lede" data-ar="لوحة حيّة مبنية على بيانات تجريبية مجهولة الهوية (Learner-01 إلى Learner-30) تحاكي أسلوب حمد اليومي في تصنيف المتعلمين وبناء خطط علاجية وإثرائية." data-en="A live dashboard built on anonymized demo data (Learner-01 to Learner-30) mirroring Hamad's day-to-day method for tiering learners and building remedial/enrichment plans.">لوحة حيّة مبنية على بيانات تجريبية مجهولة الهوية (Learner-01 إلى Learner-30) تحاكي أسلوب حمد اليومي في تصنيف المتعلمين وبناء خطط علاجية وإثرائية.</p>
+    <p class="lede" data-ar="لوحة حيّة مبنية على بيانات تجريبية مجهولة الهوية (متعلم-⁠01 إلى متعلم-⁠30) تحاكي أسلوب حمد اليومي في تصنيف المتعلمين وبناء خطط علاجية وإثرائية." data-en="A live dashboard built on anonymized demo data (Learner-01 to Learner-30) mirroring Hamad's day-to-day method for tiering learners and building remedial/enrichment plans.">لوحة حيّة مبنية على بيانات تجريبية مجهولة الهوية (متعلم-⁠01 إلى متعلم-⁠30) تحاكي أسلوب حمد اليومي في تصنيف المتعلمين وبناء خطط علاجية وإثرائية.</p>
 
     <div class="controls">
-      <select id="stageFilter" aria-label="المرحلة الدراسية">
+      <select id="stageFilter" aria-label="المرحلة الدراسية" data-aria-ar="المرحلة الدراسية" data-aria-en="School stage">
         <option value="primary" data-ar="ابتدائي 3-5" data-en="Primary 3-5">ابتدائي 3-5</option>
         <option value="intermediate" data-ar="متوسط 6-9" data-en="Intermediate 6-9">متوسط 6-9</option>
         <option value="secondary" data-ar="ثانوي 10-12" data-en="Secondary 10-12">ثانوي 10-12</option>
       </select>
-      <select id="skillFilter" aria-label="مجال المهارة"></select>
-      <select id="tierFilter" aria-label="فئة التمكن">
+      <select id="skillFilter" aria-label="مجال المهارة" data-aria-ar="مجال المهارة" data-aria-en="Skill area"></select>
+      <select id="tierFilter" aria-label="فئة التمكن" data-aria-ar="فئة التمكن" data-aria-en="Mastery tier">
         <option value="all" data-ar="كل الفئات" data-en="All tiers">كل الفئات</option>
         <option value="1" data-ar="الفئة 1 — علاجي" data-en="Tier 1 — Struggling">الفئة 1 — علاجي</option>
         <option value="2" data-ar="الفئة 2 — أساسي" data-en="Tier 2 — On-Track">الفئة 2 — أساسي</option>
@@ -63,14 +67,14 @@
 
     <div class="card mt-16">
       <p class="label-strong" data-ar="توزيع المهارات (متوسط الدرجات)" data-en="Skill Distribution (average score)">توزيع المهارات (متوسط الدرجات)</p>
-      <div class="bar-chart" id="skillChart" role="img" aria-label="Skill distribution bar chart"></div>
+      <div class="bar-chart" id="skillChart" role="img" aria-label="مخطط توزيع المهارات" data-aria-ar="مخطط توزيع المهارات" data-aria-en="Skill distribution bar chart"></div>
     </div>
 
     <div class="card mt-16" id="tierPlanCard"></div>
 
     <div class="controls mt-16">
-      <a class="btn" href="templates/Differentiated_Student_Skills_Remediation_Enrichment_Template.xlsx" download data-ar="⬇ تحميل قالب التصنيف المتمايز (Excel)" data-en="⬇ Download Differentiated Tiering Template (Excel)">⬇ تحميل قالب التصنيف المتمايز (Excel)</a>
-      <a class="btn ghost" href="templates/Daily_Teacher_Attendance_Substitution_LessonPrep_Template.xlsx" download data-ar="⬇ تحميل قالب الحضور اليومي (Excel)" data-en="⬇ Download Daily Attendance Template (Excel)">⬇ تحميل قالب الحضور اليومي (Excel)</a>
+      <a class="btn tpl" href="templates/Differentiated_Student_Skills_Remediation_Enrichment_Template.xlsx" download data-ar="⬇ تحميل قالب التصنيف المتمايز (Excel)" data-en="⬇ Download Differentiated Tiering Template (Excel)">⬇ تحميل قالب التصنيف المتمايز (Excel)</a>
+      <a class="btn tpl ghost" href="templates/Daily_Teacher_Attendance_Substitution_LessonPrep_Template.xlsx" download data-ar="⬇ تحميل قالب الحضور اليومي (Excel)" data-en="⬇ Download Daily Attendance Template (Excel)">⬇ تحميل قالب الحضور اليومي (Excel)</a>
     </div>
   </section>
 
@@ -79,14 +83,19 @@
     <h2 data-ar="سجل الحضور والتغطية والتحقق من خطط الدروس" data-en="Daily Teacher Attendance, Substitution &amp; Lesson-Plan Log">سجل الحضور والتغطية والتحقق من خطط الدروس</h2>
     <p class="lede" data-ar="أدوار رئيس القسم اليومية: تتبّع حضور 6 معلمين، اقتراح بديل تلقائي عند الغياب، والتحقق من خطط الدروس وجاهزية الوسائط." data-en="The HOD's daily duties: tracking attendance for 6 teachers, auto-suggesting a substitute on absence, and verifying lesson plans and media readiness.">أدوار رئيس القسم اليومية: تتبّع حضور 6 معلمين، اقتراح بديل تلقائي عند الغياب، والتحقق من خطط الدروس وجاهزية الوسائط.</p>
     <div class="card">
-      <div class="roster-row roster-head">
-        <div data-ar="المعلّم" data-en="Teacher">المعلّم</div>
-        <div data-ar="الحضور" data-en="Attendance">الحضور</div>
-        <div data-ar="خطة الدرس" data-en="Lesson Plan">خطة الدرس</div>
-        <div data-ar="جاهزية الوسائط" data-en="Media Readiness">جاهزية الوسائط</div>
-        <div data-ar="البديل المقترح" data-en="Suggested Substitute">البديل المقترح</div>
+      <p class="swipe-hint" data-ar="← اسحب أفقياً لعرض الجدول كاملاً" data-en="Swipe horizontally to view full table →">← اسحب أفقياً لعرض الجدول كاملاً</p>
+    <div class="table-wrap">
+        <table id="rosterTable">
+          <thead><tr>
+            <th scope="col" data-ar="المعلّم" data-en="Teacher">المعلّم</th>
+            <th scope="col" data-ar="الحضور" data-en="Attendance">الحضور</th>
+            <th scope="col" data-ar="خطة الدرس" data-en="Lesson Plan">خطة الدرس</th>
+            <th scope="col" data-ar="جاهزية الوسائط" data-en="Media Readiness">جاهزية الوسائط</th>
+            <th scope="col" data-ar="البديل المقترح" data-en="Suggested Substitute">البديل المقترح</th>
+          </tr></thead>
+          <tbody id="rosterBody"></tbody>
+        </table>
       </div>
-      <div id="rosterBody"></div>
       <div class="controls mt-14">
         <button class="btn ghost" id="rosterCsvBtn" data-ar="تصدير CSV" data-en="Export CSV">تصدير CSV</button>
         <button class="btn ghost" id="rosterPrintBtn" data-ar="طباعة" data-en="Print">طباعة</button>
@@ -119,10 +128,11 @@
     <p class="lede" data-ar="محاذاة أسبوعية قابلة للتبديل بين ثلاثة أطر مرجعية، مع جدول توزيع زمني ومصفوفة تأليف امتحانات." data-en="Weekly alignment switchable across three reference frameworks, with a pacing table and an exam-authoring matrix.">محاذاة أسبوعية قابلة للتبديل بين ثلاثة أطر مرجعية، مع جدول توزيع زمني ومصفوفة تأليف امتحانات.</p>
 
     <div class="controls">
-      <select id="frameworkSelect" aria-label="الإطار المرجعي"></select>
+      <select id="frameworkSelect" aria-label="الإطار المرجعي" data-aria-ar="الإطار المرجعي" data-aria-en="Framework"></select>
       <input type="search" id="pacingSearch" placeholder="بحث بالصف أو الكلمة المفتاحية…" data-ar-ph="بحث بالصف أو الكلمة المفتاحية…" data-en-ph="Search by grade or keyword…">
     </div>
 
+    <p class="swipe-hint" data-ar="← اسحب أفقياً لعرض الجدول كاملاً" data-en="Swipe horizontally to view full table →">← اسحب أفقياً لعرض الجدول كاملاً</p>
     <div class="table-wrap">
       <table id="pacingTable">
         <caption data-ar="جدول التوزيع الزمني الأسبوعي" data-en="Weekly Pacing Table">جدول التوزيع الزمني الأسبوعي</caption>
@@ -139,8 +149,10 @@
       </table>
     </div>
 
-    <div class="table-wrap mt-20">
-      <table>
+    <div class="mt-20"></div>
+    <p class="swipe-hint" data-ar="← اسحب أفقياً لعرض الجدول كاملاً" data-en="Swipe horizontally to view full table →">← اسحب أفقياً لعرض الجدول كاملاً</p>
+    <div class="table-wrap">
+      <table id="examTable">
         <caption data-ar="مصفوفة تأليف الامتحانات" data-en="Exam-Authoring Matrix">مصفوفة تأليف الامتحانات</caption>
         <thead><tr>
           <th data-ar="المجال" data-en="Area">المجال</th>
