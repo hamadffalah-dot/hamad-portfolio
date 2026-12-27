@@ -98,7 +98,7 @@ window.HUB_DATA = (function(){
       {ar:"التحقق من رفع خطة الدرس لكل حصة",en:"Verify the lesson plan is uploaded for every period"},
       {ar:"تأكيد جاهزية الوسائط (عرض/سبورة/صوت)",en:"Confirm media readiness (projector/board/audio)"}
      ]},
-    {id:"excel",ar:"دورة Excel التفاضلية شاملة معيار إخفاء الهوية",en:"Differentiated Excel Cycle incl. anonymization standard",
+    {id:"excel",ar:"دورة Excel المتمايزة شاملة معيار إخفاء الهوية",en:"Differentiated Excel Cycle incl. anonymization standard",
      items:[
       {ar:"إدخال الدرجات الأسبوعية في الورقة الخام",en:"Enter weekly scores in the raw data sheet"},
       {ar:"التأكد من أن معرّفات المتعلمين مجهولة (Learner-NN) فقط",en:"Confirm learner identifiers are anonymized (Learner-NN) only"},
