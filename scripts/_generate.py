@@ -49,6 +49,12 @@ def build_student_workbook(path):
         tier.cell(row=r, column=2, value=f"=AVERAGE('Raw Data'!B{r}:F{r})")
         tier.cell(row=r, column=3,
                    value=f'=IF(B{r}<60,"Tier 1 - Struggling",IF(B{r}<82,"Tier 2 - On-Track","Tier 3 - Elite"))')
+    # Helper columns: running number of each Tier 1 / Tier 3 learner (drives the two plan sheets)
+    tier["D1"] = "Tier 1 #"; tier["E1"] = "Tier 3 #"
+    tier["D1"].font = Font(bold=True); tier["E1"].font = Font(bold=True)
+    for r in range(2, n_learners + 2):
+        tier.cell(row=r, column=4, value=f'=IF(C{r}="Tier 1 - Struggling",COUNTIF(C$2:C{r},C{r}),"")')
+        tier.cell(row=r, column=5, value=f'=IF(C{r}="Tier 3 - Elite",COUNTIF(C$2:C{r},C{r}),"")')
     for i, w in enumerate([14, 14, 20], start=1):
         tier.column_dimensions[get_column_letter(i)].width = w
 
@@ -65,35 +71,30 @@ def build_student_workbook(path):
     kpi.column_dimensions["A"].width = 28
     kpi.column_dimensions["B"].width = 14
 
-    # --- Remedial Plan sheet ---
-    rem = wb.create_sheet("Remedial Plan (Tier 1)")
-    rem.append(["Learner ID", "Weakest Skill Area", "Remedial Action", "Review Cadence"])
-    for c in rem[1]:
-        c.font = Font(bold=True)
-    for r in range(2, last + 1):
-        rem.cell(row=r, column=1, value=f"='Tier Classification'!A{r}")
-        rem.cell(row=r, column=2, value=(
-            f"=INDEX('Raw Data'!B1:F1,MATCH(MIN('Raw Data'!B{r}:F{r}),'Raw Data'!B{r}:F{r},0))"
-        ))
-        rem.cell(row=r, column=3, value="Daily 10-min dictation drill + picture vocabulary cards")
-        rem.cell(row=r, column=4, value="Weekly")
-    for i, w in enumerate([14, 22, 42, 14], start=1):
-        rem.column_dimensions[get_column_letter(i)].width = w
-
-    # --- Elite Enrichment sheet ---
-    elite = wb.create_sheet("Elite Enrichment (Tier 3)")
-    elite.append(["Learner ID", "Strongest Skill Area", "Enrichment Action", "Review Cadence"])
-    for c in elite[1]:
-        c.font = Font(bold=True)
-    for r in range(2, last + 1):
-        elite.cell(row=r, column=1, value=f"='Tier Classification'!A{r}")
-        elite.cell(row=r, column=2, value=(
-            f"=INDEX('Raw Data'!B1:F1,MATCH(MAX('Raw Data'!B{r}:F{r}),'Raw Data'!B{r}:F{r},0))"
-        ))
-        elite.cell(row=r, column=3, value="Above-grade-level reading + peer-tutoring assignment")
-        elite.cell(row=r, column=4, value="Bi-weekly")
-    for i, w in enumerate([14, 22, 42, 14], start=1):
-        elite.column_dimensions[get_column_letter(i)].width = w
+    # --- Remedial / Enrichment sheets: list only that tier's learners ---
+    # Plain INDEX/MATCH/IFERROR (no dynamic arrays), so any Excel 2007+ can calculate them.
+    scores = f"'Raw Data'!$B$2:$F${last}"
+    for title, skill_head, action_head, col, pick, action, cadence in [
+        ("Remedial Plan (Tier 1)", "Weakest Skill Area", "Remedial Action", "D", "MIN",
+         "Daily 10-min dictation drill + picture vocabulary cards", "Weekly"),
+        ("Elite Enrichment (Tier 3)", "Strongest Skill Area", "Enrichment Action", "E", "MAX",
+         "Above-grade-level reading + peer-tutoring assignment", "Bi-weekly"),
+    ]:
+        ws = wb.create_sheet(title)
+        ws.append(["Learner ID", skill_head, action_head, "Review Cadence"])
+        for c in ws[1]:
+            c.font = Font(bold=True)
+        for r in range(2, last + 1):
+            ws.cell(row=r, column=1, value=(
+                f"=IFERROR(INDEX('Tier Classification'!$A$2:$A${last},"
+                f"MATCH(ROW()-1,'Tier Classification'!${col}$2:${col}${last},0)),\"\")"))
+            row_of = f"INDEX({scores},MATCH(A{r},'Raw Data'!$A$2:$A${last},0),0)"
+            ws.cell(row=r, column=2, value=(
+                f"=IF(A{r}=\"\",\"\",INDEX('Raw Data'!$B$1:$F$1,MATCH({pick}({row_of}),{row_of},0)))"))
+            ws.cell(row=r, column=3, value=f'=IF(A{r}="","","{action}")')
+            ws.cell(row=r, column=4, value=f'=IF(A{r}="","","{cadence}")')
+        for i, w in enumerate([14, 22, 56, 16], start=1):
+            ws.column_dimensions[get_column_letter(i)].width = w
 
     # --- Differentiated Practice Bank sheet ---
     bank = wb.create_sheet("Differentiated Practice Bank")
