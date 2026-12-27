@@ -119,15 +119,142 @@ test('both .xlsx template links resolve', async ({ page }) => {
   }
 });
 
-test('zero console errors on hub load', async ({ page }) => {
+test('zero console errors and no third-party requests on hub load', async ({ page }) => {
   const errors = [];
+  const external = [];
   page.on('console', (msg) => { if (msg.type() === 'error') errors.push(msg.text()); });
-  // Google Fonts CSS is blocked by this sandbox's network allowlist (not reachable
-  // from the test runner at all); a failed cross-origin font fetch is excluded here
-  // because it is a sandbox network restriction, not a page bug.
-  page.on('requestfailed', () => {});
+  page.on('request', (r) => { if (!r.url().startsWith('http://localhost')) external.push(r.url()); });
   await page.goto('/leadership-hub/index.html');
   await page.waitForTimeout(500);
-  const realErrors = errors.filter((e) => !/fonts\.googleapis\.com|ERR_TUNNEL_CONNECTION_FAILED/.test(e));
-  expect(realErrors).toEqual([]);
+  expect(errors).toEqual([]);
+  expect(external).toEqual([]);
+});
+
+for (const lang of ['ar', 'en']) {
+  test(`tables stay real tables and scroll inside their wrapper at 360px (${lang})`, async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto(`/leadership-hub/index.html?lang=${lang}`);
+    await page.waitForSelector('html[data-ready]');
+    const r = await page.evaluate(() => ({
+      page: document.documentElement.scrollWidth <= window.innerWidth,
+      tables: [...document.querySelectorAll('table')].map((t) => ({
+        head: new Set([...t.querySelectorAll('th')].map((c) => Math.round(c.getBoundingClientRect().top))).size,
+        display: getComputedStyle(t.querySelector('tbody tr')).display,
+        wrap: getComputedStyle(t.parentElement).overflowX,
+      })),
+      fonts: [...document.fonts].filter((f) => f.status === 'loaded').length,
+    }));
+    expect(r.page).toBe(true);
+    expect(r.tables).toHaveLength(3);
+    for (const t of r.tables) expect(t).toEqual({ head: 1, display: 'table-row', wrap: 'auto' });
+    expect(r.fonts).toBeGreaterThan(0);
+  });
+}
+
+async function open(page, lang, theme, width) {
+  await page.setViewportSize({ width, height: 900 });
+  await page.addInitScript((th) => localStorage.setItem('hf-theme', th), theme);
+  await page.goto(`/leadership-hub/index.html?lang=${lang}`);
+  await page.waitForSelector('html[data-ready]');
+}
+
+for (const width of [360, 768, 1440]) for (const lang of ['ar', 'en']) for (const theme of ['light', 'dark']) {
+  test(`visual audit ${width} ${lang} ${theme}`, async ({ page }) => {
+    await open(page, lang, theme, width);
+    await expect(page.locator('h1.id-strip')).toBeVisible();
+    await expect(page.locator('h1.id-strip')).toContainText(lang === 'ar' ? 'حمد فلاح الفهد' : 'Hamad Falah Al-Fahad');
+    const r = await page.evaluate(() => {
+      const rgb = (s) => s.match(/[\d.]+/g).map(Number);
+      const lum = (c) => c.slice(0, 3).map((v) => v / 255).map((v) => v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)
+        .reduce((a, v, i) => a + v * [0.2126, 0.7152, 0.0722][i], 0);
+      const bgOf = (el) => {
+        for (; el; el = el.parentElement) {
+          const cs = getComputedStyle(el);
+          // gradient bar: audit against its lighter stop
+          if (cs.backgroundImage.startsWith('linear-gradient')) return rgb(cs.backgroundImage.match(/rgb\([^)]*\)/g).pop());
+          const c = rgb(cs.backgroundColor);
+          if (c.length === 3 || c[3] > 0.5) return c;
+        }
+        return [255, 255, 255];
+      };
+      const low = [];
+      for (const el of document.querySelectorAll('body *')) {
+        const own = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) || el.matches('select,input[type=search]');
+        if (!own || !el.getClientRects().length || el.matches('option')) continue;
+        const cs = getComputedStyle(el);
+        const [a, b] = [lum(rgb(cs.color)), lum(bgOf(el))].sort((x, y) => y - x);
+        const ratio = (a + 0.05) / (b + 0.05);
+        const large = parseFloat(cs.fontSize) >= 24 || (parseFloat(cs.fontSize) >= 18.66 && +cs.fontWeight >= 700);
+        if (ratio < (large ? 3 : 4.5)) low.push(`${el.tagName}.${el.className} "${el.textContent.slice(0, 20)}" ${ratio.toFixed(2)}`);
+      }
+      return {
+        low,
+        overflow: document.documentElement.scrollWidth > window.innerWidth,
+        clipped: [...document.querySelectorAll('th,td,.progress-pill,.tag')].filter((e) => e.scrollWidth > e.clientWidth + 1 && e.clientWidth).map((e) => e.textContent),
+        pills: [...document.querySelectorAll('.progress-pill')].map((e) => e.getBoundingClientRect().height),
+        font: getComputedStyle(document.body).fontFamily,
+        loaded: [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/"/g, '')),
+      };
+    });
+    expect(r.low).toEqual([]);
+    expect(r.overflow).toBe(false);
+    expect(r.clipped).toEqual([]);
+    for (const h of r.pills) expect(h).toBeLessThanOrEqual(26);
+    expect(r.font).toMatch(lang === 'ar' ? /^"IBM Plex Sans Arabic"/ : /^"Bricolage Grotesque"/);
+    expect(r.loaded).toContain('IBM Plex Sans Arabic');
+  });
+}
+
+test('Arabic mode has no leaked English and uses Arabic IDs', async ({ page }) => {
+  await open(page, 'ar', 'light', 360);
+  await page.locator('#rosterBody input[type=checkbox]').first().uncheck();
+  await page.click('#genFeedbackBtn');
+  let text = await page.evaluate(() => {
+    document.getElementById('langBtn').remove(); // shows "English" by design
+    return document.body.innerText;
+  });
+  // product, exam and framework names plus standard codes are kept on purpose
+  text = text.replace(/MOE-E\d+-U\d\.\d|Excel|CSV|Microsoft|Teams|M365|PowerPoint|HTML|Google|Common Core|ELA|IGCSE|EYFS|KS3|TOEFL|DET|Homophones|-\u2060?NN|L1/g, '');
+  expect(text.match(/[A-Za-z]{2,}/g)).toBeNull();
+  expect(text).toContain('معلم-02');
+});
+
+test('template downloads look like buttons', async ({ page }) => {
+  await open(page, 'ar', 'light', 360);
+  for (const a of await page.locator('a.btn.tpl').all()) {
+    expect((await a.boundingBox()).height).toBeGreaterThanOrEqual(44);
+    await expect(a).toHaveCSS('text-decoration-line', 'none');
+  }
+});
+
+test('every stage shows learners in all three tiers', async ({ page }) => {
+  await page.goto('/leadership-hub/index.html');
+  for (const stage of ['primary', 'intermediate', 'secondary']) {
+    await page.selectOption('#stageFilter', stage);
+    const counts = (await page.locator('#kpiRow .kpi b').allInnerTexts()).slice(2).map(Number);
+    expect(Math.min(...counts)).toBeGreaterThan(0);
+    expect(counts.reduce((a, b) => a + b)).toBe(10);
+  }
+});
+
+test('coaching filter, and rubric + report survive a language switch', async ({ page }) => {
+  await page.goto('/leadership-hub/?lang=en');
+  await page.evaluate(() => {
+    document.querySelector("#rubricCard input[value='1']").click();
+    document.getElementById('genFeedbackBtn').click();
+    document.getElementById('langBtn').click();
+  });
+  await expect(page.locator("#rubricCard input[value='1']").first()).toBeChecked();
+  await expect(page.locator('#feedbackOut')).toContainText('نقاط القوة');
+  await expect(page.locator('#galleryFilters button', { hasText: 'توجيه بالأقران' })).toHaveCount(1);
+});
+
+test('SOP works with blocked storage', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  await page.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked'); } }));
+  await page.goto('/leadership-hub/?lang=en');
+  await page.evaluate(() => { document.querySelector('input[data-sop-key]').click(); document.getElementById('langBtn').click(); });
+  await expect(page.locator('input[data-sop-key]').first()).toBeChecked();
+  expect(errors).toEqual([]);
 });
