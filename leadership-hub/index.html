@@ -3,18 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <title>مركز قيادة قسم اللغة الإنجليزية والمناهج — حمد فلاح الفهد</title>
 <meta name="description" content="مركز تفاعلي يعرض شواهد عمل رئيس قسم ومنسّق مناهج ومعلّم أول ومدرّب تعليمي ومنسّق أكاديمي — بيانات تجريبية مجهولة الهوية بالكامل.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Bricolage+Grotesque:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <header class="hub-bar">
-  <a class="brand" href="./" style="text-decoration:none;color:#fff" aria-label="مركز قيادة قسم اللغة الإنجليزية والمناهج — الصفحة الرئيسية" data-aria-ar="مركز قيادة قسم اللغة الإنجليزية والمناهج — الصفحة الرئيسية" data-aria-en="English Department &amp; Curriculum Excellence Hub — home">
+  <a class="brand" href="./" aria-label="مركز قيادة قسم اللغة الإنجليزية والمناهج — الصفحة الرئيسية" data-aria-ar="مركز قيادة قسم اللغة الإنجليزية والمناهج — الصفحة الرئيسية" data-aria-en="English Department &amp; Curriculum Excellence Hub — home">
     <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M6 10.5V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-5.5"/><path d="M21 8v6"/></svg>
     <span class="title" data-ar="مركز قيادة قسم اللغة الإنجليزية والمناهج" data-en="English Department &amp; Curriculum Excellence Hub">مركز قيادة قسم اللغة الإنجليزية والمناهج</span>
   </a>
@@ -42,7 +40,7 @@
 
   <!-- ===== Tab 1: Differentiated Excel Analytics ===== -->
   <section class="hub-section" id="excel-analytics">
-    <h2 data-ar="التحليلات التفاضلية (Excel)" data-en="Differentiated Excel Analytics">التحليلات التفاضلية (Excel)</h2>
+    <h2 data-ar="التحليلات المتمايزة (Excel)" data-en="Differentiated Excel Analytics">التحليلات المتمايزة (Excel)</h2>
     <p class="lede" data-ar="لوحة حيّة مبنية على بيانات تجريبية مجهولة الهوية (Learner-01 إلى Learner-30) تحاكي أسلوب حمد اليومي في تصنيف المتعلمين وبناء خطط علاجية وإثرائية." data-en="A live dashboard built on anonymized demo data (Learner-01 to Learner-30) mirroring Hamad's day-to-day method for tiering learners and building remedial/enrichment plans.">لوحة حيّة مبنية على بيانات تجريبية مجهولة الهوية (Learner-01 إلى Learner-30) تحاكي أسلوب حمد اليومي في تصنيف المتعلمين وبناء خطط علاجية وإثرائية.</p>
 
     <div class="controls">
@@ -63,15 +61,15 @@
 
     <div class="grid cols-5" id="kpiRow" role="list"></div>
 
-    <div class="card" style="margin-top:16px">
-      <p style="margin:0 0 8px;font-weight:700" data-ar="توزيع المهارات (متوسط الدرجات)" data-en="Skill Distribution (average score)">توزيع المهارات (متوسط الدرجات)</p>
+    <div class="card mt-16">
+      <p class="label-strong" data-ar="توزيع المهارات (متوسط الدرجات)" data-en="Skill Distribution (average score)">توزيع المهارات (متوسط الدرجات)</p>
       <div class="bar-chart" id="skillChart" role="img" aria-label="Skill distribution bar chart"></div>
     </div>
 
-    <div class="card" style="margin-top:16px" id="tierPlanCard"></div>
+    <div class="card mt-16" id="tierPlanCard"></div>
 
-    <div class="controls" style="margin-top:16px">
-      <a class="btn" href="templates/Differentiated_Student_Skills_Remediation_Enrichment_Template.xlsx" download data-ar="⬇ تحميل قالب التصنيف التفاضلي (Excel)" data-en="⬇ Download Differentiated Tiering Template (Excel)">⬇ تحميل قالب التصنيف التفاضلي (Excel)</a>
+    <div class="controls mt-16">
+      <a class="btn" href="templates/Differentiated_Student_Skills_Remediation_Enrichment_Template.xlsx" download data-ar="⬇ تحميل قالب التصنيف المتمايز (Excel)" data-en="⬇ Download Differentiated Tiering Template (Excel)">⬇ تحميل قالب التصنيف المتمايز (Excel)</a>
       <a class="btn ghost" href="templates/Daily_Teacher_Attendance_Substitution_LessonPrep_Template.xlsx" download data-ar="⬇ تحميل قالب الحضور اليومي (Excel)" data-en="⬇ Download Daily Attendance Template (Excel)">⬇ تحميل قالب الحضور اليومي (Excel)</a>
     </div>
   </section>
@@ -89,16 +87,16 @@
         <div data-ar="البديل المقترح" data-en="Suggested Substitute">البديل المقترح</div>
       </div>
       <div id="rosterBody"></div>
-      <div class="controls" style="margin-top:14px">
+      <div class="controls mt-14">
         <button class="btn ghost" id="rosterCsvBtn" data-ar="تصدير CSV" data-en="Export CSV">تصدير CSV</button>
         <button class="btn ghost" id="rosterPrintBtn" data-ar="طباعة" data-en="Print">طباعة</button>
       </div>
     </div>
 
-    <div class="card" style="margin-top:16px">
-      <p style="font-weight:700;margin:0 0 8px" data-ar="نموذج: الاجتماع الأسبوعي للقسم وورشة التوجيه بالأقران (القراءة)" data-en="Showcase: Weekly Department Meeting &amp; Reading Peer-Coaching">نموذج: الاجتماع الأسبوعي للقسم وورشة التوجيه بالأقران (القراءة)</p>
-      <p style="font-size:13px;color:var(--muted);margin:0 0 10px" data-ar="هذا نموذج توضيحي لأسلوب إدارة الاجتماعات — وليس سجلاً مباشراً." data-en="This is a descriptive model of the meeting format — not a live log.">هذا نموذج توضيحي لأسلوب إدارة الاجتماعات — وليس سجلاً مباشراً.</p>
-      <p data-ar="جدول الأعمال: (1) مراجعة نتائج الأسبوع عبر لوحة Excel التفاضلية، (2) عرض توجيهي قصير (15 د) حول تطبيق تصنيف بلوم في درس القراءة، (3) نمذجة حيّة لسؤال استنتاجي أمام الزملاء، (4) نقاش وتبادل ملاحظات. أبرز ما خرج به الفريق: استخدام سؤال 'الدليل من النص' قبل كل إجابة استنتاجية، وربط كل نشاط قراءة بمستوى واحد على الأقل من بلوم بشكل معلن للمتعلمين." data-en="Agenda: (1) review the week's results from the differentiated Excel dashboard, (2) a short (15 min) coaching demo on applying Bloom's taxonomy to a reading lesson, (3) a live model of an inferential question in front of colleagues, (4) discussion and feedback exchange. Key takeaway: require a 'evidence from the text' prompt before every inferential answer, and make each reading activity's Bloom's level explicit to learners.">جدول الأعمال: (1) مراجعة نتائج الأسبوع عبر لوحة Excel التفاضلية، (2) عرض توجيهي قصير (15 د) حول تطبيق تصنيف بلوم في درس القراءة، (3) نمذجة حيّة لسؤال استنتاجي أمام الزملاء، (4) نقاش وتبادل ملاحظات. أبرز ما خرج به الفريق: استخدام سؤال 'الدليل من النص' قبل كل إجابة استنتاجية، وربط كل نشاط قراءة بمستوى واحد على الأقل من بلوم بشكل معلن للمتعلمين.</p>
+    <div class="card mt-16">
+      <p class="label-strong" data-ar="نموذج: الاجتماع الأسبوعي للقسم وورشة التوجيه بالأقران (القراءة)" data-en="Showcase: Weekly Department Meeting &amp; Reading Peer-Coaching">نموذج: الاجتماع الأسبوعي للقسم وورشة التوجيه بالأقران (القراءة)</p>
+      <p class="note-muted" data-ar="هذا نموذج توضيحي لأسلوب إدارة الاجتماعات — وليس سجلاً مباشراً." data-en="This is a descriptive model of the meeting format — not a live log.">هذا نموذج توضيحي لأسلوب إدارة الاجتماعات — وليس سجلاً مباشراً.</p>
+      <p data-ar="جدول الأعمال: (1) مراجعة نتائج الأسبوع عبر لوحة Excel المتمايزة، (2) عرض توجيهي قصير (15 د) حول تطبيق تصنيف بلوم في درس القراءة، (3) نمذجة حيّة لسؤال استنتاجي أمام الزملاء، (4) نقاش وتبادل ملاحظات. أبرز ما خرج به الفريق: استخدام سؤال 'الدليل من النص' قبل كل إجابة استنتاجية، وربط كل نشاط قراءة بمستوى واحد على الأقل من بلوم بشكل معلن للمتعلمين." data-en="Agenda: (1) review the week's results from the differentiated Excel dashboard, (2) a short (15 min) coaching demo on applying Bloom's taxonomy to a reading lesson, (3) a live model of an inferential question in front of colleagues, (4) discussion and feedback exchange. Key takeaway: require a 'evidence from the text' prompt before every inferential answer, and make each reading activity's Bloom's level explicit to learners.">جدول الأعمال: (1) مراجعة نتائج الأسبوع عبر لوحة Excel المتمايزة، (2) عرض توجيهي قصير (15 د) حول تطبيق تصنيف بلوم في درس القراءة، (3) نمذجة حيّة لسؤال استنتاجي أمام الزملاء، (4) نقاش وتبادل ملاحظات. أبرز ما خرج به الفريق: استخدام سؤال 'الدليل من النص' قبل كل إجابة استنتاجية، وربط كل نشاط قراءة بمستوى واحد على الأقل من بلوم بشكل معلن للمتعلمين.</p>
     </div>
   </section>
 
@@ -107,7 +105,7 @@
     <h2 data-ar="أداة الملاحظة الصفية والتوجيه المهني" data-en="Classroom Observation &amp; Coaching Rubric">أداة الملاحظة الصفية والتوجيه المهني</h2>
     <p class="lede" data-ar="خمسة محاور بمقياس من 4 مستويات، تولّد تلقائياً تقرير توجيه يتضمن نقاط القوة وهدف النمو ومتابعة بعد أسبوعين." data-en="Five domains on a 4-level scale, auto-generating a coaching report with key strengths, a priority growth target, and a 2-week follow-up.">خمسة محاور بمقياس من 4 مستويات، تولّد تلقائياً تقرير توجيه يتضمن نقاط القوة وهدف النمو ومتابعة بعد أسبوعين.</p>
     <div class="card" id="rubricCard"></div>
-    <div class="controls" style="margin-top:12px">
+    <div class="controls mt-12">
       <button class="btn" id="genFeedbackBtn" data-ar="توليد تقرير التوجيه" data-en="Generate Coaching Report">توليد تقرير التوجيه</button>
       <button class="btn ghost" id="copyFeedbackBtn" data-ar="نسخ الملخص" data-en="Copy Summary">نسخ الملخص</button>
       <button class="btn ghost" id="printFeedbackBtn" data-ar="طباعة" data-en="Print">طباعة</button>
@@ -141,21 +139,21 @@
       </table>
     </div>
 
-    <div class="table-wrap" style="margin-top:20px">
+    <div class="table-wrap mt-20">
       <table>
         <caption data-ar="مصفوفة تأليف الامتحانات" data-en="Exam-Authoring Matrix">مصفوفة تأليف الامتحانات</caption>
         <thead><tr>
           <th data-ar="المجال" data-en="Area">المجال</th>
           <th data-ar="إملاء أسبوعي" data-en="Weekly Dictation">إملاء أسبوعي</th>
           <th data-ar="اختبارات تكوينية" data-en="Formative Quizzes">اختبارات تكوينية</th>
-          <th data-ar="تدريبات تفاضلية" data-en="Differentiated Drills">تدريبات تفاضلية</th>
+          <th data-ar="تدريبات متمايزة" data-en="Differentiated Drills">تدريبات متمايزة</th>
           <th data-ar="امتحانات ختامية" data-en="Summative Exams">امتحانات ختامية</th>
         </tr></thead>
         <tbody id="examMatrixBody"></tbody>
       </table>
     </div>
 
-    <div class="grid cols-3" style="margin-top:20px">
+    <div class="grid cols-3 mt-20">
       <div class="card">
         <p class="tag" data-ar="أدلة منهجية" data-en="Curriculum Evidence">أدلة منهجية</p>
         <h3 data-ar="سلسلة الحمد الذكية (الصفوف 1-12 و6أ-12أ)" data-en="Al-Hamad Smart Guide Series (Grades 1–12 &amp; 6A–12A)">سلسلة الحمد الذكية (الصفوف 1-12 و6أ-12أ)</h3>
@@ -189,7 +187,7 @@
     <h2 data-ar="قوائم إجراءات التشغيل القياسية" data-en="Standard Operating Procedure Checklists">قوائم إجراءات التشغيل القياسية</h2>
     <p class="lede" data-ar="خمس قوائم تشغيلية بعدّاد تقدّم حيّ، لضمان الاتساق اليومي والأسبوعي في إدارة القسم." data-en="Five operational checklists with live progress counters, ensuring daily and weekly consistency in department management.">خمس قوائم تشغيلية بعدّاد تقدّم حيّ، لضمان الاتساق اليومي والأسبوعي في إدارة القسم.</p>
     <div id="sopList"></div>
-    <div class="controls" style="margin-top:10px">
+    <div class="controls mt-10">
       <button class="btn ghost" id="sopResetBtn" data-ar="إعادة تعيين الكل" data-en="Reset All">إعادة تعيين الكل</button>
       <button class="btn ghost" id="sopPrintBtn" data-ar="عرض للطباعة" data-en="Print View">عرض للطباعة</button>
     </div>

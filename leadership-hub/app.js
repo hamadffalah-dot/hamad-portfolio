@@ -109,7 +109,8 @@ function renderSkillChart(){
     var avg = vals.length ? Math.round(vals.reduce(function(a,b){return a+b;},0)/vals.length) : 0;
     var bar = document.createElement("div");
     bar.className = "bar";
-    bar.innerHTML = '<i style="height:' + avg + '%"></i><span>' + t(D.SKILL_LABEL[sk]) + "<br>" + avg + "%</span>";
+    bar.innerHTML = "<i></i><span>" + t(D.SKILL_LABEL[sk]) + "<br>" + avg + "%</span>";
+    bar.querySelector("i").style.setProperty("--bar-h", avg + "%");
     chart.appendChild(bar);
   });
 }
@@ -117,12 +118,12 @@ function renderTierPlan(){
   var tier = document.getElementById("tierFilter").value;
   var card = document.getElementById("tierPlanCard");
   if (tier === "all") {
-    card.innerHTML = "<p style='margin:0;color:var(--muted);font-size:13.5px'>" +
-      (cur === "ar" ? "اختر فئة تمكّن لعرض خطة الممارسة التفاضلية المخصصة لها." : "Select a mastery tier to see its tailored differentiated-practice plan.") + "</p>";
+    card.innerHTML = "<p class='tier-empty'>" +
+      (cur === "ar" ? "اختر فئة تمكّن لعرض خطة الممارسة المتمايزة المخصصة لها." : "Select a mastery tier to see its tailored differentiated-practice plan.") + "</p>";
     return;
   }
   card.innerHTML = "<span class='tier-pill tier-" + tier + "'>" + t(D.TIER_LABEL[tier]) + "</span>" +
-    "<p style='margin:10px 0 0;font-size:14px;line-height:1.8'>" + t(D.TIER_PLAN[tier]) + "</p>";
+    "<p class='tier-plan-text'>" + t(D.TIER_PLAN[tier]) + "</p>";
 }
 function toCSV(rows, headers){
   var lines = [headers.join(",")];
@@ -274,8 +275,8 @@ function renderExamMatrix(){
 var GALLERY = [
   {cat:"ela", ar_tag:"أمريكي ثانوي ELA", en_tag:"American High School ELA",
    ar_h:"The Road Not Taken — تحليل مقارن مع الشعر العربي", en_h:"The Road Not Taken — a Comparative Note with Arabic Poetry",
-   ar_p:"درس أدبي لـCommon Core الصف 10-12 يقارن أسلوبياً (دون اقتباس الأبيات) قصيدة روبرت فروست مع إيليا أبو ماضي والمتنبي وأحمد شوقي وحسان بن ثابت.",
-   en_p:"A Common Core Grade 10-12 literature lesson comparing style (no verses quoted) between Robert Frost and Elia Abu Madi, Al-Mutanabbi, Ahmad Shawqi and Hassan ibn Thabit.",
+   ar_p:"نموذج تحليل أدبي من تصميمه للصف 10-12 بأسلوب Common Core، يقارن أسلوبياً (دون اقتباس الأبيات) قصيدة روبرت فروست مع إيليا أبو ماضي والمتنبي وأحمد شوقي وحسان بن ثابت.",
+   en_p:"A Grade 10-12 literature-comparison model he authored in the Common Core style, comparing style (no verses quoted) between Robert Frost and Elia Abu Madi, Al-Mutanabbi, Ahmad Shawqi and Hassan ibn Thabit.",
    href:"../15-smart-literature-studio/"},
   {cat:"visual", ar_tag:"وسائل بصرية", en_tag:"Visual Aids/PPT/HTML",
    ar_h:"عرض بلوم لمهارة القراءة", en_h:"Bloom's Taxonomy Reading Presentation",
@@ -342,7 +343,7 @@ function renderSop(){
       return "<label><input type='checkbox' data-sop-key='" + key + "' " + checked + "> " + t(it) + "</label>";
     }).join("");
     det.innerHTML = "<summary>" + t(group) + " <span class='progress-pill' data-progress-for='" + group.id + "'></span></summary>" +
-      "<div class='chk-list' style='margin-top:10px'>" + itemsHtml + "</div>";
+      "<div class='chk-list'>" + itemsHtml + "</div>";
     list.appendChild(det);
   });
   list.querySelectorAll("input[data-sop-key]").forEach(function(cb){
@@ -402,5 +403,9 @@ document.addEventListener("DOMContentLoaded", function(){
   document.getElementById("sopPrintBtn").addEventListener("click", function(){ window.print(); });
 
   initLang(); // calls renderAll() internally
+
+  // Final language/theme/content are set synchronously above; reveal now so
+  // the ar->en text/dir swap never happens on a visible, already-painted frame.
+  document.documentElement.setAttribute("data-ready", "true");
 });
 })();
