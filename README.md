@@ -26,8 +26,6 @@ Visitors see a designed site with filter chips and preview/download cards — no
 | [19 · Smart Booklet — full 17-page Grade 6 Paper 2 booklet with mind maps](19-smart-booklet-mindmaps/) | Content creation, educational publishing roles |
 | [13 · HAMAD DET 110 · Model D — full-skills DET practice (audio, recording, writing)](13-det-model-d/) | DET / full-skills test-prep roles |
 
-Ready-to-review application texts: [PROPOSALS.md](PROPOSALS.md)
-
 All sound effects are synthesized in the browser (Web Audio API, `assets/sfx.js`); narration uses the device’s best available voice (Web Speech API). No audio files, no build step.
 
 Contact: hffahad@gmail.com · +965 50666722
