@@ -1,14 +1,16 @@
 """Re-opens both generated workbooks and sanity-checks formulas/cell literals.
-Run with: python3 -I _verify.py
+Run with: python3 -I scripts/_verify.py
 """
 import re
 import sys
+from pathlib import Path
 from openpyxl import load_workbook
 
+TEMPLATES_DIR = Path(__file__).resolve().parent.parent / "leadership-hub" / "templates"
 BAD_TOKENS = ["#REF!", "#DIV/0!", "#VALUE!", "#NAME?", "#N/A", "#NULL!", "#NUM!"]
 FILES = [
-    "Differentiated_Student_Skills_Remediation_Enrichment_Template.xlsx",
-    "Daily_Teacher_Attendance_Substitution_LessonPrep_Template.xlsx",
+    str(TEMPLATES_DIR / "Differentiated_Student_Skills_Remediation_Enrichment_Template.xlsx"),
+    str(TEMPLATES_DIR / "Daily_Teacher_Attendance_Substitution_LessonPrep_Template.xlsx"),
 ]
 
 def sheet_names(path):

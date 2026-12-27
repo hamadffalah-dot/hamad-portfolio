@@ -1,12 +1,15 @@
 """Generates the two anonymized Excel templates for the Leadership Hub.
-Run with: python3 -I _generate.py
+Run with: python3 -I scripts/_generate.py
 """
 import random
+from pathlib import Path
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill
 from openpyxl.utils import get_column_letter
 
 random.seed(42)
+
+TEMPLATES_DIR = Path(__file__).resolve().parent.parent / "leadership-hub" / "templates"
 
 SKILLS = ["Reading", "Writing", "Spelling & Dictation", "Vocabulary & Grammar", "Listening & Speaking"]
 
@@ -142,6 +145,6 @@ def build_attendance_workbook(path):
 
 
 if __name__ == "__main__":
-    build_student_workbook("Differentiated_Student_Skills_Remediation_Enrichment_Template.xlsx")
-    build_attendance_workbook("Daily_Teacher_Attendance_Substitution_LessonPrep_Template.xlsx")
+    build_student_workbook(str(TEMPLATES_DIR / "Differentiated_Student_Skills_Remediation_Enrichment_Template.xlsx"))
+    build_attendance_workbook(str(TEMPLATES_DIR / "Daily_Teacher_Attendance_Substitution_LessonPrep_Template.xlsx"))
     print("Generated both workbooks.")
